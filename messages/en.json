@@ -25,7 +25,8 @@
     "mentorCta": "Talk to a mentor",
     "freePrice": "Free",
     "fcfa": "FCFA",
-    "placeholderNote": "Administrative information to be completed by the owner."
+    "placeholderNote": "Administrative information to be completed by the owner.",
+    "mentorHelpCta": "Talk to a mentor"
   },
   "footer": {
     "mission": "A pan-African community where founders build, pitch, get challenged and grow.",
@@ -993,14 +994,18 @@
       "analytics": "Analytics",
       "messages": "Messages",
       "settings": "Settings",
-      "help": "Help"
+      "help": "Help",
+      "steps": "Steps",
+      "lab": "AFF Lab",
+      "mentor": "AFF Mentor"
     },
     "navGroups": {
       "workspace": "Workspace",
       "build": "Build",
       "connect": "Connect",
       "grow": "Grow",
-      "insights": "Insights"
+      "insights": "Insights",
+      "advanced": "Advanced tools"
     },
     "stage": {
       "idea": "Idea",
@@ -1084,7 +1089,7 @@
       "assessmentSuccessBody": "Your AFF Readiness diagnostic has been updated — view your score, confidence, strengths and gaps.",
       "assessmentTitle": "AFF Readiness Assessment",
       "assessmentProgress": "Assessment progress: {pct}%",
-      "assessmentIntro": "AFF already knows most of what's in your Digital Twin — you'll only be asked what it can't derive on its own.",
+      "assessmentIntro": "AFF already knows most of what's in your Project profile — you'll only be asked what it can't derive on its own.",
       "saveAndExit": "Save and exit",
       "completeAssessment": "Complete assessment",
       "reviewTitle": "Review",
@@ -1156,12 +1161,12 @@
       "criteria": {
         "problem_clarity": {
           "label": "Problem clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate problem clarity — no problem statement was found.} other {Problem clarity scored {score}/100 based on the statement and supporting evidence in your Digital Twin.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate problem clarity — no problem statement was found.} other {Problem clarity scored {score}/100 based on the statement and supporting evidence in your Project profile.}}",
           "improvementHint": "Describe the problem you solve and add evidence in My Startup → Problem."
         },
         "target_customer_definition": {
           "label": "Target customer definition",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your target customer definition — no target customer was found.} other {Target customer definition scored {score}/100 based on how precisely your Digital Twin describes who you serve.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your target customer definition — no target customer was found.} other {Target customer definition scored {score}/100 based on how precisely your Project profile describes who you serve.}}",
           "improvementHint": "Describe your target customer precisely in My Startup → Problem."
         },
         "market_evidence": {
@@ -1196,7 +1201,7 @@
         },
         "differentiation": {
           "label": "Differentiation",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate differentiation — no competitive advantage was found.} other {Differentiation scored {score}/100 based on the competitive advantage described in your Digital Twin.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate differentiation — no competitive advantage was found.} other {Differentiation scored {score}/100 based on the competitive advantage described in your Project profile.}}",
           "improvementHint": "Describe what makes your product different in My Startup → Market."
         },
         "technical_feasibility": {
@@ -1491,7 +1496,7 @@
         "one_off": "Mostly one-off"
       },
       "evidenceSource": {
-        "digital_twin": "Your Digital Twin",
+        "digital_twin": "Your Project profile",
         "assessment_answer": "Your assessment answer",
         "document": "A document",
         "founder_declaration": "Founder declaration",
@@ -1504,7 +1509,11 @@
         "documented": "Documented",
         "expert_verified": "Expert-verified",
         "externally_verified": "Externally verified"
-      }
+      },
+      "estimatedMinutes": "⏱ {minutes} minutes estimated",
+      "autosaveIdle": "● Autosave active",
+      "autosavePending": "● Saving…",
+      "autosaveSaved": "● Saved just now"
     },
     "nextBestAction": {
       "eyebrow": "NEXT BEST ACTION",
@@ -2119,7 +2128,7 @@
       "saveAndExit": "Save and exit",
       "complete": "Complete Startup Profile",
       "successTitle": "Startup profile completed.",
-      "successBody": "Your Digital Twin is ready — you can keep refining it any time from My Startup.",
+      "successBody": "Your Project profile is ready — you can keep refining it any time from My Startup.",
       "goToMyStartup": "Go to My Startup",
       "commaSeparated": "Comma-separated",
       "marketSizingHint": "You can add TAM/SAM/SOM later from My Startup — this step is optional.",
@@ -2179,7 +2188,7 @@
       "generateButton": "Generate your roadmap",
       "regenerateButton": "Regenerate roadmap",
       "noRoadmapTitle": "No roadmap yet",
-      "noRoadmapBody": "Generate a personalized roadmap from your latest Readiness Assessment and Digital Twin goals.",
+      "noRoadmapBody": "Generate a personalized roadmap from your latest Readiness Assessment and Project profile goals.",
       "needsAssessmentTitle": "Complete your Readiness Assessment first",
       "needsAssessmentBody": "Your roadmap is built from your Readiness gaps — complete an assessment to generate one.",
       "needsAssessmentCta": "Start Readiness Assessment",
@@ -2233,7 +2242,7 @@
       "sourceLabels": {
         "READINESS_GAP": "From your Readiness Assessment",
         "FOUNDER_GOAL": "Supports one of your goals",
-        "PROFILE_COMPLETION": "From your Digital Twin profile",
+        "PROFILE_COMPLETION": "From your Project profile profile",
         "FOUNDER_CREATED": "Added by you",
         "AFF_PROGRAM": "Recommended by AFF",
         "EXPERT_RECOMMENDATION": "Recommended by an expert",
@@ -3589,7 +3598,7 @@
       "personal": {
         "name": "Name",
         "email": "Email",
-        "digitalTwinHint": "Your startup's company information lives in My Startup (Digital Twin), not here."
+        "digitalTwinHint": "Your startup's company information lives in My Startup (Project profile), not here."
       },
       "language": {
         "hint": "Choose your interface language. This uses AFF's existing French/English routing."
@@ -3704,7 +3713,7 @@
       },
       "empty": {
         "recommended": "No recommended investors yet",
-        "recommendedBody": "Complete your Digital Twin (stage, industry, geography) and a funding requirement in Financials to see explainable matches here.",
+        "recommendedBody": "Complete your Project profile (stage, industry, geography) and a funding requirement in Financials to see explainable matches here.",
         "discover": "No investors match these filters",
         "shortlist": "Your shortlist is empty",
         "shortlistBody": "Add investors from Discover or Recommended to start organizing your own outreach priorities.",
@@ -3771,7 +3780,7 @@
         "impactThemes": "Impact themes",
         "matchTitle": "Relevant match reasons",
         "mismatchTitle": "Known mismatches",
-        "noReasons": "Not enough startup data yet to compute match reasons — complete your Digital Twin and funding requirement.",
+        "noReasons": "Not enough startup data yet to compute match reasons — complete your Project profile and funding requirement.",
         "relationshipStatus": "Relationship status",
         "notInPipeline": "Not yet in your pipeline",
         "founderNotes": "Founder notes",
@@ -3853,6 +3862,51 @@
         "stageFilterLabel": "Filter by stage",
         "allStages": "All stages"
       }
+    },
+    "momentum": {
+      "eyebrow": "Momentum",
+      "levels": {
+        "paused": "Paused",
+        "starting": "Starting",
+        "steady": "Steady",
+        "strong": "Strong"
+      },
+      "actionsCount": "{count, plural, =0 {No actions this week} one {# action this week} other {# actions this week}}",
+      "noLossNotice": "No loss for taking a pause — move at your own pace."
+    },
+    "lab": {
+      "eyebrow": "AFF Lab",
+      "exercisesCount": "{answered} / {total} ex.",
+      "autosaveNotice": "Autosave active"
+    },
+    "nextStep": {
+      "eyebrow": "Your next step",
+      "minutesPill": "{minutes} min",
+      "cta": "Continue"
+    },
+    "mentorDiscreet": {
+      "cta": "Talk to a mentor",
+      "helpCta": "Need help? AFF Mentor"
+    },
+    "advancedTools": {
+      "title": "Advanced tools",
+      "expand": "Show advanced tools",
+      "collapse": "Hide advanced tools"
+    },
+    "journey": {
+      "title": "Journey progress",
+      "steps": {
+        "learn": "Learn",
+        "apply": "Apply (Lab)",
+        "diagnose": "Diagnose",
+        "progress": "Progress"
+      }
+    },
+    "recentProgress": {
+      "eyebrow": "Recent progress",
+      "title": "{count, plural, =0 {No steps completed this week} one {# concrete step completed this week} other {# concrete steps completed this week}}",
+      "body": "Need an outside perspective? A mentor is available any time.",
+      "viewScoreCta": "View my AFF Score"
     }
   },
   "score": {

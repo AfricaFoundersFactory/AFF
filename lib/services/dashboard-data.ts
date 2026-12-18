@@ -24,9 +24,11 @@ import {
 } from "@/lib/demo";
 import { getDigitalTwin } from "@/lib/services/digital-twin";
 import { computeProfileCompletion } from "@/lib/services/profile-completion";
-import { getLatestAssessment } from "@/lib/services/readiness";
+import { getLatestAssessment, getDraftAssessment } from "@/lib/services/readiness";
 import { getCurrentRoadmap } from "@/lib/services/roadmap";
 import { getTasksForStartup } from "@/lib/services/tasks";
+import { computeMomentum, type Momentum } from "@/lib/services/momentum";
+import { READINESS_QUESTIONS } from "@/lib/readiness/questions";
 import { listOpportunities } from "@/lib/services/opportunities";
 import { buildOpportunityMatchContext, matchOpportunities } from "@/lib/opportunities/matching";
 import { getWorkspace, getActiveVersion } from "@/lib/services/pitch";
@@ -82,8 +84,21 @@ export type FundraisingPipelineSummary = {
   currentRoundName: string | undefined;
 };
 
+// "AFF Lab" dashboard KPI — the R02 blueprint describes "AFF Lab" as the
+// guided-step questionnaire (lib/readiness/questions.ts) re-skinned into
+// short exercises, not a separate engine. So this is deliberately the SAME
+// underlying data as the Readiness Engine's questions, just presented as
+// "exercises completed" rather than a score — never a fabricated feature.
+export type LabSummary = {
+  answeredCount: number;
+  totalCount: number;
+};
+
 export type CommandCenterData = {
   startup: Startup;
+  // Qualitative-only (mission doctrine) — see lib/services/momentum.ts.
+  momentum: Momentum;
+  lab: LabSummary;
   // undefined means "not assessed yet" — the UI must show that state
   // honestly rather than a fabricated score.
   readiness: ReadinessAssessment | undefined;
@@ -206,15 +221,30 @@ export async function getCommandCenterData(startupId: string): Promise<CommandCe
   );
   const opportunity = rankedOpportunities[0];
 
+  const recentActivity = demoRecentActivityByStartup[startupId] ?? [];
+  const momentum = computeMomentum(recentActivity, allTasks, nowIso);
+
+  const assessmentForLab = getDraftAssessment(startupId) ?? getLatestAssessment(startupId);
+  const answersMap = Object.fromEntries((assessmentForLab?.answers ?? []).map((a) => [a.questionId, a.value]));
+  const applicableQuestionCount = READINESS_QUESTIONS.filter(
+    (q) => !q.applicableIf || q.applicableIf({ twin, answers: answersMap, stage: twin.identity.stage }),
+  ).length;
+  const lab: LabSummary = {
+    answeredCount: assessmentForLab?.answers.length ?? 0,
+    totalCount: applicableQuestionCount,
+  };
+
   return {
     startup: { id: startupId, twin },
+    momentum,
+    lab,
     readiness: getLatestAssessment(startupId),
     profileCompletion: computeProfileCompletion(twin),
     nextBestAction,
     roadmap,
     weekTasks,
     opportunity,
-    recentActivity: demoRecentActivityByStartup[startupId] ?? [],
+    recentActivity,
     upcomingEvents: demoUpcomingEventsByStartup[startupId] ?? [],
     pitch,
     financials,

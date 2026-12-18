@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
@@ -7,6 +8,7 @@ import {
   dashboardNavGroups,
   dashboardBottomNavItems,
 } from "@/lib/dashboard/navigation";
+import { ChevronDownIcon } from "./icons";
 
 function NavRow({
   href,
@@ -50,6 +52,8 @@ function SidebarContent({
 }) {
   const t = useTranslations("dashboard.nav");
   const tg = useTranslations("dashboard.navGroups");
+  const ta = useTranslations("dashboard.advancedTools");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   return (
     <>
@@ -64,27 +68,67 @@ function SidebarContent({
       </div>
 
       <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Dashboard">
-        {dashboardNavGroups.map((group) => (
-          <div key={group.key} className="mb-5">
-            {!collapsed ? (
-              <div className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-aff-muted">
-                {tg(group.key)}
+        {dashboardNavGroups.map((group) => {
+          // Advanced tools (Pitch Lab, Financials, Data Room, Investors,
+          // etc.) stay fully functional and preserved, just collapsed by
+          // default — the founder's primary path above stays short.
+          if (group.collapsible && !collapsed) {
+            const groupHasActiveItem = group.items.some((item) => pathname === item.href);
+            const open = advancedOpen || groupHasActiveItem;
+            return (
+              <div key={group.key} className="mb-5">
+                <button
+                  type="button"
+                  onClick={() => setAdvancedOpen((v) => !v)}
+                  aria-expanded={open}
+                  className="mb-1.5 flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-aff-muted hover:bg-aff-bg hover:text-aff-text"
+                >
+                  <span>{tg(group.key)}</span>
+                  <ChevronDownIcon
+                    className={cn("h-3.5 w-3.5 transition-transform duration-200", open ? "rotate-180" : "")}
+                  />
+                  <span className="sr-only">{open ? ta("collapse") : ta("expand")}</span>
+                </button>
+                {open ? (
+                  <div className="flex flex-col gap-0.5">
+                    {group.items.map((item) => (
+                      <NavRow
+                        key={item.href + item.key}
+                        href={item.href}
+                        label={t(item.key)}
+                        collapsed={collapsed}
+                        active={pathname === item.href}
+                        onNavigate={onNavigate}
+                      />
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-            <div className="flex flex-col gap-0.5">
-              {group.items.map((item) => (
-                <NavRow
-                  key={item.href}
-                  href={item.href}
-                  label={t(item.key)}
-                  collapsed={collapsed}
-                  active={pathname === item.href}
-                  onNavigate={onNavigate}
-                />
-              ))}
+            );
+          }
+
+          return (
+            <div key={group.key} className="mb-5">
+              {!collapsed ? (
+                <div className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-aff-muted">
+                  {tg(group.key)}
+                </div>
+              ) : null}
+              <div className="flex flex-col gap-0.5">
+                {group.items.map((item) => (
+                  <NavRow
+                    key={item.href + item.key}
+                    href={item.href}
+                    label={t(item.key)}
+                    collapsed={collapsed}
+                    active={pathname === item.href}
+                    onNavigate={onNavigate}
+                  />
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </nav>
 
       <div className="flex flex-col gap-0.5 border-t border-aff-line px-3 py-3">

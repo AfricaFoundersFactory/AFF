@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useStartup } from "@/components/dashboard/StartupContext";
 import { SectionTabs } from "@/components/dashboard/twin/shared";
 import { SuccessPanel } from "@/components/forms/SuccessPanel";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import { QuestionField } from "./QuestionField";
 import { READINESS_QUESTIONS } from "@/lib/readiness/questions";
 import { saveAssessmentAnswersAction, completeAssessmentAction } from "@/lib/actions/readiness";
@@ -31,6 +31,28 @@ export function AssessmentFlow({ dataByStartupId }: { dataByStartupId: Record<st
   const [dimension, setDimension] = useState<DimensionKey>("problem_market");
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
+
+  // Autosave — R02 doctrine: guided steps must never require a manual
+  // "Save" click to not lose an answer. Debounced so rapid answers don't
+  // fire a request each keystroke; skips the very first render.
+  const [autosaveStatus, setAutosaveStatus] = useState<"idle" | "pending" | "saved">("idle");
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (!activeStartup) return;
+    const pendingTimer = setTimeout(() => setAutosaveStatus("pending"), 0);
+    const saveTimer = setTimeout(() => {
+      void saveAssessmentAnswersAction(activeStartup.id, answers).then(() => setAutosaveStatus("saved"));
+    }, 400);
+    return () => {
+      clearTimeout(pendingTimer);
+      clearTimeout(saveTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers]);
 
   const applicableQuestions = useMemo(() => {
     if (!entry) return [];
@@ -86,17 +108,33 @@ export function AssessmentFlow({ dataByStartupId }: { dataByStartupId: Record<st
   const tabs = DIMENSION_KEYS.map((key) => ({ key, label: tDim(`${key}.label`) }));
   const dimensionIndex = DIMENSION_KEYS.indexOf(dimension);
   const isLastDimension = dimensionIndex === DIMENSION_KEYS.length - 1;
+  // Each dimension tab is one small, coherent question group (R02 "Étapes"
+  // doctrine) — a rough, visible time estimate, never exact.
+  const estimatedMinutes = Math.min(5, Math.max(2, questionsInDimension.length));
+  const autosaveLabel =
+    autosaveStatus === "pending" ? t("autosavePending") : autosaveStatus === "saved" ? t("autosaveSaved") : t("autosaveIdle");
 
   return (
     <div className="mx-auto flex max-w-[800px] flex-col gap-6">
-      <div>
-        <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("assessmentTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("assessmentIntro")}</p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("assessmentTitle")}</h1>
+          <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("assessmentIntro")}</p>
+        </div>
+        <ButtonLink href="/mentor" variant="secondary" className="shrink-0 px-3.5 py-2 text-[12.5px]">
+          {tc("mentorHelpCta")}
+        </ButtonLink>
       </div>
 
       <div>
-        <div className="mb-2 flex items-baseline justify-between text-[13px]">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[13px]">
           <span className="font-semibold text-aff-muted">{t("assessmentProgress", { pct: progressPct })}</span>
+          <div className="flex items-center gap-2.5">
+            <span className="rounded-[var(--radius-aff-pill)] bg-aff-accent-soft px-3 py-1 text-[12px] font-semibold text-aff-accent-ink">
+              {t("estimatedMinutes", { minutes: estimatedMinutes })}
+            </span>
+            <span className="text-[12px] font-semibold text-aff-muted">{autosaveLabel}</span>
+          </div>
         </div>
         <div className="h-1.5 w-full overflow-hidden rounded-full bg-aff-line/50">
           <div className="h-full rounded-full bg-aff-cyan transition-[width]" style={{ width: `${progressPct}%` }} />
