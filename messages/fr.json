@@ -3980,5 +3980,12 @@
       }
     ],
     "cta": "Réserver une séance"
+  },
+  "admin": {
+    "title": "Console Super Admin",
+    "todayHeadline": "À traiter aujourd'hui",
+    "todayEmpty": "Rien à traiter pour le moment — cet espace listera les séances à préparer, comptes-rendus à envoyer, paiements à vérifier et comptes à activer dès que les tables de réservation et de paiement auront des données réelles.",
+    "kpiHeadline": "Indicateurs",
+    "kpiEmpty": "Les KPIs, le funnel et le flux d'activité arrivent avec les Phases 6/7 (catalogue commercial, paiement, réservation)."
   }
 }

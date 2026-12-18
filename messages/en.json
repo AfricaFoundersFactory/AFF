@@ -3980,5 +3980,12 @@
       }
     ],
     "cta": "Book a session"
+  },
+  "admin": {
+    "title": "Super Admin Console",
+    "todayHeadline": "To handle today",
+    "todayEmpty": "Nothing to handle right now — this space will list sessions to prepare, reports to send, payments to verify and accounts to activate once the booking and payment tables hold real data.",
+    "kpiHeadline": "KPIs",
+    "kpiEmpty": "KPIs, the funnel and the activity feed arrive with Phases 6/7 (commercial catalog, payment, booking)."
   }
 }

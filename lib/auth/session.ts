@@ -1,19 +1,25 @@
 /**
- * Session boundary — TODO(AFF-AUTH): integrate a real auth provider.
+ * Session boundary.
  *
- * No production authentication exists yet. This module deliberately does
- * NOT invent an insecure login mechanism (no fake JWTs, no client-trusted
- * cookies). Instead it exposes the interface the rest of the app is written
- * against, backed by a hardcoded demo session so the protected dashboard
- * layout has something real to check.
+ * Real auth now exists (Better Auth + Postgres, see lib/auth/better-auth.ts
+ * and db/schema.ts) but only activates when DATABASE_URL is set. With no
+ * database configured — every local dev checkout, this sandbox, CI, and
+ * any environment that hasn't provisioned Postgres yet — this module falls
+ * back to the same hardcoded demo session the app always had, so the
+ * public demo dashboard keeps working exactly as before.
  *
- * When an auth provider is selected (NextAuth, Clerk, custom), replace only
- * the body of getSession() with a real lookup (cookie/JWT/provider SDK) that
- * resolves to `null` when there is no valid session — every caller already
- * treats `null` as "redirect to sign-in", so no other file needs to change.
+ * Once the owner provisions Postgres on their infrastructure and sets
+ * DATABASE_URL + BETTER_AUTH_SECRET (see AFF_R03_AUTH_DB.md), getSession()
+ * starts resolving real cookies/sessions automatically — no other file
+ * needs to change, every caller already treats `null` as "redirect to
+ * sign-in".
  */
+import { headers } from "next/headers";
 import type { PlatformRole } from "@/types/domain";
 import { demoUser } from "@/lib/demo";
+import { isDatabaseConfigured } from "@/db/client";
+import { getAuth } from "@/lib/auth/better-auth";
+import { getUserRole } from "@/lib/auth/rbac";
 
 export type SessionUser = {
   id: string;
@@ -25,5 +31,21 @@ export type SessionUser = {
 export type Session = { user: SessionUser } | null;
 
 export async function getSession(): Promise<Session> {
-  return { user: demoUser };
+  if (!isDatabaseConfigured()) {
+    return { user: demoUser };
+  }
+
+  const result = await getAuth().api.getSession({ headers: await headers() });
+  if (!result?.user) return null;
+
+  const role = await getUserRole(result.user.id);
+
+  return {
+    user: {
+      id: result.user.id,
+      name: result.user.name,
+      email: result.user.email,
+      roles: [role],
+    },
+  };
 }

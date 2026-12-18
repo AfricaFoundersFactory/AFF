@@ -9,7 +9,7 @@ import type { StartupDigitalTwin } from "./digital-twin";
 
 export type { StartupStage } from "./common";
 
-export type PlatformRole = "founder" | "expert" | "investor" | "admin";
+export type PlatformRole = "founder" | "expert" | "investor" | "admin" | "super_admin";
 
 export type User = {
   id: string;
