@@ -1,24 +1,78 @@
 @import "tailwindcss";
 
+/*
+ * AFF R03 design tokens.
+ *
+ * Editorial, premium, calm. Green is gone as the brand identity; the
+ * palette is violet / periwinkle / lavender over warm white and deep ink,
+ * with orange and a rare lime highlight used sparingly. Token NAMES are
+ * kept stable from the previous (dark, teal) theme so every component
+ * written against --aff-bg / --aff-text / --aff-accent / etc. picks up the
+ * new identity automatically — only values change here.
+ *
+ * See AFF_R03_DESIGN_SYSTEM.md for the documented palette, type and
+ * component reference.
+ */
 :root {
-  --aff-bg: #001a2d;
-  --aff-bg2: #06243a;
-  --aff-bg3: #031f33;
-  --aff-accent: #17c99a;
-  --aff-accent-hover: #20d6a4;
-  --aff-accent-soft: #0f3b34;
-  --aff-accent-ink: #00201a;
-  /* Deeper emerald shades used only for filled CTA buttons, so white
-     button text keeps sufficient contrast (~6.5:1 / ~4.6:1 on hover).
-     --aff-accent itself stays untouched everywhere else (links, borders,
-     dots, progress fills, badges). */
-  --aff-cta-bg: #0b6b52;
-  --aff-cta-bg-hover: #0f8567;
-  --aff-cyan: #22b8d6;
-  --aff-text: #f3f6f5;
-  --aff-muted: #8fa7b3;
-  --aff-line: rgba(143, 167, 179, 0.18);
-  --aff-line-strong: rgba(143, 167, 179, 0.35);
+  /* Raw palette --------------------------------------------------------- */
+  --aff-ink: #151515;
+  --aff-warm-white: #f7f6f2;
+  --aff-pure-white: #ffffff;
+  --aff-violet: #6c2cf6;
+  --aff-violet-hover: #5a22d1;
+  --aff-violet-text: #5b21d6;
+  --aff-periwinkle: #9ea7f2;
+  --aff-pale-lavender: #ecebff;
+  --aff-indigo: #3f4bd1;
+  --aff-orange: #ff7a1a;
+  --aff-orange-text: #c65a0a;
+  --aff-lime: #d5f135;
+
+  /* Surfaces -------------------------------------------------------------
+     bg = page background, bg2 = elevated card/input surface,
+     bg3 = tinted tertiary surface (alternating sections, soft highlights). */
+  --aff-bg: var(--aff-warm-white);
+  --aff-bg2: var(--aff-pure-white);
+  --aff-bg3: var(--aff-pale-lavender);
+
+  /* Primary accent (violet): links, focus, icons, filled CTAs. */
+  --aff-accent: var(--aff-violet-text);
+  --aff-accent-hover: var(--aff-violet-hover);
+  --aff-accent-soft: var(--aff-pale-lavender);
+  --aff-accent-ink: #3b0f91;
+
+  /* Filled CTA buttons get their own bg/fg pair so button text stays
+     white regardless of what --aff-text resolves to on light surfaces. */
+  --aff-cta-bg: var(--aff-violet);
+  --aff-cta-bg-hover: var(--aff-violet-hover);
+  --aff-cta-fg: #ffffff;
+
+  /* Secondary informational accent (was teal "cyan"): deep indigo/blue,
+     used for "in progress" states, confidence labels, verified badges. */
+  --aff-cyan: var(--aff-indigo);
+
+  /* Text */
+  --aff-text: var(--aff-ink);
+  --aff-muted: #5f5b6d;
+
+  /* Hairlines, ink-tinted so they read calm on warm white. */
+  --aff-line: rgba(21, 21, 21, 0.12);
+  --aff-line-strong: rgba(21, 21, 21, 0.24);
+
+  /* Dark panels (footer, selected hero/editorial sections) — the "noir
+     profond" register, used deliberately rather than as the default. */
+  --aff-dark-bg: var(--aff-ink);
+  --aff-dark-fg: var(--aff-warm-white);
+  --aff-dark-muted: rgba(247, 246, 242, 0.64);
+  --aff-dark-line: rgba(247, 246, 242, 0.14);
+
+  /* Radii & shadow — soft, editorial, no heavy drop shadows. */
+  --radius-aff-sm: 8px;
+  --radius-aff-md: 14px;
+  --radius-aff-lg: 24px;
+  --radius-aff-pill: 999px;
+  --shadow-aff-card: 0 1px 2px rgba(21, 21, 21, 0.04), 0 8px 24px -12px rgba(21, 21, 21, 0.12);
+  --shadow-aff-raised: 0 2px 4px rgba(21, 21, 21, 0.05), 0 16px 40px -16px rgba(108, 44, 246, 0.18);
 
   /* Fixed header height, used by its layout spacer and by scroll-padding-top
      for anchor links. Overwritten with the exact measured pixel value by
@@ -46,14 +100,36 @@ html {
   --color-aff-accent-ink: var(--aff-accent-ink);
   --color-aff-cta-bg: var(--aff-cta-bg);
   --color-aff-cta-bg-hover: var(--aff-cta-bg-hover);
+  --color-aff-cta-fg: var(--aff-cta-fg);
   --color-aff-cyan: var(--aff-cyan);
   --color-aff-text: var(--aff-text);
   --color-aff-muted: var(--aff-muted);
   --color-aff-line: var(--aff-line);
   --color-aff-line-strong: var(--aff-line-strong);
 
+  --color-aff-ink: var(--aff-ink);
+  --color-aff-violet: var(--aff-violet);
+  --color-aff-periwinkle: var(--aff-periwinkle);
+  --color-aff-lavender: var(--aff-pale-lavender);
+  --color-aff-orange: var(--aff-orange);
+  --color-aff-orange-text: var(--aff-orange-text);
+  --color-aff-lime: var(--aff-lime);
+
+  --color-aff-dark-bg: var(--aff-dark-bg);
+  --color-aff-dark-fg: var(--aff-dark-fg);
+  --color-aff-dark-muted: var(--aff-dark-muted);
+  --color-aff-dark-line: var(--aff-dark-line);
+
+  --radius-aff-sm: var(--radius-aff-sm);
+  --radius-aff-md: var(--radius-aff-md);
+  --radius-aff-lg: var(--radius-aff-lg);
+  --radius-aff-pill: var(--radius-aff-pill);
+  --shadow-aff-card: var(--shadow-aff-card);
+  --shadow-aff-raised: var(--shadow-aff-raised);
+
   --font-heading: var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif-display), Georgia, serif;
 
   --animate-aff-pulse: aff-pulse 4.5s ease-in-out infinite;
   --animate-aff-dash: aff-dash 1.4s ease forwards;
@@ -77,24 +153,33 @@ html {
   }
 }
 
-body {
-  background: var(--aff-bg);
-  color: var(--aff-text);
-  font-family: var(--font-body);
-}
+/*
+ * These base-element rules are wrapped in Tailwind's own `base` layer so
+ * that any Tailwind text-color utility (e.g. text-aff-cta-fg on a <Link>
+ * used as a button) wins in the cascade. Unlayered CSS always outranks
+ * layered CSS regardless of specificity, so leaving `a { color }` unlayered
+ * would silently override every button-as-link's intended text color.
+ */
+@layer base {
+  body {
+    background: var(--aff-bg);
+    color: var(--aff-text);
+    font-family: var(--font-body);
+  }
 
-a {
-  color: var(--aff-accent);
-}
+  a {
+    color: var(--aff-accent);
+  }
 
-::selection {
-  background: rgba(23, 201, 154, 0.28);
-  color: var(--aff-text);
-}
+  ::selection {
+    background: rgba(108, 44, 246, 0.18);
+    color: var(--aff-text);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--aff-accent);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid var(--aff-violet);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

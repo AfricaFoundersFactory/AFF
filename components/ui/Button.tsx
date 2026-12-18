@@ -5,15 +5,16 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "ghost";
 
 const variantClasses: Record<Variant, string> = {
-  // Deep emerald (not the flat --aff-accent) so white text keeps AA contrast.
-  primary: "bg-aff-cta-bg text-aff-text hover:bg-aff-cta-bg-hover",
+  // Bold violet fill; a dedicated --aff-cta-fg (white) keeps text AA-safe
+  // regardless of what --aff-text resolves to on the page's light surface.
+  primary: "bg-aff-cta-bg text-aff-cta-fg hover:bg-aff-cta-bg-hover",
   secondary:
     "bg-transparent text-aff-text border border-aff-line hover:border-aff-accent hover:text-aff-accent",
   ghost: "bg-transparent text-aff-muted hover:text-aff-text",
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-body text-[14.5px] font-semibold transition-colors px-6 py-3.5 disabled:opacity-45 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-aff-sm)] font-body text-[14.5px] font-semibold transition-colors duration-200 px-6 py-3.5 disabled:opacity-45 disabled:pointer-events-none";
 
 export function buttonClasses({
   variant = "primary",
