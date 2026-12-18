@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AFF-R02 — Prototype Coaching-First & Super Admin</title>
+<style>
+  :root {
+    --bg: #F8F9F7;
+    --surface: #FFFFFF;
+    --surface-2: #F2F4F2;
+    --ink: #0F2429;
+    --muted: #526468;
+    --subtle: #718387;
+    --line: #E3E8E4;
+    --accent: #0B6B52;
+    --accent-hover: #085440;
+    --accent-soft: #E8F3EF;
+    --amber: #A16207;
+    --amber-soft: #FEF6E4;
+    --amber-bar: #D97706;
+    --danger: #B42318;
+    --danger-soft: #FEECEC;
+    --slate-admin: #102027;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(15,36,41,.04), 0 8px 24px rgba(15,36,41,.035);
+    --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  /* Prototype switcher bar (hidden in ?clean=1 screenshots) */
+  .proto-bar {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 10px 20px; background: #102027; color: #E6ECE9;
+    font-size: 12.5px; border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .proto-bar .label { font-weight: 700; letter-spacing: .04em; color: #7EE0BF; margin-right: 8px; }
+  .proto-bar button {
+    background: transparent; color: #CBD5D1; border: 1px solid rgba(255,255,255,.16);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    transition: background .18s var(--ease), color .18s var(--ease);
+  }
+  .proto-bar button:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .proto-bar button.active { background: #0B6B52; border-color: #0B6B52; color: #fff; font-weight: 600; }
+  body.clean .proto-bar { display: none; }
+
+  .screen { display: none; min-height: 100vh; animation: fadeIn .22s var(--ease); }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Shared UI primitives */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: var(--radius-sm); border: 1px solid transparent;
+    font-family: var(--font-body); font-size: 14.5px; font-weight: 600; cursor: pointer;
+    transition: background .18s var(--ease), transform .16s var(--ease), border-color .18s var(--ease);
+    text-decoration: none; white-space: nowrap;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+  .btn-secondary:hover { background: var(--surface-2); }
+  .btn-ghost { background: transparent; color: var(--muted); padding: 8px 12px; }
+  .btn-ghost:hover { color: var(--ink); background: var(--surface-2); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+  .btn-block { width: 100%; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap;
+  }
+  .pill-green { background: var(--accent-soft); color: var(--accent); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-muted { background: var(--surface-2); color: var(--muted); }
+  .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+  .bar-track { height: 8px; border-radius: 999px; background: #E9EDE9; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width .35s var(--ease); }
+  .bar-fill.amber { background: var(--amber-bar); }
+
+  .muted { color: var(--muted); }
+  .subtle { color: var(--subtle); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+
+  /* Founder app shell */
+  .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  .sidebar {
+    background: var(--surface); border-right: 1px solid var(--line);
+    padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 24px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: #fff;
+    display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 14px; letter-spacing: -.01em; line-height: 1.15; }
+  .brand-sub { font-size: 11px; color: var(--subtle); font-weight: 500; }
+
+  .nav-group { display: flex; flex-direction: column; gap: 3px; }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 14px; font-weight: 500;
+    cursor: pointer; text-decoration: none; border: none; background: transparent; width: 100%; text-align: left;
+    transition: background .15s var(--ease), color .15s var(--ease);
+  }
+  .nav-item:hover { background: var(--surface-2); color: var(--ink); }
+  .nav-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .nav-divider { height: 1px; background: var(--line); margin: 14px 8px; }
+  .nav-section-label { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--subtle); padding: 4px 12px 6px; }
+
+  .main { padding: 32px 44px 56px; max-width: 1040px; width: 100%; margin: 0 auto; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; gap: 16px; }
+  .mobile-header { display: none; }
+
+  /* Dashboard grid */
+  .hero-mission {
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px;
+  }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .kpi-value { font-family: var(--font-display); font-size: 26px; font-weight: 700; margin: 6px 0 8px; line-height: 1.1; }
+  .kpi-value small { font-size: 14px; font-weight: 500; color: var(--subtle); }
+  .two-col { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  .priority-item {
+    display: flex; align-items: center; gap: 14px; padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .priority-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .step-num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    font-size: 12.5px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .step-num.done { background: var(--accent); color: #fff; }
+
+  .journey-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 18px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow-x: auto;
+  }
+  .journey-node { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .journey-node.done { color: var(--accent); }
+  .journey-node.current { color: var(--ink); }
+  .journey-dot { width: 10px; height: 10px; border-radius: 50%; background: #D7DDD9; }
+  .journey-node.done .journey-dot { background: var(--accent); }
+  .journey-node.current .journey-dot { background: var(--amber-bar); box-shadow: 0 0 0 4px var(--amber-soft); }
+  .journey-arrow { color: #B9C4BF; font-size: 14px; }
+
+  .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-weight: 700; font-size: 12.5px;
+  }
+
+  /* Centered focus layouts (Mission, Checkpoint, Score) */
+  .focus-shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+  .focus-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 18px 32px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .focus-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; }
+  .focus-card { width: 100%; max-width: 640px; }
+
+  .option-card {
+    display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px;
+    border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface);
+    cursor: pointer; transition: border-color .16s var(--ease), background .16s var(--ease);
+    margin-bottom: 10px;
+  }
+  .option-card:hover { border-color: #B4C7BE; }
+  .option-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #BAC5C0; margin-top: 2px; flex-shrink: 0; position: relative; }
+  .option-card.selected .radio { border-color: var(--accent); }
+  .option-card.selected .radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--accent); }
+
+  textarea.coach-input {
+    width: 100%; min-height: 120px; padding: 14px 16px; border: 1.5px solid var(--line);
+    border-radius: 12px; font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+    color: var(--ink); background: var(--surface); resize: vertical; outline: none;
+    transition: border-color .16s var(--ease);
+  }
+  textarea.coach-input:focus { border-color: var(--accent); }
+
+  /* Checkpoint animation */
+  .check-circle {
+    width: 68px; height: 68px; border-radius: 50%; background: var(--accent-soft);
+    display: grid; place-items: center; margin: 0 auto 20px;
+    animation: popIn .35s var(--ease);
+  }
+  @keyframes popIn { from { transform: scale(.86); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* Mentor grid */
+  .mentor-layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+  .slot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .slot {
+    padding: 10px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface);
+    font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; color: var(--ink);
+  }
+  .slot:hover { border-color: #B4C7BE; }
+  .slot.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+  .auto-prep-item {
+    display: flex; align-items: center; justify-content: space-between; padding: 10px 0;
+    border-bottom: 1px solid var(--line); font-size: 13.5px;
+  }
+  .auto-prep-item:last-child { border-bottom: none; }
+
+  /* Admin shell */
+  .admin-shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+  .admin-side { background: var(--slate-admin); color: #D7E0DC; padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+  .admin-side .nav-item { color: #B4C2BC; }
+  .admin-side .nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+  .admin-side .nav-item.active { background: #0B6B52; color: #fff; }
+  .admin-main { padding: 30px 38px 56px; max-width: 1180px; width: 100%; margin: 0 auto; }
+  .admin-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+
+  .funnel-row { display: grid; grid-template-columns: 165px 1fr 56px; align-items: center; gap: 12px; padding: 7px 0; font-size: 13px; }
+  .funnel-track { height: 10px; background: #EEF2EF; border-radius: 999px; overflow: hidden; }
+  .funnel-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .funnel-fill.drop { background: var(--amber-bar); }
+
+  .feed-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .feed-item:last-child { border-bottom: none; }
+  .feed-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; flex-shrink: 0; background: var(--accent); }
+  .feed-dot.amber { background: var(--amber-bar); }
+  .feed-dot.red { background: var(--danger); }
+
+  table.clean { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.clean th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--subtle); padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.clean td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.clean tr:last-child td { border-bottom: none; }
+  table.clean tr.clickable { cursor: pointer; transition: background .15s var(--ease); }
+  table.clean tr.clickable:hover { background: var(--bg); }
+
+  /* Disclaimer box */
+  .disclaimer {
+    display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px;
+    background: var(--amber-soft); border: 1px solid #F3DFB1; border-radius: 10px;
+    font-size: 12.5px; color: #7C4A03; margin-top: 16px;
+  }
+
+  /* Responsive mobile 390px */
+  @media (max-width: 900px) {
+    .app-shell, .admin-shell { grid-template-columns: 1fr; }
+    .sidebar, .admin-side { display: none; }
+    .mobile-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: var(--surface); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .main, .admin-main { padding: 20px 18px 88px; }
+    .topbar { margin-bottom: 18px; }
+    .hero-mission { flex-direction: column; align-items: stretch; padding: 20px; }
+    .kpi-row, .admin-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-card { padding: 14px; }
+    .kpi-value { font-size: 22px; }
+    .two-col, .mentor-layout { grid-template-columns: 1fr; }
+    .focus-top { padding: 14px 18px; }
+    .focus-body { padding: 24px 16px; align-items: flex-start; }
+    .card { padding: 18px; }
+    .slot-grid { grid-template-columns: repeat(2, 1fr); }
+    .funnel-row { grid-template-columns: 125px 1fr 44px; font-size: 12px; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 30;
+    }
+    .bottom-nav button {
+      background: transparent; border: none; font-size: 11px; font-weight: 600;
+      color: var(--muted); padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--accent); }
+  }
+  @media (min-width: 901px) {
+    .bottom-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="proto-bar" role="navigation" aria-label="Prototype switcher">
+  <span class="label">AFF-R02 PROTOTYPE (V2)</span>
+  <button data-go="dashboard" class="active">1/2 Dashboard Founder</button>
+  <button data-go="mission">3 Étape guidée</button>
+  <button data-go="checkpoint">4 Checkpoint</button>
+  <button data-go="score">5 AFF Score</button>
+  <button data-go="mentor">6 AFF Mentor</button>
+  <button data-go="admin">7 Super Admin</button>
+  <button data-go="candidate">8 Fiche candidat</button>
+</div>
+
+<!-- 1 & 2. FOUNDER DASHBOARD (Desktop 1440 & Mobile 390) -->
+<section id="dashboard" class="screen active">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <div class="brand-name">Africa Founders Factory</div>
+            <div class="brand-sub">Espace fondateur</div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item active" data-go="dashboard">Accueil</button>
+          <button class="nav-item" data-go="mission">Étapes <span class="pill pill-green">4 min</span></button>
+          <button class="nav-item" data-go="score">AFF Score</button>
+          <button class="nav-item" data-go="mission">AFF Lab <span class="subtle">3/6</span></button>
+          <button class="nav-item" data-go="mentor">AFF Mentor <span class="pill pill-amber">Dispo</span></button>
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-section-label">Outils avancés</div>
+        <div class="nav-group">
+          <button class="nav-item" style="font-size:13px;">Pitch Lab <span class="subtle">Débloqué</span></button>
+          <button class="nav-item" style="font-size:13px;">Finances <span class="subtle">Optionnel</span></button>
+          <button class="nav-item" style="font-size:13px;">Data Room <span class="subtle">Plus tard</span></button>
+        </div>
+      </div>
+      <div style="padding: 12px 10px 0; border-top: 1px solid var(--line); display:flex; align-items:center; gap:10px;">
+        <div class="avatar">AK</div>
+        <div style="min-width:0;">
+          <div style="font-size:13.5px; font-weight:600;">Amina Koné</div>
+          <div style="font-size:12px; color:var(--subtle);">KiliPay · Abidjan</div>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <header class="mobile-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="brand-mark" style="width:26px;height:26px;font-size:12px;">A</div>
+          <strong style="font-family:var(--font-display); font-size:14px;">AFF</strong>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="pill pill-amber">Régulière</span>
+          <div class="avatar" style="width:28px;height:28px;font-size:11px;">AK</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <div class="topbar">
+          <div>
+            <h1 style="font-size:28px; margin-bottom:4px;">Bonjour Amina</h1>
+            <p class="muted" style="font-size:14.5px;">Vous avancez à un bon rythme. Voici la prochaine étape utile aujourd'hui.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="pill pill-muted">KiliPay · MVP · Côte d'Ivoire</span>
+            <button class="btn btn-secondary btn-sm" data-go="mentor">Parler à un mentor</button>
+          </div>
+        </div>
+
+        <!-- Single clear next action -->
+        <div class="hero-mission">
+          <div style="max-width:560px;">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
+              <span class="eyebrow" style="color:var(--accent);">Ma prochaine étape</span>
+              <span class="pill pill-green">4 minutes</span>
+            </div>
+            <h2 style="font-size:22px; margin-bottom:6px;">Clarifier la preuve de votre problème client</h2>
+            <p class="muted" style="font-size:14.5px;">Ajoutez une observation terrain concrète pour renforcer votre diagnostic et affiner vos prochaines priorités.</p>
+          </div>
+          <button class="btn btn-primary" data-go="mission" style="padding:14px 24px;">Continuer →</button>
+        </div>
+
+        <!-- 4 essential progress indicators (Momentum NEVER /100) -->
+        <div class="kpi-row">
+          <div class="kpi-card">
+            <div class="eyebrow">Momentum</div>
+            <div class="kpi-value" style="font-size:22px; color:var(--amber);">Régulière</div>
+            <div class="subtle" style="font-size:12px; margin-top:4px;">3 actions cette semaine</div>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">AFF Score</div>
+            <div class="kpi-value">68 <small>/ 100</small></div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%;"></div></div>
+            <div class="subtle" style="font-size:11.5px; margin-top:7px;">Confiance modérée</div>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">AFF Lab</div>
+            <div class="kpi-value">3 <small>/ 6 ex.</small></div>
+            <div class="bar-track"><div class="bar-fill" style="width:50%;"></div></div>
+            <div class="subtle" style="font-size:11.5px; margin-top:7px;">Sauvegarde auto active</div>
+          </div>
+          <div class="kpi-card">
+            <div class="eyebrow">Plan 30 jours</div>
+            <div class="kpi-value">45<small> %</small></div>
+            <div class="bar-track"><div class="bar-fill" style="width:45%;"></div></div>
+            <div class="subtle" style="font-size:11.5px; margin-top:7px;">5 / 11 actions faites</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <h3 style="font-size:16.5px;">Mes 3 priorités cette semaine</h3>
+              <span class="subtle" style="font-size:12.5px;">Semaine 2</span>
+            </div>
+            <div class="priority-item">
+              <div class="step-num done">✓</div>
+              <div style="flex:1;">
+                <div style="font-weight:600; font-size:14.5px; text-decoration:line-through; color:var(--subtle);">Finaliser la validation problème</div>
+                <div class="subtle" style="font-size:12.5px;">Terminé mardi</div>
+              </div>
+            </div>
+            <div class="priority-item">
+              <div class="step-num">2</div>
+              <div style="flex:1;">
+                <div style="font-weight:600; font-size:14.5px;">Terminer l'exercice Lab 4</div>
+                <div class="subtle" style="font-size:12.5px;">Modèle de revenus · 5 min</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-go="mission">Ouvrir</button>
+            </div>
+            <div class="priority-item">
+              <div class="step-num">3</div>
+              <div style="flex:1;">
+                <div style="font-weight:600; font-size:14.5px;">Débloquer mon plan 30 jours avec un mentor</div>
+                <div class="subtle" style="font-size:12.5px;">Disponible à tout moment</div>
+              </div>
+              <button class="btn btn-secondary btn-sm" data-go="mentor">Choisir</button>
+            </div>
+          </div>
+
+          <div class="card" style="background:var(--accent-soft); border-color:#CBE2D8; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="eyebrow" style="color:var(--accent);">Progrès récent</span>
+              <h3 style="font-size:18px; margin:8px 0;">3 étapes concrètes réalisées cette semaine</h3>
+              <p style="font-size:13.5px; color:#2C5044;">Vos hypothèses sont documentées et votre exercice Lab 3 est sauvegardé. Besoin d'un regard extérieur ? Un mentor est accessible à tout moment.</p>
+            </div>
+            <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" data-go="score">Voir mon AFF Score</button>
+              <button class="btn btn-ghost btn-sm" data-go="mentor" style="color:var(--accent);">Parler à un mentor →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="journey-strip" aria-label="Progression du parcours">
+          <div class="journey-node done"><span class="journey-dot"></span>Apprendre</div>
+          <span class="journey-arrow">→</span>
+          <div class="journey-node done"><span class="journey-dot"></span>Appliquer (Lab)</div>
+          <span class="journey-arrow">→</span>
+          <div class="journey-node current"><span class="journey-dot"></span>Diagnostiquer</div>
+          <span class="journey-arrow">→</span>
+          <div class="journey-node"><span class="journey-dot"></span>Progresser</div>
+          <span style="margin-left:auto; padding-left:12px;">
+            <button class="btn btn-secondary btn-sm" data-go="mentor">Besoin d'aide ? AFF Mentor</button>
+          </span>
+        </div>
+      </main>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="active" data-go="dashboard">Accueil</button>
+    <button data-go="mission">Étapes</button>
+    <button data-go="score">Score</button>
+    <button data-go="mentor">Mentor</button>
+  </nav>
+</section>
+
+<!-- 3. ÉTAPE GUIDÉE (ex-Micro-mission) -->
+<section id="mission" class="screen">
+  <div class="focus-shell">
+    <header class="focus-top">
+      <button class="btn btn-ghost btn-sm" data-go="dashboard">← Retour au tableau de bord</button>
+      <div style="display:flex; align-items:center; gap:10px; font-size:13px;">
+        <span class="muted">Étape 3 sur 6</span>
+        <div class="bar-track" style="width:110px;"><div class="bar-fill" style="width:50%;"></div></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn btn-ghost btn-sm" data-go="mentor" style="color:var(--accent);">Parler à un mentor</button>
+        <span class="pill pill-green" id="save-pill">● Sauvegardé auto</span>
+      </div>
+    </header>
+    <div class="focus-body">
+      <div class="focus-card card" style="padding:36px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px;">
+          <span class="eyebrow" style="color:var(--accent);">Preuve client</span>
+          <span class="pill pill-muted">⏱ 4 minutes estimées</span>
+        </div>
+        <h1 style="font-size:26px; margin-bottom:8px;">Qu'avez-vous déjà vérifié sur le terrain ?</h1>
+        <p class="muted" style="margin-bottom:24px;">Pas besoin d'un rapport parfait. Une réponse honnête permet à AFF d'adapter vos 3 prochaines actions.</p>
+
+        <div class="option-card" data-opt>
+          <div class="radio"></div>
+          <div><strong>Juste une idée pour l'instant</strong><div class="muted" style="font-size:13.5px;">Je n'ai pas encore interrogé de clients cibles.</div></div>
+        </div>
+        <div class="option-card selected" data-opt>
+          <div class="radio"></div>
+          <div><strong>J'ai parlé à 5–15 clients potentiels</strong><div class="muted" style="font-size:13.5px;">Certains ont confirmé le problème et décrit leur solution actuelle.</div></div>
+        </div>
+        <div class="option-card" data-opt>
+          <div class="radio"></div>
+          <div><strong>J'ai déjà des utilisateurs ou clients payants</strong><div class="muted" style="font-size:13.5px;">Il existe au moins une preuve de paiement ou d'usage répété.</div></div>
+        </div>
+
+        <label for="proof-note" style="display:block; font-size:13.5px; font-weight:600; margin:20px 0 8px;">En 2 phrases, quelle phrase de client vous a le plus marqué ?</label>
+        <textarea id="proof-note" class="coach-input" placeholder="Ex : « Chaque vendredi, je perds 3 heures à vérifier mes paiements Mobile Money un par un. »">« Sur nos 11 entretiens avec des commerçants à Cocody, 8 utilisent encore un cahier papier pour réconcilier leurs encaissements Wave et Orange Money. »</textarea>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:26px; gap:12px;">
+          <button class="btn btn-ghost" data-go="dashboard">Reprendre plus tard</button>
+          <button class="btn btn-primary" data-go="checkpoint">Valider cette étape →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. CHECKPOINT / SUCCESS SCREEN -->
+<section id="checkpoint" class="screen">
+  <div class="focus-shell">
+    <header class="focus-top">
+      <div class="brand" style="padding:0;">
+        <div class="brand-mark" style="width:26px;height:26px;font-size:12px;">A</div>
+        <span style="font-family:var(--font-display); font-weight:700; font-size:14px;">Africa Founders Factory</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button class="btn btn-ghost btn-sm" data-go="mentor" style="color:var(--accent);">Parler à un mentor</button>
+        <span class="pill pill-amber">Étape validée</span>
+      </div>
+    </header>
+    <div class="focus-body">
+      <div class="focus-card card" style="padding:44px 36px; text-align:center;">
+        <div class="check-circle">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B6B52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h1 style="font-size:27px; margin-bottom:8px;">Beau travail, Amina.</h1>
+        <p class="muted" style="max-width:440px; margin:0 auto 24px;">Votre preuve terrain a été enregistrée pour <strong>KiliPay</strong>. Elle met automatiquement à jour votre diagnostic et prépare vos futurs échanges avec un mentor.</p>
+
+        <div style="background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px 22px; text-align:left; margin-bottom:26px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:13.5px; font-weight:600;">Dynamique cette semaine</span>
+            <span class="pill pill-amber">Régulière</span>
+          </div>
+          <div style="font-size:13.5px; color:var(--ink); font-weight:500;">4 étapes concrètes réalisées depuis lundi</div>
+          <div class="subtle" style="font-size:12px; margin-top:4px;">Aucune perte en cas de pause — avancez simplement à votre rythme.</div>
+        </div>
+
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" data-go="score">Mettre à jour mon AFF Score →</button>
+          <button class="btn btn-secondary" data-go="dashboard">Retour à l'accueil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. AFF SCORE FLOW -->
+<section id="score" class="screen">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div><div class="brand-name">Africa Founders Factory</div><div class="brand-sub">Espace fondateur</div></div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item" data-go="dashboard">Accueil</button>
+          <button class="nav-item" data-go="mission">Étapes</button>
+          <button class="nav-item active" data-go="score">AFF Score</button>
+          <button class="nav-item" data-go="mission">AFF Lab <span class="subtle">3/6</span></button>
+          <button class="nav-item" data-go="mentor">AFF Mentor <span class="pill pill-amber">Dispo</span></button>
+        </div>
+      </div>
+      <div style="font-size:12px; color:var(--subtle); padding:10px;">Sauvegarde automatique · V2</div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">Diagnostic explicable</span>
+          <h1 style="font-size:28px; margin-top:2px;">Votre AFF Score</h1>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" data-go="mission">Mettre à jour une étape</button>
+          <button class="btn btn-primary btn-sm" data-go="mentor">Parler à un mentor</button>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid; grid-template-columns:220px 1fr; gap:32px; align-items:center; margin-bottom:20px;">
+        <div style="text-align:center; padding:10px 0; border-right:1px solid var(--line);">
+          <div style="font-family:var(--font-display); font-size:52px; font-weight:700; color:var(--accent); line-height:1;">68</div>
+          <div class="muted" style="font-size:13.5px; margin-top:4px;">sur 100</div>
+          <div style="margin-top:12px;"><span class="pill pill-amber">Confiance : Modérée (62%)</span></div>
+        </div>
+        <div>
+          <h2 style="font-size:19px; margin-bottom:14px;">Lecture rapide par pilier</h2>
+          <div style="display:grid; gap:12px;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:5px;"><span>Problème & preuve terrain</span><strong>82 / 100</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:82%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:5px;"><span>Modèle économique & prix</span><strong>54 / 100</strong></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:54%;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:5px;"><span>Acquisition & distribution</span><strong>61 / 100</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="width:61%;"></div></div>
+            </div>
+          </div>
+          <div class="disclaimer">
+            <span>ⓘ</span>
+            <span><strong>Indicateur pédagogique :</strong> l'AFF Score mesure la solidité actuelle de vos hypothèses et preuves. Il ne constitue ni une garantie de réussite, ni une promesse de financement.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h3 style="font-size:18px;">Vos 3 priorités — Feuille de route 30 / 60 / 90 jours</h3>
+          <button class="btn btn-secondary btn-sm" data-go="mentor">Challenger ce plan avec un mentor →</button>
+        </div>
+        <div class="priority-item">
+          <div class="step-num">1</div>
+          <div style="flex:1;"><strong>Tester un tarif pilote avec 5 commerçants</strong><div class="muted" style="font-size:13px;">Renforce le pilier Modèle économique · Horizon 0–30 jours</div></div>
+          <span class="pill pill-green">30 jours</span>
+        </div>
+        <div class="priority-item">
+          <div class="step-num">2</div>
+          <div style="flex:1;"><strong>Formaliser un canal d'acquisition répétable</strong><div class="muted" style="font-size:13px;">Convertir 10 nouveaux utilisateurs via parrainage terrain · Horizon 30–60 jours</div></div>
+          <span class="pill pill-muted">60 jours</span>
+        </div>
+        <div class="priority-item">
+          <div class="step-num">3</div>
+          <div style="flex:1;"><strong>Préparer une synthèse projet claire (1 page + pitch)</strong><div class="muted" style="font-size:13px;">Débloque automatiquement Pitch Lab · Horizon 60–90 jours</div></div>
+          <span class="pill pill-muted">90 jours</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- 6. AFF MENTOR — OUTCOME-FIRST & ACCESSIBLE EVERYWHERE -->
+<section id="mentor" class="screen">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div><div class="brand-name">Africa Founders Factory</div><div class="brand-sub">Espace fondateur</div></div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item" data-go="dashboard">Accueil</button>
+          <button class="nav-item" data-go="mission">Étapes</button>
+          <button class="nav-item" data-go="score">AFF Score</button>
+          <button class="nav-item" data-go="mission">AFF Lab <span class="subtle">3/6</span></button>
+          <button class="nav-item active" data-go="mentor">AFF Mentor</button>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">Accessible à tout moment de votre parcours</span>
+          <h1 style="font-size:28px; margin-top:2px;">Sortez avec un plan clair pour les 30 prochains jours</h1>
+          <p class="muted" style="font-size:14.5px; margin-top:4px;">Une séance stratégique 1:1 de 60 minutes avec <strong>Marouane Jebbar</strong> (Africa Founders Factory / CI Drone & Robotics).</p>
+        </div>
+      </div>
+
+      <div class="mentor-layout">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+              <div>
+                <span class="pill pill-green" style="margin-bottom:8px;">Résultat garanti : plan d'action écrit</span>
+                <h2 style="font-size:20px;">Ce que vous obtenez après la séance</h2>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-display); font-size:19px; font-weight:700;">Tarif à valider</div>
+                <div class="subtle" style="font-size:12px;">Carte · Mobile Money</div>
+              </div>
+            </div>
+            <div style="margin-top:14px; font-size:14px; display:grid; gap:9px;">
+              <div>✓ <strong>Une réponse directe à votre blocage actuel</strong> (offre, prix, traction ou pitch)</div>
+              <div>✓ <strong>Vos 3 prochaines validations terrain priorisées</strong> avec objectifs concrets</div>
+              <div>✓ <strong>Un compte-rendu écrit sous 24 h</strong> ajouté automatiquement à votre feuille de route</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:16px;">Choisir un créneau (heure GMT Abidjan)</h3>
+            <div class="slot-grid">
+              <button class="slot">Mar 22 déc · 10:00</button>
+              <button class="slot selected">Mar 22 déc · 15:00</button>
+              <button class="slot">Mer 23 déc · 11:00</button>
+              <button class="slot">Jeu 24 déc · 09:30</button>
+              <button class="slot">Lun 28 déc · 14:00</button>
+              <button class="slot">Mar 29 déc · 16:00</button>
+            </div>
+            <div style="margin-top:20px;">
+              <button class="btn btn-primary btn-block">Réserver ce créneau →</button>
+              <p class="subtle" style="font-size:12px; text-align:center; margin-top:8px;">Paiement sécurisé · Confirmation et lien visio envoyés par email</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="background:var(--accent-soft); border-color:#CBE2D8; align-self:start;">
+          <span class="eyebrow" style="color:var(--accent);">Zéro dossier à refaire</span>
+          <h3 style="font-size:18px; margin:8px 0 6px;">Votre séance est déjà préparée</h3>
+          <p style="font-size:13.5px; color:#2C5044; margin-bottom:14px;">Nous utilisons automatiquement vos données existantes pour ne pas perdre de temps en séance :</p>
+          <div class="auto-prep-item"><span>Votre profil projet</span><span class="pill pill-green">✓ Prêt</span></div>
+          <div class="auto-prep-item"><span>Diagnostic AFF Score</span><span class="pill pill-green">✓ 68/100</span></div>
+          <div class="auto-prep-item"><span>Vos exercices Lab</span><span class="pill pill-green">✓ 3 / 6 ex.</span></div>
+          <div class="auto-prep-item"><span>Votre feuille de route 30/60/90 j</span><span class="pill pill-green">✓ 45 %</span></div>
+          <div class="auto-prep-item"><span>Dernier blocage identifié</span><span class="pill pill-green">✓ Inclus</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- 7. SUPER ADMIN DASHBOARD (/admin) — ACTION-FIRST -->
+<section id="admin" class="screen">
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div><div class="brand-name" style="color:#fff;">AFF Console</div><div class="brand-sub" style="color:#7EE0BF;">SUPER_ADMIN · Privé</div></div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item active" data-go="admin">À traiter aujourd'hui <span class="pill pill-amber" style="margin-left:auto;">4</span></button>
+          <button class="nav-item" data-go="candidate">Candidats & Startups</button>
+          <button class="nav-item">Funnel & Abandons</button>
+          <button class="nav-item">Séances Mentor</button>
+          <button class="nav-item">Paiements & Droits</button>
+          <button class="nav-item">Journal système</button>
+        </div>
+      </div>
+      <div style="padding:12px 10px 0; border-top:1px solid rgba(255,255,255,.1); font-size:12px; color:#9FB0A9;">
+        <div>Accès protégé · 2FA requis</div>
+        <div style="color:#7EE0BF; margin-top:2px;">Non visible côté Founder</div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="topbar">
+        <div>
+          <span class="eyebrow" style="color:var(--accent);">Console privée · /admin</span>
+          <h1 style="font-size:26px; margin-top:2px;">Actions à traiter aujourd'hui</h1>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <span class="pill pill-muted">Données illustratives</span>
+          <button class="btn btn-secondary btn-sm">Actualiser</button>
+        </div>
+      </div>
+
+      <!-- PRIORITY BLOCK: Today's actions -->
+      <div class="card" style="margin-bottom:22px; border-left:4px solid var(--amber-bar);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="font-size:17px;">4 actions prioritaires</h2>
+          <span class="subtle" style="font-size:12.5px;">Triées par urgence</span>
+        </div>
+        <div class="priority-item">
+          <span class="pill pill-green" style="min-width:98px; justify-content:center;">Mentor</span>
+          <div style="flex:1;"><strong>Préparer la séance de Kofi Mensah (AgriPulse)</strong><div class="subtle" style="font-size:12.5px;">Paiement confirmé · Créneau demain à 15:00 GMT</div></div>
+          <button class="btn btn-primary btn-sm" data-go="candidate">Ouvrir le dossier</button>
+        </div>
+        <div class="priority-item">
+          <span class="pill pill-amber" style="min-width:98px; justify-content:center;">Compte-rendu</span>
+          <div style="flex:1;"><strong>Envoyer le compte-rendu de Moussa Traoré</strong><div class="subtle" style="font-size:12.5px;">Séance réalisée hier · Actions à injecter dans sa Roadmap</div></div>
+          <button class="btn btn-secondary btn-sm" data-go="candidate">Rédiger</button>
+        </div>
+        <div class="priority-item">
+          <span class="pill pill-danger" style="min-width:98px; justify-content:center;">Relance</span>
+          <div style="flex:1;"><strong>Fatou Diallo (SanteLink) inactive depuis 9 jours</strong><div class="subtle" style="font-size:12.5px;">Bloquée à l'exercice Lab 2 · Message d'aide conseillé</div></div>
+          <button class="btn btn-secondary btn-sm" data-go="candidate">Voir la fiche</button>
+        </div>
+        <div class="priority-item">
+          <span class="pill pill-muted" style="min-width:98px; justify-content:center;">Vérification</span>
+          <div style="flex:1;"><strong>Confirmer l'accès Ebook + Lab d'Amina Koné</strong><div class="subtle" style="font-size:12.5px;">Paiement Mobile Money reçu · Vérifier livraison email</div></div>
+          <button class="btn btn-secondary btn-sm" data-go="candidate">Vérifier</button>
+        </div>
+      </div>
+
+      <div class="admin-kpis">
+        <div class="kpi-card"><div class="eyebrow">Fondateurs inscrits</div><div class="kpi-value">142</div><div class="subtle" style="font-size:12px;">+18 cette semaine</div></div>
+        <div class="kpi-card"><div class="eyebrow">AFF Score moyen</div><div class="kpi-value">59 <small>/ 100</small></div><div class="subtle" style="font-size:12px;">Sur 84 diagnostics</div></div>
+        <div class="kpi-card"><div class="eyebrow">Séances Mentor</div><div class="kpi-value">11</div><div class="subtle" style="font-size:12px;">4 confirmées à venir</div></div>
+        <div class="kpi-card"><div class="eyebrow">Inactifs &gt; 7 j</div><div class="kpi-value" style="color:var(--danger);">23</div><div class="subtle" style="font-size:12px;">À relancer avec soin</div></div>
+      </div>
+
+      <div class="two-col" style="grid-template-columns:1.2fr 1fr;">
+        <div class="card">
+          <h3 style="font-size:16px; margin-bottom:12px;">Funnel de conversion (points d'abandon)</h3>
+          <div class="funnel-row"><span>Landing</span><div class="funnel-track"><div class="funnel-fill" style="width:100%;"></div></div><strong>100%</strong></div>
+          <div class="funnel-row"><span>Diagnostic commencé</span><div class="funnel-track"><div class="funnel-fill" style="width:42%;"></div></div><strong>42%</strong></div>
+          <div class="funnel-row"><span>Diagnostic terminé</span><div class="funnel-track"><div class="funnel-fill drop" style="width:28%;"></div></div><strong>28%</strong></div>
+          <div class="funnel-row"><span>Compte créé</span><div class="funnel-track"><div class="funnel-fill" style="width:21%;"></div></div><strong>21%</strong></div>
+          <div class="funnel-row"><span>1ère étape faite</span><div class="funnel-track"><div class="funnel-fill" style="width:17%;"></div></div><strong>17%</strong></div>
+          <div class="funnel-row"><span>Ebook / Lab acheté</span><div class="funnel-track"><div class="funnel-fill drop" style="width:9%;"></div></div><strong>9%</strong></div>
+          <div class="funnel-row"><span>Mentor consulté</span><div class="funnel-track"><div class="funnel-fill" style="width:7%;"></div></div><strong>7%</strong></div>
+          <div class="funnel-row"><span>Paiement réussi</span><div class="funnel-track"><div class="funnel-fill" style="width:3.5%;"></div></div><strong>3.5%</strong></div>
+          <div class="funnel-row"><span>Session réalisée</span><div class="funnel-track"><div class="funnel-fill" style="width:3.1%;"></div></div><strong>3.1%</strong></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:16px;">Activité récente</h3>
+            <span class="subtle" style="font-size:12px;">Refresh léger</span>
+          </div>
+          <div class="feed-item"><div class="feed-dot"></div><div><strong>Amina Koné</strong> a terminé l'étape <em>Preuve client</em><div class="subtle" style="font-size:12px;">Il y a 4 min · Rythme régulier</div></div></div>
+          <div class="feed-item"><div class="feed-dot amber"></div><div><strong>Youssef Benali</strong> a commencé <em>AFF Score</em><div class="subtle" style="font-size:12px;">Il y a 22 min</div></div></div>
+          <div class="feed-item"><div class="feed-dot"></div><div><strong>Paiement confirmé</strong> — Séance Mentor 60 min (Kofi Mensah)<div class="subtle" style="font-size:12px;">Il y a 1 h · Confirmation envoyée</div></div></div>
+          <div class="feed-item"><div class="feed-dot red"></div><div><strong>Alerte inactivité</strong> — Fatou Diallo inactive depuis 9 j<div class="subtle" style="font-size:12px;">Bloquée à Lab 2</div></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0; overflow:hidden;">
+        <div style="padding:18px 22px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;">
+          <h3 style="font-size:16px;">Candidats récents (cliquez pour ouvrir la fiche)</h3>
+        </div>
+        <table class="clean">
+          <thead><tr><th>Fondateur</th><th>Startup</th><th>Dynamique</th><th>AFF Score</th><th>Lab</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr class="clickable" data-go="candidate"><td><strong>Amina Koné</strong></td><td>KiliPay (CI)</td><td><span class="pill pill-amber">Régulière</span></td><td><strong>68</strong></td><td>3 / 6</td><td><span class="pill pill-green">Actif</span></td></tr>
+            <tr class="clickable" data-go="candidate"><td><strong>Kofi Mensah</strong></td><td>AgriPulse (GH)</td><td><span class="pill pill-green">Forte</span></td><td><strong>74</strong></td><td>5 / 6</td><td><span class="pill pill-green">Mentor réservé</span></td></tr>
+            <tr class="clickable" data-go="candidate"><td><strong>Fatou Diallo</strong></td><td>SanteLink (SN)</td><td><span class="pill pill-muted">En pause</span></td><td><strong>49</strong></td><td>2 / 6</td><td><span class="pill pill-danger">Inactif 9 j</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- 8. SUPER ADMIN CANDIDATE DETAIL -->
+<section id="candidate" class="screen">
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div><div class="brand-name" style="color:#fff;">AFF Console</div><div class="brand-sub" style="color:#7EE0BF;">SUPER_ADMIN · Privé</div></div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-item" data-go="admin">À traiter aujourd'hui <span class="pill pill-amber" style="margin-left:auto;">4</span></button>
+          <button class="nav-item active" data-go="candidate">Candidats & Startups</button>
+          <button class="nav-item">Funnel & Abandons</button>
+          <button class="nav-item">Séances Mentor</button>
+          <button class="nav-item">Paiements & Droits</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <button class="btn btn-ghost btn-sm" data-go="admin" style="margin-bottom:12px;">← Retour à /admin</button>
+      <div class="topbar" style="margin-bottom:20px;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <div class="avatar" style="width:46px;height:46px;font-size:16px;">AK</div>
+          <div>
+            <h1 style="font-size:25px;">Amina Koné — KiliPay</h1>
+            <div class="muted" style="font-size:13.5px;">FinTech · MVP · Abidjan, Côte d'Ivoire · Inscrite le 4 déc. 2026</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm">Exporter synthèse</button>
+          <button class="btn btn-primary btn-sm">Planifier suivi Mentor</button>
+        </div>
+      </div>
+
+      <div class="admin-kpis">
+        <div class="kpi-card"><div class="eyebrow">Momentum</div><div class="kpi-value" style="font-size:22px; color:var(--amber);">Régulière</div><div class="subtle" style="font-size:12px;">4 étapes cette semaine</div></div>
+        <div class="kpi-card"><div class="eyebrow">AFF Score</div><div class="kpi-value">68 <small>/ 100</small></div><div class="subtle" style="font-size:12px;">+6 pts vs v1</div></div>
+        <div class="kpi-card"><div class="eyebrow">AFF Lab</div><div class="kpi-value">3 <small>/ 6</small></div><div class="subtle" style="font-size:12px;">Ex. 4 en cours</div></div>
+        <div class="kpi-card"><div class="eyebrow">Paiements</div><div class="kpi-value">1</div><div class="subtle" style="font-size:12px;">Pack Ebook + Lab</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="font-size:16px; margin-bottom:12px;">Dernières réponses AFF Lab & Preuves</h3>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:10px; font-size:13.5px; margin-bottom:12px;">
+            <div class="eyebrow" style="color:var(--accent); margin-bottom:4px;">Lab 3 · Preuve problème</div>
+            « Sur nos 11 entretiens avec des commerçants à Cocody, 8 utilisent encore un cahier papier pour réconcilier leurs encaissements Wave et Orange Money. »
+          </div>
+          <div style="padding:12px 14px; background:var(--bg); border-radius:10px; font-size:13.5px;">
+            <div class="eyebrow" style="margin-bottom:4px;">Historique AFF Score</div>
+            <div>v1 (6 déc.) : <strong>62 / 100</strong> — Confiance faible (41%)</div>
+            <div style="margin-top:4px;">v2 (18 déc.) : <strong>68 / 100</strong> — Confiance modérée (62%)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:16px; margin-bottom:12px;">Timeline & Actions système</h3>
+          <div class="feed-item"><div class="feed-dot"></div><div>Étape <em>Preuve client</em> validée<div class="subtle" style="font-size:12px;">Aujourd'hui · Dynamique régulière</div></div></div>
+          <div class="feed-item"><div class="feed-dot"></div><div>Droits <strong>EBOOK + LAB</strong> activés<div class="subtle" style="font-size:12px;">10 déc. · Paiement confirmé</div></div></div>
+          <div class="feed-item"><div class="feed-dot amber"></div><div>Compte-rendu Mentor<div class="subtle" style="font-size:12px;">Aucune séance réalisée encore</div></div></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get("clean") === "1") document.body.classList.add("clean");
+
+  function show(id) {
+    const target = document.getElementById(id) ? id : "dashboard";
+    document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === target));
+    document.querySelectorAll(".proto-bar button[data-go]").forEach(b => b.classList.toggle("active", b.dataset.go === target));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (location.hash.slice(1) !== target) history.replaceState(null, "", "#" + target + (location.search || ""));
+  }
+
+  document.addEventListener("click", (e) => {
+    const go = e.target.closest("[data-go]");
+    if (go) { show(go.dataset.go); return; }
+    const opt = e.target.closest("[data-opt]");
+    if (opt) {
+      opt.parentElement.querySelectorAll("[data-opt]").forEach(o => o.classList.remove("selected"));
+      opt.classList.add("selected");
+      const pill = document.getElementById("save-pill");
+      if (pill) { pill.textContent = "● Sauvegardé à l'instant"; }
+    }
+    const slot = e.target.closest(".slot");
+    if (slot) {
+      slot.parentElement.querySelectorAll(".slot").forEach(s => s.classList.remove("selected"));
+      slot.classList.add("selected");
+    }
+  });
+
+  const note = document.getElementById("proof-note");
+  if (note) {
+    note.addEventListener("input", () => {
+      const pill = document.getElementById("save-pill");
+      if (pill) pill.textContent = "● Sauvegarde en cours…";
+      clearTimeout(window.__st);
+      window.__st = setTimeout(() => { if (pill) pill.textContent = "● Sauvegardé auto"; }, 350);
+    });
+  }
+
+  show(location.hash.slice(1) || "dashboard");
+</script>
+</body>
+</html>
