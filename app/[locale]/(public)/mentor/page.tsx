@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { Container } from "@/components/ui/Container";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PricingCard } from "@/components/ui/PricingCard";
+import { Card } from "@/components/ui/Card";
+
+type Door = { title: string; product: string; price: string };
+type Pack = { name: string; price: string; body: string; note?: string };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata.mentor" });
+  return { title: t("title"), description: t("description") };
+}
+
+export default async function MentorPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations("mentor");
+  const doors = t.raw("entryDoors.doors") as Door[];
+  const catalog = t.raw("catalog") as Pack[];
+
+  return (
+    <>
+      <Container narrow className="py-16 text-center sm:py-24 lg:py-28">
+        <Eyebrow>{t("hero.eyebrow")}</Eyebrow>
+        <h1 className="mx-auto mb-5 max-w-2xl font-heading text-[30px] font-semibold leading-[1.25] text-aff-text sm:text-[44px]">
+          {t("hero.headline")}
+        </h1>
+        <p className="mx-auto max-w-xl text-[15px] leading-relaxed text-aff-muted sm:text-lg sm:leading-[1.65]">
+          {t("hero.body")}
+        </p>
+      </Container>
+
+      <section className="px-6 pb-16 sm:px-10 lg:px-[120px]">
+        <Container>
+          <h2 className="mb-7 text-center font-heading text-lg font-semibold text-aff-text">
+            {t("entryDoors.headline")}
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {doors.map((door) => (
+              <Card key={door.title} padding="md">
+                <div className="mb-1.5 text-[13px] font-semibold text-aff-accent">
+                  {door.title}
+                </div>
+                <div className="mb-2 font-heading text-base font-semibold text-aff-text">
+                  {door.product}
+                </div>
+                <div className="font-serif text-lg text-aff-muted">{door.price}</div>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-aff-bg3/40 px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
+        <Container>
+          <SectionHeading size="sm">{t("catalogHeadline")}</SectionHeading>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog.map((pack) => (
+              <PricingCard
+                key={pack.name}
+                title={pack.name}
+                price={pack.price}
+                description={pack.note}
+                features={[pack.body]}
+                ctaLabel={t("cta")}
+                ctaHref="/join"
+              />
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}

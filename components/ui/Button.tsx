@@ -2,8 +2,19 @@ import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "secondaryOnDark";
 
+/*
+ * NOTE: these are the only variants Button knows about on purpose. Tailwind
+ * v4 generates utility classes on demand, in scan order — NOT in the order
+ * they appear in a className string — so when two conflicting utilities
+ * (e.g. text-aff-text and text-aff-dark-fg) both target `color`, whichever
+ * happens first in the generated stylesheet wins, regardless of which one
+ * is "last" in the JSX. Overriding a variant's text/border color via an
+ * extra className on the call site is NOT reliable (this is exactly how a
+ * "Parler à un mentor" button went invisible on a dark panel before this
+ * comment existed). Add a real variant here instead.
+ */
 const variantClasses: Record<Variant, string> = {
   // Bold violet fill; a dedicated --aff-cta-fg (white) keeps text AA-safe
   // regardless of what --aff-text resolves to on the page's light surface.
@@ -11,6 +22,9 @@ const variantClasses: Record<Variant, string> = {
   secondary:
     "bg-transparent text-aff-text border border-aff-line hover:border-aff-accent hover:text-aff-accent",
   ghost: "bg-transparent text-aff-muted hover:text-aff-text",
+  // Outline button meant to sit on a dark ("noir profond") panel.
+  secondaryOnDark:
+    "bg-transparent text-aff-dark-fg border border-aff-dark-line hover:border-aff-periwinkle hover:text-aff-periwinkle",
 };
 
 const baseClasses =

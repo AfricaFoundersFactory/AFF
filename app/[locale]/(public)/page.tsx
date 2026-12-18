@@ -2,23 +2,12 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { HeroSection } from "@/components/home/HeroSection";
-import { HeroJourneySection } from "@/components/home/HeroJourneySection";
-import { ProblemSection } from "@/components/home/ProblemSection";
-import { FactorySection } from "@/components/home/FactorySection";
-import { ScoringSection } from "@/components/home/ScoringSection";
-import { ScoreCycleSection } from "@/components/home/ScoreCycleSection";
-import { ScoreToActionSection } from "@/components/home/ScoreToActionSection";
-import { ProgressTrackingSection } from "@/components/home/ProgressTrackingSection";
-import { FounderProfileSection } from "@/components/home/FounderProfileSection";
-import { PitchLabSection } from "@/components/home/PitchLabSection";
-import { PitchLiveTeaserSection } from "@/components/home/PitchLiveTeaserSection";
-import { StartupReadinessSection } from "@/components/home/StartupReadinessSection";
-import { PersonalizedRoadmapSection } from "@/components/home/PersonalizedRoadmapSection";
-import { ExpertFeedbackSection } from "@/components/home/ExpertFeedbackSection";
-import { CommunitySection } from "@/components/home/CommunitySection";
-import { ResourcesTeaserSection } from "@/components/home/ResourcesTeaserSection";
-import { DiasporaSection } from "@/components/home/DiasporaSection";
-import { FinalCtaSection } from "@/components/home/FinalCtaSection";
+import { HowItWorksSection } from "@/components/home/HowItWorksSection";
+import { ScoreTeaserSection } from "@/components/home/ScoreTeaserSection";
+import { CoachingDoorsSection } from "@/components/home/CoachingDoorsSection";
+import { WhyAffSection } from "@/components/home/WhyAffSection";
+import { MarouaneSection } from "@/components/home/MarouaneSection";
+import { FinalCtaDarkSection } from "@/components/home/FinalCtaDarkSection";
 
 export async function generateMetadata({
   params,
@@ -30,6 +19,14 @@ export async function generateMetadata({
   return { title: t("title"), description: t("description") };
 }
 
+/**
+ * R03 home: short and editorial (mission §16), replacing the previous
+ * 17-section long-scroll SaaS-style page. Business logic for the sections
+ * removed here (problem/factory/scoreCycle/progress/pitchLab teasers, etc.)
+ * is untouched and still used on their own dedicated public pages
+ * (/founders, /pitch-live, /resources, ...) — only the home composition
+ * changes.
+ */
 export default async function HomePage({
   params,
 }: {
@@ -41,23 +38,12 @@ export default async function HomePage({
   return (
     <>
       <HeroSection />
-      <HeroJourneySection />
-      <ProblemSection />
-      <FactorySection />
-      <ScoringSection />
-      <ScoreCycleSection />
-      <ScoreToActionSection />
-      <ProgressTrackingSection />
-      <FounderProfileSection />
-      <PitchLabSection />
-      <PitchLiveTeaserSection />
-      <StartupReadinessSection />
-      <PersonalizedRoadmapSection />
-      <ExpertFeedbackSection />
-      <CommunitySection />
-      <ResourcesTeaserSection />
-      <DiasporaSection />
-      <FinalCtaSection />
+      <HowItWorksSection />
+      <ScoreTeaserSection />
+      <CoachingDoorsSection />
+      <WhyAffSection />
+      <MarouaneSection />
+      <FinalCtaDarkSection />
     </>
   );
 }

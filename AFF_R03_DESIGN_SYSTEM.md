@@ -50,14 +50,28 @@ Green is not part of the brand palette. Where a status needs a "positive"
 color, use violet, indigo/blue, neutral gray, or soft orange — never green,
 per mission doctrine (§13).
 
-### A cascade pitfall fixed here
+### Two cascade pitfalls fixed here
 
-`app/globals.css` sets base element rules (`a`, `body`, `::selection`,
-`:focus-visible`) inside `@layer base`. **Do not move them back to unlayered
-CSS.** Unlayered CSS always outranks Tailwind's layered utilities in the
-cascade regardless of specificity — an unlayered `a { color: ... }` would
-silently override `text-aff-cta-fg` (or any text-color utility) on every
-`<Link>`-based button, which is exactly the bug this fixes.
+1. `app/globals.css` sets base element rules (`a`, `body`, `::selection`,
+   `:focus-visible`) inside `@layer base`. **Do not move them back to
+   unlayered CSS.** Unlayered CSS always outranks Tailwind's layered
+   utilities in the cascade regardless of specificity — an unlayered
+   `a { color: ... }` would silently override `text-aff-cta-fg` (or any
+   text-color utility) on every `<Link>`-based button, which is exactly the
+   bug this fixes.
+
+2. **Never override a `Button`/`ButtonLink` variant's text/border color via
+   an extra `className` at the call site.** Tailwind v4 generates utility
+   classes on demand, in scan order — not in the order they appear in a
+   `className` string — so when two utilities both target the same
+   property (e.g. `text-aff-text` from the `secondary` variant and
+   `text-aff-dark-fg` passed in `className` to put that same button on a
+   dark panel), whichever happens to come first in the generated
+   stylesheet wins, regardless of position in the JSX. This made a
+   "Parler à un mentor" button genuinely invisible (ink text on an ink
+   background) in the home page's dark closing panel. The fix is
+   `Button`'s `secondaryOnDark` variant — add a real variant for a new
+   context instead of trying to override colors from outside.
 
 ## 2. Typography
 

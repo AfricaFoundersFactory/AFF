@@ -28,11 +28,14 @@ export async function Footer() {
               <Link href="/mission" className="text-sm text-aff-text no-underline hover:text-aff-accent">
                 {tn("mission")}
               </Link>
+              <Link href="/score" className="text-sm text-aff-text no-underline hover:text-aff-accent">
+                {tn("score")}
+              </Link>
+              <Link href="/mentor" className="text-sm text-aff-text no-underline hover:text-aff-accent">
+                {tn("mentor")}
+              </Link>
               <Link href="/founders" className="text-sm text-aff-text no-underline hover:text-aff-accent">
                 {tn("founders")}
-              </Link>
-              <Link href="/#founder-scoring" className="text-sm text-aff-text no-underline hover:text-aff-accent">
-                {t("scoring")}
               </Link>
               <Link href="/pitch-live" className="text-sm text-aff-text no-underline hover:text-aff-accent">
                 {tn("pitchLive")}

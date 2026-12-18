@@ -47,7 +47,7 @@ export async function HeroSection() {
         className="pointer-events-none absolute left-1/2 top-[-140px] h-[420px] w-[480px] -translate-x-1/2 rounded-full blur-md sm:top-[-220px] sm:h-[700px] sm:w-[1100px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(23,201,154,0.20) 0%, rgba(34,184,214,0.08) 45%, rgba(0,26,45,0) 72%)",
+            "radial-gradient(circle, rgba(108,44,246,0.16) 0%, rgba(158,167,242,0.10) 45%, rgba(247,246,242,0) 72%)",
         }}
       />
 
@@ -127,11 +127,11 @@ export async function HeroSection() {
             "mb-7 flex w-full max-w-sm flex-col gap-3 sm:mb-10 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4",
           )}
         >
-          <ButtonLink href="/join" block className="sm:w-auto">
-            {tc("joinCta")}
+          <ButtonLink href="/score" block className="sm:w-auto">
+            {tc("scoreCta")}
           </ButtonLink>
-          <ButtonLink href="/pitch-live" variant="secondary" block className="sm:w-auto">
-            {tc("pitchCta")}
+          <ButtonLink href="/mentor" variant="secondary" block className="sm:w-auto">
+            {tc("mentorCta")}
           </ButtonLink>
         </div>
         <div className="text-[10.5px] font-semibold tracking-[0.16em] text-aff-muted sm:text-[12.5px]">

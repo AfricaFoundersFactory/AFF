@@ -12,8 +12,8 @@ export async function Header() {
 
   const items = [
     { href: "/mission", label: t("mission") },
-    { href: "/founders", label: t("founders") },
-    { href: "/pitch-live", label: t("pitchLive") },
+    { href: "/score", label: t("score") },
+    { href: "/mentor", label: t("mentor") },
     { href: "/community", label: t("community") },
     { href: "/resources", label: t("resources") },
     { href: "/about", label: t("about") },

@@ -6,7 +6,9 @@
     "community": "Community",
     "resources": "Resources",
     "about": "About",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "score": "AFF Score",
+    "mentor": "AFF Mentor"
   },
   "common": {
     "joinCta": "Join the Community",
@@ -18,7 +20,12 @@
     "backHome": "Back to home",
     "illustrativeData": "Illustrative data.",
     "siteName": "Africa Founders Factory",
-    "siteUrl": "AfricaFoundersFactory.com"
+    "siteUrl": "AfricaFoundersFactory.com",
+    "scoreCta": "Take my AFF Score",
+    "mentorCta": "Talk to a mentor",
+    "freePrice": "Free",
+    "fcfa": "FCFA",
+    "placeholderNote": "Administrative information to be completed by the owner."
   },
   "footer": {
     "mission": "A pan-African community where founders build, pitch, get challenged and grow.",
@@ -37,11 +44,11 @@
   "home": {
     "hero": {
       "eyebrow": "THE PAN-AFRICAN FOUNDER COMMUNITY",
-      "headlinePre": "Africa doesn't lack ideas.",
-      "headlineMid": "It needs",
-      "headlineAccent": "stronger founders",
+      "headlinePre": "Building a startup is hard.",
+      "headlineMid": "Deciding what to do next",
+      "headlineAccent": "shouldn't be",
       "headlineEnd": ".",
-      "body": "Africa Founders Factory is a community where entrepreneurs challenge their ideas, sharpen their pitch, strengthen their ventures and connect with people who can help them move forward.",
+      "body": "AFF turns your assumptions, your evidence and your blockers into concrete next actions — with a structured diagnostic, a roadmap, and a human mentor when it matters.",
       "tagline": "FOUNDERS · EXPERTS · MENTORS · DIASPORA · ECOSYSTEM"
     },
     "heroJourney": {
@@ -383,10 +390,104 @@
       "body": "Africa Founders Factory aims to connect entrepreneurial talent across African markets with experienced professionals, operators and members of the African diaspora."
     },
     "finalCta": {
-      "headline1": "Your startup doesn't need to be perfect to enter the Factory.",
-      "headline2": "It needs to be",
-      "headlineAccent": "ready to improve",
-      "headlineEnd": "."
+      "headline": "You're not buying an hour of coaching.",
+      "accent": "You're buying a structured resolution to your problem.",
+      "scoreCta": "Take my AFF Score",
+      "mentorCta": "Talk to a mentor"
+    },
+    "howItWorks": {
+      "eyebrow": "HOW AFF WORKS",
+      "headline": "Three steps, not twelve tools.",
+      "steps": [
+        {
+          "title": "Diagnose",
+          "body": "Understand where you really are — not where you think you are."
+        },
+        {
+          "title": "Prioritize",
+          "body": "Identify the 3 things that deserve your attention right now."
+        },
+        {
+          "title": "Act",
+          "body": "Turn the diagnostic into a plan, short steps, and decisions."
+        }
+      ]
+    },
+    "scoreTeaser": {
+      "eyebrow": "AFF SCORE",
+      "headline": "A diagnostic, not a grade.",
+      "body": "AFF Score measures your readiness on the dimensions that matter — problem & market, product, business model, traction — with an honest confidence level on what's proven and what isn't yet.",
+      "disclaimer": "AFF Score is an educational tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding.",
+      "cta": "Take my AFF Score for free",
+      "confidenceLabel": "Confidence",
+      "sampleDimensions": [
+        {
+          "label": "Problem & Market",
+          "value": 74
+        },
+        {
+          "label": "Product",
+          "value": 61
+        },
+        {
+          "label": "Business model",
+          "value": 55
+        },
+        {
+          "label": "Traction",
+          "value": 48
+        }
+      ]
+    },
+    "coachingDoors": {
+      "eyebrow": "AFF MENTOR",
+      "headline": "One precise problem. One clear door.",
+      "body": "No need to pick between twelve offers. Tell us where you stand.",
+      "doors": [
+        {
+          "title": "I'm stuck",
+          "product": "AFF Diagnostic",
+          "price": "50,000",
+          "description": "One session to identify the real blocker and leave with 3 priorities and a 30-day plan."
+        },
+        {
+          "title": "I want to structure my startup",
+          "product": "AFF Founder OS — 30 days",
+          "price": "300,000",
+          "description": "A guided month to bring order: priorities, rituals, roadmap, follow-up."
+        },
+        {
+          "title": "I'm preparing a raise",
+          "product": "Investor Ready / Fundraising Ready",
+          "price": "from 175,000",
+          "description": "An honest audit of your investor case, then a full sprint once you're ready to raise."
+        },
+        {
+          "title": "I have a specific need",
+          "product": "Specialized sprints",
+          "price": "see the catalog",
+          "description": "Business model, B2B deal, pitch, grant, data room, product architecture, decision room."
+        }
+      ],
+      "cta": "See all sprints"
+    },
+    "whyAff": {
+      "eyebrow": "WHY AFF",
+      "headline": "AFF isn't just a conversation with a coach.",
+      "body": "It combines startup data, a structured diagnostic, short steps, a roadmap and a human mentor — so every conversation starts from a real state of play, not a blank page.",
+      "points": [
+        "Startup data centralized in your project profile",
+        "A structured diagnostic (AFF Score) instead of a gut feeling",
+        "Short 2-to-5-minute steps, with autosave",
+        "A roadmap that updates with your evidence",
+        "A human mentor when a decision really matters"
+      ]
+    },
+    "marouane": {
+      "eyebrow": "LEAD MENTOR",
+      "name": "Marouane Jebbar",
+      "role": "Founder, Africa Founders Factory",
+      "bio": "Tech entrepreneur, founder of Côte d'Ivoire Drone, with a background in Business Intelligence in Geneva, B2B and institutional partnerships, grants (Africa4Future — Airbus/GIZ Top 10, Solana Foundation grantee) and innovation (Innovation Ambassador, Côte d'Ivoire). He works with founders on product, architecture, data, fundraising and institutional partnerships."
     }
   },
   "readinessStages": [
@@ -624,8 +725,119 @@
     "body": "Our full privacy policy is being finalized alongside the platform. In the meantime, information submitted through this site (community applications, pitch submissions) is used only to operate Africa Founders Factory and is not sold to third parties."
   },
   "terms": {
-    "title": "Terms of Service",
-    "body": "Africa Founders Factory is currently a community, not a commercial service — there are no paid plans, subscriptions or fundraising guarantees. Full terms will be published as the platform develops."
+    "title": "Terms of Sale and Use",
+    "intro": "These terms are a structuring draft for Africa Founders Factory's (AFF) future terms of sale and use. They cover the topics required below; missing administrative information is clearly flagged and must be validated by the owner before final publication.",
+    "placeholderNotice": "Fields marked [Administrative data to be completed by the owner — not available at this time] are not invented: they are waiting for real data from the owner.",
+    "sections": [
+      {
+        "title": "1. Provider identification",
+        "body": "Africa Founders Factory (AFF) is a brand and activity operated by CI Drone & Robotics. Company registration: [Administrative data to be completed by the owner — not available at this time]. Address: [Administrative data to be completed by the owner — not available at this time]. Tax ID: [Administrative data to be completed by the owner — not available at this time]. Phone: [Administrative data to be completed by the owner — not available at this time]. Legal email: [Administrative data to be completed by the owner — not available at this time]."
+      },
+      {
+        "title": "2. Nature of services",
+        "body": "AFF offers a founder-readiness diagnostic (AFF Score), tracking tools (roadmap, Data Room, Pitch Lab) and structured coaching sessions (AFF Mentor) described on the Coaching page."
+      },
+      {
+        "title": "3. AFF Score",
+        "body": "AFF Score is an educational self-diagnostic tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding."
+      },
+      {
+        "title": "4. Orders",
+        "body": "An order is confirmed once a pack is selected, an objective and a slot are chosen, and payment is validated by the payment provider."
+      },
+      {
+        "title": "5. Pricing",
+        "body": "Prices are expressed in CFA Francs (FCFA), all taxes included unless stated otherwise, and may change. The price applied is the one shown at the time of the order."
+      },
+      {
+        "title": "6. Payment",
+        "body": "Payment is made via Mobile Money or card through a third-party payment provider. No service is confirmed before server-side payment validation."
+      },
+      {
+        "title": "7. Booking",
+        "body": "A session is booked on the mentor's available slots after payment. A confirmation is sent by email."
+      },
+      {
+        "title": "8. Rescheduling",
+        "body": "A session can be rescheduled subject to a minimum notice communicated at booking time, within available slots."
+      },
+      {
+        "title": "9. Lateness and no-show",
+        "body": "Lateness reduces the usable session time. An unreported absence beyond the announced notice period may forfeit the session, without refund."
+      },
+      {
+        "title": "10. Cancellation by AFF",
+        "body": "AFF may cancel or reschedule a session if the mentor is unavailable; a new slot is offered at no extra cost."
+      },
+      {
+        "title": "11. Pack expiry",
+        "body": "Each pack must be used within a period communicated at purchase. Past that period, the pack may expire without refund, unless otherwise agreed."
+      },
+      {
+        "title": "12. Refunds",
+        "body": "Refund conditions are specified at the time of purchase for each pack. As a rule, a service already started is not refundable."
+      },
+      {
+        "title": "13. Client responsibilities",
+        "body": "The client commits to providing accurate information and preparing requested material ahead of each session, to protect the mentor's time."
+      },
+      {
+        "title": "14. Fundraising",
+        "body": "AFF supports fundraising preparation but does not guarantee any introduction, investor meeting, raise, or valuation."
+      },
+      {
+        "title": "15. Grants",
+        "body": "AFF supports grant application preparation but does not guarantee obtaining a grant."
+      },
+      {
+        "title": "16. Data Room",
+        "body": "The Data Room service is limited to 20 documents as standard. AFF does not replace a lawyer, accountant or tax advisor."
+      },
+      {
+        "title": "17. Confidentiality",
+        "body": "Information shared by the client within a session or file is treated confidentially, within the limits of applicable law."
+      },
+      {
+        "title": "18. Use of AI",
+        "body": "AFF may use artificial intelligence tools to prepare, summarize or structure certain content. Final decisions remain under human supervision."
+      },
+      {
+        "title": "19. Personal data",
+        "body": "Personal data processing is described in the privacy policy, accessible from the footer."
+      },
+      {
+        "title": "20. Session recording",
+        "body": "A session may be recorded for summary purposes, with the client's prior consent."
+      },
+      {
+        "title": "21. Intellectual property",
+        "body": "AFF content, methods and tools remain the property of AFF / CI Drone & Robotics. Client-specific deliverables belong to the client."
+      },
+      {
+        "title": "22. Accounts",
+        "body": "Each user is responsible for the confidentiality of their credentials and their account activity."
+      },
+      {
+        "title": "23. Availability",
+        "body": "AFF strives to ensure service availability but does not guarantee continuous, uninterrupted availability."
+      },
+      {
+        "title": "24. Liability",
+        "body": "AFF's liability is limited to the amounts actually paid for the relevant service, within the limits permitted by applicable law."
+      },
+      {
+        "title": "25. Force majeure",
+        "body": "AFF cannot be held liable for a failure caused by a force majeure event."
+      },
+      {
+        "title": "26. Changes to these terms",
+        "body": "AFF may amend these terms; the applicable version is the one in force on the order date."
+      },
+      {
+        "title": "27. Governing law and disputes",
+        "body": "These terms are governed by the law in force in Côte d'Ivoire. Any dispute will, absent an amicable resolution, be brought before the competent courts."
+      }
+    ]
   },
   "notFound": {
     "title": "This page hasn't been built yet.",
@@ -752,6 +964,14 @@
     "terms": {
       "title": "Terms of Service — Africa Founders Factory",
       "description": "Terms of Service for Africa Founders Factory."
+    },
+    "score": {
+      "title": "AFF Score — Free diagnostic",
+      "description": "Understand in a few minutes where your startup really stands, and the next action that matters."
+    },
+    "mentor": {
+      "title": "AFF Mentor — Structured coaching for founders",
+      "description": "Short, targeted coaching sprints with a human mentor, built to unblock one precise decision."
     }
   },
   "dashboard": {
@@ -3634,5 +3854,131 @@
         "allStages": "All stages"
       }
     }
+  },
+  "score": {
+    "hero": {
+      "eyebrow": "AFF SCORE · FREE",
+      "headline": "Where does your startup really stand?",
+      "body": "A structured diagnostic in a few minutes: your score, your confidence level, your 3 priorities and your first actions.",
+      "cta": "Start my AFF Score"
+    },
+    "whatYouGet": {
+      "headline": "What you get",
+      "items": [
+        "A readiness score across 4 key dimensions",
+        "An honest confidence level on your answers",
+        "Your 3 priorities, not a list of 40 recommendations",
+        "Your first actions, ready to start"
+      ]
+    },
+    "disclaimer": "AFF Score is an educational self-diagnostic tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding.",
+    "cta": "Start — free"
+  },
+  "mentor": {
+    "hero": {
+      "eyebrow": "AFF MENTOR",
+      "headline": "Structured coaching, not hours sold by the yard.",
+      "body": "Each pack solves one precise problem, with a clear deliverable and protected mentor time."
+    },
+    "entryDoors": {
+      "headline": "Where to start",
+      "doors": [
+        {
+          "title": "I'm stuck",
+          "product": "AFF Diagnostic",
+          "price": "50,000"
+        },
+        {
+          "title": "I want to structure my startup",
+          "product": "Founder OS",
+          "price": "300,000"
+        },
+        {
+          "title": "I'm preparing a raise",
+          "product": "Investor Ready / Fundraising Ready",
+          "price": "from 175,000"
+        },
+        {
+          "title": "I have a specific need",
+          "product": "Specialized sprints",
+          "price": "see below"
+        }
+      ]
+    },
+    "catalogHeadline": "Full catalog",
+    "catalog": [
+      {
+        "name": "AFF Score",
+        "price": "Free",
+        "body": "Diagnostic, score, confidence level, 3 priorities, first actions."
+      },
+      {
+        "name": "AFF Diagnostic",
+        "price": "50,000 FCFA",
+        "body": "60-minute session, identifying the real blocker, 3 priorities, 30-day plan, written summary."
+      },
+      {
+        "name": "AFF Decision Room",
+        "price": "75,000 FCFA",
+        "body": "For an important strategic decision: options A/B/C, pros, risks, a reasoned recommendation."
+      },
+      {
+        "name": "AFF Business Model Sprint",
+        "price": "125,000 FCFA",
+        "body": "2 sessions on problem, target, value proposition, pricing, critical assumptions, 30-day plan."
+      },
+      {
+        "name": "AFF B2B Deal Ready",
+        "price": "150,000 FCFA",
+        "body": "Decision-maker mapping, B2B value proposition, pilot/POC, KPIs, ROI, negotiation prep."
+      },
+      {
+        "name": "AFF Pitch Ready",
+        "price": "150,000 FCFA",
+        "body": "Pitch narrative, slide-by-slide deck review, pitch script, simulation, Investor Q&A.",
+        "note": "Does not include full deck graphic production."
+      },
+      {
+        "name": "AFF Grant Ready",
+        "price": "175,000 FCFA",
+        "body": "Program fit, file structure, impact, budget logic, checklist, final review.",
+        "note": "No guarantee of obtaining a grant."
+      },
+      {
+        "name": "AFF Product & Architecture Review",
+        "price": "175,000 FCFA",
+        "body": "Product, architecture, data and security analysis, technical debt — Risk Map and 30-day technical plan.",
+        "note": "This is not a certified pentest."
+      },
+      {
+        "name": "AFF Investor Ready Audit",
+        "price": "175,000 FCFA",
+        "body": "Traction, business model, team, finance, Data Room, ask — verdict NOT READY / ALMOST READY / INVESTOR READY."
+      },
+      {
+        "name": "AFF Data Room Ready",
+        "price": "200,000 FCFA",
+        "body": "Data Room architecture, index, checklist, missing documents, red flags.",
+        "note": "Standard limit of 20 documents. Does not replace a lawyer, accountant or tax advisor."
+      },
+      {
+        "name": "AFF Founder OS — 30 days",
+        "price": "300,000 FCFA",
+        "body": "30 days, 3 sessions, priorities, organization, CEO rituals, AFF follow-up."
+      },
+      {
+        "name": "AFF Fundraising Ready Sprint",
+        "price": "450,000 FCFA",
+        "body": "4 weeks, max 4 sessions: audit, fundraising strategy, pitch, Data Room, investor pipeline, 90-day roadmap.",
+        "note": "Does not include any guarantee of introduction, meeting, raise or valuation."
+      },
+      {
+        "name": "AFF Executive Advisory",
+        "price": "from 350,000 FCFA / month",
+        "body": "2 monthly strategic sessions, occasional Decision Room, monthly summary.",
+        "note": "No standing availability."
+      }
+    ],
+    "cta": "Book a session"
   }
 }
