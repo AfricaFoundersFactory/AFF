@@ -44,16 +44,11 @@ export interface PaymentGateway {
   parseWebhookPayload(payload: unknown): { providerRef: string; succeeded: boolean } | null;
 }
 
-/**
- * Real CinetPay/Stripe credential checks land in Phase 7 along with their
- * gateway implementations (lib/payments/cinetpay.ts, stripe.ts) — this
- * Phase 6 version always reports "not configured" so every checkout goes
- * through the demo gateway below, which is enough to exercise and
- * screenshot the full booking workflow without real payment credentials.
- */
 export function isGatewayConfigured(provider: PaymentProvider): boolean {
-  void provider;
-  return false;
+  if (provider === "cinetpay") {
+    return Boolean(process.env.CINETPAY_API_KEY && process.env.CINETPAY_SITE_ID && process.env.CINETPAY_SECRET);
+  }
+  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET);
 }
 
 /** Preferred provider for a given currency — Mobile Money/XOF always goes to CinetPay. */
@@ -61,9 +56,15 @@ export function preferredProviderForCurrency(currency: string): PaymentProvider 
   return currency === "XOF" ? "cinetpay" : "stripe";
 }
 
-// TODO(Phase 7): branch on isGatewayConfigured() and dynamically import the
-// real lib/payments/cinetpay.ts / stripe.ts gateways once they exist.
+// Dynamic imports keep every caller's import surface to this one file, and
+// mean the demo gateway is the only one ever loaded in an environment with
+// no provider credentials at all (this sandbox included).
 export async function getGateway(provider: PaymentProvider): Promise<PaymentGateway> {
-  void provider;
-  return (await import("./demo-gateway")).demoGateway;
+  if (!isGatewayConfigured(provider)) {
+    return (await import("./demo-gateway")).demoGateway;
+  }
+  if (provider === "cinetpay") {
+    return (await import("./cinetpay")).cinetpayGateway;
+  }
+  return (await import("./stripe")).stripeGateway;
 }
