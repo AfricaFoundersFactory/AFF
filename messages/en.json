@@ -1036,7 +1036,7 @@
     "nav": {
       "commandCenter": "Command Center",
       "myStartup": "My Startup",
-      "readiness": "Readiness",
+      "readiness": "AFF Score",
       "roadmap": "Roadmap",
       "tasks": "Tasks",
       "pitchLab": "Pitch Lab",
@@ -1105,24 +1105,24 @@
       "impact": "Impact"
     },
     "readiness": {
-      "eyebrow": "AFF READINESS",
+      "eyebrow": "AFF SCORE",
       "scoreSuffix": "/ 100",
       "sinceLastAssessment": "+{delta} since last assessment",
       "stageLabel": "Stage",
-      "dimensionsTitle": "Readiness Dimensions",
+      "dimensionsTitle": "AFF Score Dimensions",
       "cta": "View full assessment",
       "confidenceLabel": "Confidence",
       "lastAssessedLabel": "Last assessed",
       "profileCompletionLabel": "Profile completion",
-      "profileCompletionCaption": "Profile completion (separate from readiness)",
+      "profileCompletionCaption": "Profile completion (separate from your AFF Score)",
       "viewDiagnostic": "View diagnostic",
-      "notAssessedTitle": "Readiness not assessed yet",
-      "notAssessedBody": "Complete your first AFF Readiness assessment to see your score, confidence, strengths and gaps.",
+      "notAssessedTitle": "AFF Score not assessed yet",
+      "notAssessedBody": "Complete your first assessment to see your AFF Score, confidence, strengths and gaps.",
       "startAssessment": "Start assessment",
       "reassess": "Reassess startup",
       "draftInProgress": "You have an assessment in progress.",
       "resumeAssessment": "Resume assessment",
-      "pageTitle": "AFF Readiness",
+      "pageTitle": "AFF Score",
       "pageSubtitle": "An explainable, evidence-based diagnostic of your startup's readiness — not an investment recommendation.",
       "strengthsGapsTitle": "Strengths & Gaps",
       "topStrengths": "Top strengths",
@@ -1131,7 +1131,7 @@
       "noGapsYet": "No priority gaps identified yet.",
       "strengthsLabel": "Strengths",
       "gapsLabel": "Gaps",
-      "historyTitle": "Readiness Over Time",
+      "historyTitle": "AFF Score Over Time",
       "historyDisclaimer": "Score change since previous assessment. This reflects new or updated evidence — it does not imply AFF caused the change.",
       "whyThisScore": "Why this score",
       "evidenceUsed": "Evidence used",
@@ -1141,10 +1141,10 @@
       "potentialImprovement": "Potential",
       "potentialImprovementValue": "+{points} points",
       "potentialImprovementHint": "Based on currently weak or unevaluated criteria — an illustration of possible upside, not a guarantee.",
-      "backToReadiness": "Back to AFF Readiness",
+      "backToReadiness": "Back to AFF Score",
       "assessmentSuccessTitle": "Assessment completed.",
-      "assessmentSuccessBody": "Your AFF Readiness diagnostic has been updated — view your score, confidence, strengths and gaps.",
-      "assessmentTitle": "AFF Readiness Assessment",
+      "assessmentSuccessBody": "Your AFF Score has been updated — view your score, confidence, strengths and gaps.",
+      "assessmentTitle": "AFF Score Assessment",
       "assessmentProgress": "Assessment progress: {pct}%",
       "assessmentIntro": "AFF already knows most of what's in your Project profile — you'll only be asked what it can't derive on its own.",
       "saveAndExit": "Save and exit",
@@ -1577,7 +1577,7 @@
       "effortLabel": "Estimated effort",
       "impactLabel": "Potential impact",
       "minutes": "{minutes} min",
-      "impactPoints": "+{points} readiness points",
+      "impactPoints": "+{points} AFF Score points",
       "cta": "Start action"
     },
     "thisWeek": {
@@ -1642,8 +1642,8 @@
         "description": "Your startup's identity, team, product and market — all in one place."
       },
       "readiness": {
-        "title": "Readiness",
-        "description": "Your full AFF readiness assessment across all 10 dimensions."
+        "title": "AFF Score",
+        "description": "Your full AFF Score across all 10 dimensions."
       },
       "roadmap": {
         "title": "Roadmap",
@@ -1709,7 +1709,7 @@
     "profileCompletion": {
       "eyebrow": "PROFILE COMPLETION",
       "label": "Profile completion",
-      "disclaimer": "Measures whether your startup profile is filled in — separate from your AFF Readiness score.",
+      "disclaimer": "Measures whether your startup profile is filled in — separate from your AFF Score.",
       "cta": "Complete profile",
       "missingTitle": "Missing information",
       "missingCount": "{count} important items missing",

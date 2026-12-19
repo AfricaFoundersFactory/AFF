@@ -1036,7 +1036,7 @@
     "nav": {
       "commandCenter": "Centre de pilotage",
       "myStartup": "Ma startup",
-      "readiness": "Readiness",
+      "readiness": "AFF Score",
       "roadmap": "Feuille de route",
       "tasks": "Tâches",
       "pitchLab": "Pitch Lab",
@@ -1105,24 +1105,24 @@
       "impact": "Impact"
     },
     "readiness": {
-      "eyebrow": "AFF READINESS",
+      "eyebrow": "AFF SCORE",
       "scoreSuffix": "/ 100",
       "sinceLastAssessment": "+{delta} depuis la dernière évaluation",
       "stageLabel": "Étape",
-      "dimensionsTitle": "Dimensions Readiness",
+      "dimensionsTitle": "Dimensions AFF Score",
       "cta": "Voir l'évaluation complète",
       "confidenceLabel": "Confiance",
       "lastAssessedLabel": "Dernière évaluation",
       "profileCompletionLabel": "Complétude du profil",
-      "profileCompletionCaption": "Complétude du profil (distincte du readiness)",
+      "profileCompletionCaption": "Complétude du profil (distincte de l'AFF Score)",
       "viewDiagnostic": "Voir le diagnostic",
-      "notAssessedTitle": "Readiness non évalué pour l'instant",
-      "notAssessedBody": "Complétez votre première évaluation AFF Readiness pour voir votre score, votre confiance, vos points forts et vos lacunes.",
+      "notAssessedTitle": "AFF Score non évalué pour l'instant",
+      "notAssessedBody": "Complétez votre première évaluation pour voir votre AFF Score, votre confiance, vos points forts et vos lacunes.",
       "startAssessment": "Démarrer l'évaluation",
       "reassess": "Réévaluer la startup",
       "draftInProgress": "Vous avez une évaluation en cours.",
       "resumeAssessment": "Reprendre l'évaluation",
-      "pageTitle": "AFF Readiness",
+      "pageTitle": "AFF Score",
       "pageSubtitle": "Un diagnostic explicable et fondé sur des preuves de la maturité de votre startup — pas une recommandation d'investissement.",
       "strengthsGapsTitle": "Points forts & Lacunes",
       "topStrengths": "Principaux points forts",
@@ -1131,7 +1131,7 @@
       "noGapsYet": "Aucune lacune prioritaire identifiée pour l'instant.",
       "strengthsLabel": "Points forts",
       "gapsLabel": "Lacunes",
-      "historyTitle": "Évolution du Readiness",
+      "historyTitle": "Évolution de l'AFF Score",
       "historyDisclaimer": "Variation du score depuis l'évaluation précédente. Cela reflète des preuves nouvelles ou mises à jour — cela n'implique pas qu'AFF soit à l'origine du changement.",
       "whyThisScore": "Pourquoi ce score",
       "evidenceUsed": "Preuves utilisées",
@@ -1141,10 +1141,10 @@
       "potentialImprovement": "Potentiel",
       "potentialImprovementValue": "+{points} points",
       "potentialImprovementHint": "Basé sur les critères actuellement faibles ou non évalués — une illustration du potentiel, pas une garantie.",
-      "backToReadiness": "Retour à AFF Readiness",
+      "backToReadiness": "Retour à l'AFF Score",
       "assessmentSuccessTitle": "Évaluation terminée.",
-      "assessmentSuccessBody": "Votre diagnostic AFF Readiness a été mis à jour — consultez votre score, votre confiance, vos points forts et vos lacunes.",
-      "assessmentTitle": "Évaluation AFF Readiness",
+      "assessmentSuccessBody": "Votre AFF Score a été mis à jour — consultez votre score, votre confiance, vos points forts et vos lacunes.",
+      "assessmentTitle": "Évaluation AFF Score",
       "assessmentProgress": "Progression de l'évaluation : {pct}%",
       "assessmentIntro": "AFF connaît déjà l'essentiel de votre Profil projet — seules les informations qu'il ne peut pas déduire seront demandées.",
       "saveAndExit": "Enregistrer et quitter",
@@ -1577,7 +1577,7 @@
       "effortLabel": "Effort estimé",
       "impactLabel": "Impact potentiel",
       "minutes": "{minutes} min",
-      "impactPoints": "+{points} points de readiness",
+      "impactPoints": "+{points} points d'AFF Score",
       "cta": "Démarrer l'action"
     },
     "thisWeek": {
@@ -1642,8 +1642,8 @@
         "description": "L'identité, l'équipe, le produit et le marché de votre startup, réunis au même endroit."
       },
       "readiness": {
-        "title": "Readiness",
-        "description": "Votre évaluation Readiness complète sur les 10 dimensions."
+        "title": "AFF Score",
+        "description": "Votre AFF Score complet sur les 10 dimensions."
       },
       "roadmap": {
         "title": "Feuille de route",
@@ -1709,7 +1709,7 @@
     "profileCompletion": {
       "eyebrow": "COMPLÉTUDE DU PROFIL",
       "label": "Complétude du profil",
-      "disclaimer": "Mesure si votre profil startup est renseigné — distinct de votre score AFF Readiness.",
+      "disclaimer": "Mesure si votre profil startup est renseigné — distinct de votre AFF Score.",
       "cta": "Compléter le profil",
       "missingTitle": "Informations manquantes",
       "missingCount": "{count} éléments importants manquants",

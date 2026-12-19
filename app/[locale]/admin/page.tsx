@@ -1,5 +1,8 @@
+import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { getSession } from "@/lib/auth/session";
+import { assertSuperAdmin } from "@/lib/auth/rbac";
 
 /**
  * Scaffold only (mission §20): the console must open on "À traiter
@@ -7,7 +10,13 @@ import type { Locale } from "@/i18n/routing";
  * sources (pending sessions to prep, reports to send, blocked users,
  * payments to verify, inactive candidates, accesses to activate) are
  * Phase 5 work once the booking/payment tables have real rows — this
- * establishes the page's shape and its access guard (see layout.tsx).
+ * establishes the page's shape and its access guard.
+ *
+ * This is the layout's own guard's second, independent check (mission
+ * §20: "Double protection serveur") — re-fetches the session and asserts
+ * super_admin again here rather than trusting that the layout ran, so a
+ * future parallel/intercepted route added under /admin can't silently
+ * skip the layout and reach this page unguarded.
  */
 export default async function AdminHomePage({
   params,
@@ -16,6 +25,12 @@ export default async function AdminHomePage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale as Locale);
+  const session = await getSession();
+  try {
+    assertSuperAdmin(session);
+  } catch {
+    notFound();
+  }
   const t = await getTranslations("admin");
 
   return (
