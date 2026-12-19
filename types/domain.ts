@@ -11,6 +11,30 @@ export type { StartupStage } from "./common";
 
 export type PlatformRole = "founder" | "expert" | "investor" | "admin" | "super_admin";
 
+// Mirrors db/schema.ts's entitlementCodeEnum/paymentStatusEnum/bookingStatusEnum —
+// kept as plain string unions here so non-DB code (UI, demo services, tests)
+// never needs to import drizzle just to reference a code or status.
+export type EntitlementCode =
+  | "AFF_SCORE_FREE"
+  | "AFF_DIAGNOSTIC"
+  | "DECISION_ROOM"
+  | "BUSINESS_MODEL_SPRINT"
+  | "B2B_DEAL_READY"
+  | "PITCH_READY"
+  | "GRANT_READY"
+  | "PRODUCT_ARCH_REVIEW"
+  | "INVESTOR_READY"
+  | "DATA_ROOM_READY"
+  | "FOUNDER_OS"
+  | "FUNDRAISING_READY"
+  | "EXECUTIVE_ADVISORY";
+
+export type PaymentStatus = "pending" | "succeeded" | "failed" | "refunded" | "canceled";
+
+export type BookingStatus = "draft" | "awaiting_payment" | "confirmed" | "completed" | "canceled" | "no_show";
+
+export type PaymentProvider = "cinetpay" | "stripe";
+
 export type User = {
   id: string;
   name: string;

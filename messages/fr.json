@@ -3940,22 +3940,26 @@
         {
           "title": "Je suis bloqué",
           "product": "AFF Diagnostic",
-          "price": "50 000"
+          "price": "50 000",
+          "code": "AFF_DIAGNOSTIC"
         },
         {
           "title": "Je veux structurer ma startup",
           "product": "Founder OS",
-          "price": "300 000"
+          "price": "300 000",
+          "code": "FOUNDER_OS"
         },
         {
           "title": "Je prépare une levée",
           "product": "Investor Ready / Fundraising Ready",
-          "price": "à partir de 175 000"
+          "price": "à partir de 175 000",
+          "code": "INVESTOR_READY"
         },
         {
           "title": "J'ai un besoin précis",
           "product": "Sprints spécialisés",
-          "price": "voir ci-dessous"
+          "price": "voir ci-dessous",
+          "code": null
         }
       ]
     },
@@ -3964,76 +3968,131 @@
       {
         "name": "AFF Score",
         "price": "Gratuit",
-        "body": "Diagnostic, score, niveau de confiance, 3 priorités, premières actions."
+        "body": "Diagnostic, score, niveau de confiance, 3 priorités, premières actions.",
+        "code": "AFF_SCORE_FREE"
       },
       {
         "name": "AFF Diagnostic",
         "price": "50 000 FCFA",
-        "body": "Séance de 60 min, identification du vrai blocage, 3 priorités, plan 30 jours, compte-rendu écrit."
+        "body": "Séance de 60 min, identification du vrai blocage, 3 priorités, plan 30 jours, compte-rendu écrit.",
+        "code": "AFF_DIAGNOSTIC"
       },
       {
         "name": "AFF Decision Room",
         "price": "75 000 FCFA",
-        "body": "Pour une décision stratégique importante : options A/B/C, avantages, risques, recommandation argumentée."
+        "body": "Pour une décision stratégique importante : options A/B/C, avantages, risques, recommandation argumentée.",
+        "code": "DECISION_ROOM"
       },
       {
         "name": "AFF Business Model Sprint",
         "price": "125 000 FCFA",
-        "body": "2 sessions sur problème, cible, proposition de valeur, pricing, hypothèses critiques, plan 30 jours."
+        "body": "2 sessions sur problème, cible, proposition de valeur, pricing, hypothèses critiques, plan 30 jours.",
+        "code": "BUSINESS_MODEL_SPRINT"
       },
       {
         "name": "AFF B2B Deal Ready",
         "price": "150 000 FCFA",
-        "body": "Cartographie décideurs, proposition de valeur B2B, pilote/POC, KPIs, ROI, préparation négociation."
+        "body": "Cartographie décideurs, proposition de valeur B2B, pilote/POC, KPIs, ROI, préparation négociation.",
+        "code": "B2B_DEAL_READY"
       },
       {
         "name": "AFF Pitch Ready",
         "price": "150 000 FCFA",
         "body": "Pitch narrative, review de deck slide par slide, pitch script, simulation, Investor Q&A.",
-        "note": "N'inclut pas la production graphique complète d'un deck."
+        "note": "N'inclut pas la production graphique complète d'un deck.",
+        "code": "PITCH_READY"
       },
       {
         "name": "AFF Grant Ready",
         "price": "175 000 FCFA",
         "body": "Adéquation programme, structure du dossier, impact, budget logique, checklist, review finale.",
-        "note": "Aucune garantie d'obtenir un grant."
+        "note": "Aucune garantie d'obtenir un grant.",
+        "code": "GRANT_READY"
       },
       {
         "name": "AFF Product & Architecture Review",
         "price": "175 000 FCFA",
         "body": "Analyse produit, architecture, data, sécurité, dette technique — Risk Map et plan technique 30 jours.",
-        "note": "Ce n'est pas un pentest certifié."
+        "note": "Ce n'est pas un pentest certifié.",
+        "code": "PRODUCT_ARCH_REVIEW"
       },
       {
         "name": "AFF Investor Ready Audit",
         "price": "175 000 FCFA",
-        "body": "Traction, business model, équipe, finance, Data Room, ask — verdict NOT READY / ALMOST READY / INVESTOR READY."
+        "body": "Traction, business model, équipe, finance, Data Room, ask — verdict NOT READY / ALMOST READY / INVESTOR READY.",
+        "code": "INVESTOR_READY"
       },
       {
         "name": "AFF Data Room Ready",
         "price": "200 000 FCFA",
         "body": "Architecture de Data Room, index, checklist, documents manquants, red flags.",
-        "note": "Limite standard de 20 documents. Ne remplace pas avocat, expert-comptable ou fiscaliste."
+        "note": "Limite standard de 20 documents. Ne remplace pas avocat, expert-comptable ou fiscaliste.",
+        "code": "DATA_ROOM_READY"
       },
       {
         "name": "AFF Founder OS — 30 jours",
         "price": "300 000 FCFA",
-        "body": "30 jours, 3 séances, priorités, organisation, rituels CEO, suivi AFF."
+        "body": "30 jours, 3 séances, priorités, organisation, rituels CEO, suivi AFF.",
+        "code": "FOUNDER_OS"
       },
       {
         "name": "AFF Fundraising Ready Sprint",
         "price": "450 000 FCFA",
         "body": "4 semaines, 4 sessions maximum : audit, stratégie de levée, pitch, Data Room, pipeline investisseurs, roadmap 90 jours.",
-        "note": "N'inclut aucune garantie d'introduction, de meeting, de levée ou de valorisation."
+        "note": "N'inclut aucune garantie d'introduction, de meeting, de levée ou de valorisation.",
+        "code": "FUNDRAISING_READY"
       },
       {
         "name": "AFF Executive Advisory",
         "price": "à partir de 350 000 FCFA / mois",
         "body": "2 sessions stratégiques mensuelles, Decision Room ponctuelle, synthèse mensuelle.",
-        "note": "Pas de disponibilité permanente."
+        "note": "Pas de disponibilité permanente.",
+        "code": "EXECUTIVE_ADVISORY"
       }
     ],
-    "cta": "Réserver une séance"
+    "cta": "Réserver une séance",
+    "booking": {
+      "signInRequired": {
+        "title": "Connectez-vous pour réserver",
+        "body": "Créez votre compte AFF ou connectez-vous pour réserver une séance avec un mentor.",
+        "cta": "Se connecter"
+      },
+      "step1": {
+        "label": "Étape 1 sur 2",
+        "title": "Votre objectif pour cette séance",
+        "help": "En une ou deux phrases, qu'est-ce qui vous bloque ou que voulez-vous décider ?",
+        "placeholder": "Ex. : Je n'arrive pas à fixer mon prix pour le marché B2B...",
+        "continue": "Continuer"
+      },
+      "step2": {
+        "label": "Étape 2 sur 2",
+        "title": "Choisissez un créneau",
+        "help": "Créneaux indicatifs — l'équipe AFF confirme l'horaire exact par email après paiement.",
+        "pay": "Payer et réserver"
+      },
+      "summary": {
+        "priceLabel": "Prix du pack",
+        "timeLabel": "Durée indicative de séance",
+        "mentorNote": "Le temps mentor est une ressource rare : chaque pack a une durée cadrée pour rester efficace."
+      },
+      "demoCheckout": {
+        "title": "Paiement (mode démonstration)",
+        "body": "Aucun identifiant CinetPay/Stripe réel n'est configuré dans cet environnement. Cet écran simule la redirection du prestataire de paiement — en production, le fondateur paierait ici via Mobile Money ou carte.",
+        "succeed": "Simuler un paiement réussi",
+        "fail": "Simuler un paiement échoué"
+      },
+      "confirmation": {
+        "pendingTitle": "Paiement en attente",
+        "pendingBody": "Nous attendons la confirmation du paiement.",
+        "succeededTitle": "Réservation confirmée",
+        "succeededBody": "Votre paiement a été confirmé. Votre accès est activé et votre séance apparaît dans votre tableau de bord.",
+        "failedTitle": "Paiement non abouti",
+        "failedBody": "Le paiement n'a pas pu être confirmé. Vous pouvez réessayer ou contacter un mentor.",
+        "prepTitle": "Préparation automatique",
+        "prepBody": "AFF prépare votre séance à partir de votre profil projet, votre AFF Score et votre Roadmap — vous n'avez rien à ressaisir.",
+        "backToDashboard": "Aller au tableau de bord"
+      }
+    }
   },
   "admin": {
     "title": "Console Super Admin",

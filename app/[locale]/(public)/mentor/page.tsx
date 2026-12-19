@@ -6,9 +6,18 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PricingCard } from "@/components/ui/PricingCard";
 import { Card } from "@/components/ui/Card";
+import { ButtonLink } from "@/components/ui/Button";
+import { isBookableCode } from "@/lib/mentor/catalog";
+import type { EntitlementCode } from "@/types/domain";
 
-type Door = { title: string; product: string; price: string };
-type Pack = { name: string; price: string; body: string; note?: string };
+type Door = { title: string; product: string; price: string; code: EntitlementCode | null };
+type Pack = { name: string; price: string; body: string; note?: string; code: EntitlementCode };
+
+function packHref(code: EntitlementCode): string {
+  if (code === "AFF_SCORE_FREE") return "/score";
+  if (!isBookableCode(code)) return "/join";
+  return `/mentor/book/${code}`;
+}
 
 export async function generateMetadata({
   params,
@@ -50,21 +59,24 @@ export default async function MentorPage({
           </h2>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {doors.map((door) => (
-              <Card key={door.title} padding="md">
+              <Card key={door.title} padding="md" className="flex flex-col">
                 <div className="mb-1.5 text-[13px] font-semibold text-aff-accent">
                   {door.title}
                 </div>
                 <div className="mb-2 font-heading text-base font-semibold text-aff-text">
                   {door.product}
                 </div>
-                <div className="font-serif text-lg text-aff-muted">{door.price}</div>
+                <div className="mb-4 flex-1 font-serif text-lg text-aff-muted">{door.price}</div>
+                <ButtonLink href={door.code ? packHref(door.code) : "#catalogue"} variant="secondary" block>
+                  {t("cta")}
+                </ButtonLink>
               </Card>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="bg-aff-bg3/40 px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
+      <section id="catalogue" className="bg-aff-bg3/40 px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
         <Container>
           <SectionHeading size="sm">{t("catalogHeadline")}</SectionHeading>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,7 +88,7 @@ export default async function MentorPage({
                 description={pack.note}
                 features={[pack.body]}
                 ctaLabel={t("cta")}
-                ctaHref="/join"
+                ctaHref={packHref(pack.code)}
               />
             ))}
           </div>
