@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
-import { Button } from "@/components/ui/Button";
+import { SignInForm } from "@/components/auth/SignInForm";
 
 export async function generateMetadata({
   params,
@@ -32,44 +33,18 @@ export default async function SignInPage({
         </h1>
         <p className="mb-9 text-center text-[14.5px] text-aff-muted">{t("subtitle")}</p>
 
-        <form className="flex flex-col gap-4" aria-label={t("title")}>
-          <div>
-            <label
-              htmlFor="signin-email"
-              className="mb-2 block text-[13px] font-semibold text-aff-muted"
-            >
-              {t("email")}
-            </label>
-            <input
-              id="signin-email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@email.com"
-              className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[15px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
-            />
-          </div>
-          <div>
-            <label
-              htmlFor="signin-password"
-              className="mb-2 block text-[13px] font-semibold text-aff-muted"
-            >
-              {t("password")}
-            </label>
-            <input
-              id="signin-password"
-              type="password"
-              autoComplete="current-password"
-              placeholder="••••••••"
-              className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[15px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
-            />
-          </div>
-          <a href="#" className="text-[13px] no-underline">
-            {t("forgot")}
-          </a>
-          <Button type="button" block className="mt-1">
-            {t("submit")}
-          </Button>
-        </form>
+        <Suspense fallback={null}>
+          <SignInForm
+            strings={{
+              email: t("email"),
+              password: t("password"),
+              forgot: t("forgot"),
+              submit: t("submit"),
+              submitting: t("submitting"),
+              genericError: t("genericError"),
+            }}
+          />
+        </Suspense>
 
         <p className="mt-7 text-center text-sm text-aff-muted">
           {t("noAccount")}{" "}

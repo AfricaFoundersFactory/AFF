@@ -714,12 +714,14 @@
   },
   "signIn": {
     "title": "Sign in",
-    "subtitle": "The Founder Platform is coming soon.",
+    "subtitle": "Sign in to your AFF workspace.",
     "email": "Email",
     "password": "Password",
     "forgot": "Forgot password?",
     "submit": "Sign in",
-    "noAccount": "No account yet?"
+    "noAccount": "No account yet?",
+    "submitting": "Signing in...",
+    "genericError": "Incorrect email or password."
   },
   "privacy": {
     "title": "Privacy Policy",

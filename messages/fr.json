@@ -714,12 +714,14 @@
   },
   "signIn": {
     "title": "Connexion",
-    "subtitle": "La plateforme Founder arrive bientôt.",
+    "subtitle": "Connectez-vous à votre espace AFF.",
     "email": "Email",
     "password": "Mot de passe",
     "forgot": "Mot de passe oublié ?",
     "submit": "Se connecter",
-    "noAccount": "Pas encore de compte ?"
+    "noAccount": "Pas encore de compte ?",
+    "submitting": "Connexion...",
+    "genericError": "Email ou mot de passe incorrect."
   },
   "privacy": {
     "title": "Politique de confidentialité",
