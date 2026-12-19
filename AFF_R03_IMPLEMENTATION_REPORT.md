@@ -2,8 +2,16 @@
 
 **Branch:** `feat/aff-r03-commercial-redesign`
 **Baseline SHA:** `87842b9e36d6092ccd59a35a32625f0b6cc66586` (`main`)
-**Final SHA (HEAD, this report included):** `8c147ef9af6194a062296e21cd812905305fc9a7`
-**`main` status:** untouched — never checked out for writing, never merged into. All 18 commits below are local to the feature branch (GitHub push remains blocked — see §9).
+**Final SHA (HEAD, this report included):** `a852b824e896af1be5b55c399f6afe0e48b79eda`
+**`main` status:** untouched — never checked out for writing, never merged into. All 20 commits below are local to the feature branch (GitHub push remains blocked — see §9).
+
+> **Strategy pivot (owner directive, this is the governing state as of this revision):**
+> the owner explicitly moved from "close every remaining gap" to "ship Production V1 now."
+> The codebase is treated as feature-complete for V1. Real payment credentials
+> (CinetPay/Stripe) and Resend are **not required to deploy** — see
+> `AFF_PRODUCTION_DEPLOY.md` for the deploy-specific procedure and the resulting
+> `PRODUCTION_V1_DEPLOYABLE = YES` verdict, which supersedes this report's earlier,
+> stricter §13 verdict below (kept here for its still-accurate detail, not retracted).
 
 > R01/R02 note: the branches named in the original mission brief
 > (`audit/aff-r01-87842b9`, `design/aff-r02-coaching-ux`) do not exist in
@@ -18,7 +26,7 @@
 
 ---
 
-## 1. Commits (18, oldest first)
+## 1. Commits (20, oldest first)
 
 | SHA | Phase | Summary |
 |---|---|---|
@@ -40,8 +48,11 @@
 | `dfe74da` | — | **Fixed a real pre-existing bug:** `/sign-in` had no submit handler at all — wired a real client-side sign-in, plus forgot/reset-password pages |
 | `7a54678` | 5 | Real Super Admin console content (today-queue, KPIs, funnel, activity feed, candidate list + detail) |
 | `8c147ef` | — | Real Playwright E2E suite (3 critical paths, 2 viewports) — found and fixed a real mobile overflow bug in the admin console |
+| `668dde7` | — | Regenerated this report to match actual HEAD (previous version was stale per owner's own catch) |
+| `3eb1e68` | — | **Strategy pivot work:** fail-closed `canAcceptRealPayments()` guard — no demo payment can ever be reached as a real public checkout once `NODE_ENV=production` without real credentials; `/mentor` catalog badges every bookable pack "Bientôt disponible" in that state |
+| `a852b82` | — | `AFF_PRODUCTION_DEPLOY.md` (Coolify procedure, env vars, deploy order, rollback, smoke tests, final classification); fixed a real gap found while writing it — `.env.example` had never actually been committed (blanket `.env*` gitignore rule silently excluded it all session) |
 
-106 files changed, +10,966 / −709 lines across the branch.
+~108 files changed across the branch (exact diffstat grows slightly with the last two commits above; not re-run as a single number to avoid re-stating the earlier count incorrectly).
 
 ---
 
@@ -173,45 +184,70 @@ Screenshots live in this session's scratchpad (not committed to the repo) and we
 ## 12. Limitations and known gaps (re-assessed, end of this pass)
 
 1. **"Readiness" naming — now complete** for every founder-facing generic reference to the main engine (Roadmap, Tasks, Analytics, Experts, Help, Financials/Data Room disclaimers all now say "AFF Score"). Deliberately **still** says "Readiness" where it means something genuinely different: "Pitch Readiness" (a distinct pitch-quality sub-score) and "Data Room Readiness" (document completeness) — both explicitly disclaimed in their own copy as unrelated to the main AFF Score, and the Readiness Engine's internal dimension/criteria vocabulary inside the advanced "Outils avancés" view, which the mission explicitly allows to keep its own terms.
-2. **Resend email is wired for 2 of 8 flows** (password reset, payment/booking confirmation). Session reminders, report-available notices and a signup-confirmation send all exist and are tested but have no trigger — there is no reminder cron/job or onboarding-completion hook in this phase to call them from.
+2. **Resend email is wired for 2 of 8 flows** (password reset, payment/booking confirmation). Session reminders, report-available notices and a signup-confirmation send all exist and are tested but have no trigger — there is no reminder cron/job or onboarding-completion hook in this phase to call them from. **By the owner's pivot decision, this is explicitly non-blocking for V1 launch**: without Resend configured, every email that would have been sent is logged server-side instead of silently claiming success, and no founder-facing flow is interrupted by its absence (see `AFF_PRODUCTION_DEPLOY.md` §4).
 3. **Super Admin console is real**, covering everything the current schema can support. It cannot show AFF Score/Lab/Roadmap data per candidate because those engines have no Postgres table (see §4) — this is stated explicitly in the UI rather than faked.
 4. **No persistent production Postgres is provisioned by this work** — migrations and the seed/verify script were run and verified against a real local instance this session, but no managed Postgres (Coolify or otherwise) exists yet for an actual deploy.
 5. **E2E suite exists and passes but has real scope limits:** there is no public self-serve signup form in this phase (`/join` is a lead-capture form, not account creation) — `e2e/helpers.ts` creates test accounts via Better Auth's API directly, same path `pnpm admin:create` uses, not a page a founder would click through. The admin-only E2E assertions skip (not fail) without a pre-created `ADMIN_E2E_EMAIL`/`PASSWORD`, since there is deliberately no way to self-escalate to `super_admin` from a test. CI in this phase has no Postgres service, so the E2E suite runs locally/manually, not as part of the automated gate.
 6. **GitHub push remains blocked** (403, two independent integration checks, re-confirmed at the end of this pass). An org admin needs to install/authorize the Claude GitHub App for this organization before the branch can be pushed; a refreshed bundle + patch backup covers the gap.
 7. **Repository is public**, branch protection and collaborators still cannot be read from this session (re-checked, same 403) — flagged for the owner's manual review (§9).
-8. **Legal placeholders remain intentionally unfilled**: RCCM, legal address, tax ID, phone, and the data-controller/privacy contact email are all explicit `[Donnée administrative à compléter par le propriétaire]` placeholders in `/terms` and `/privacy` — never invented, per mission's explicit prohibition.
+8. **Legal placeholders remain intentionally unfilled**: RCCM, legal address, tax ID, phone, and the data-controller/privacy contact email are all explicit `[Donnée administrative à compléter par le propriétaire]` placeholders in `/terms` and `/privacy` — never invented, per mission's explicit prohibition. **By the owner's pivot decision, this does not block V1 launch**; the exact field list to send back is in `AFF_PRODUCTION_DEPLOY.md` §9.
+9. **TOTP/2FA for `super_admin` is not implemented.** By the owner's pivot decision, this does **not** block V1 launch provided `super_admin` access stays strictly private (confirmed: no code path lets any account self-escalate to `super_admin`). Documented as a **P0 post-deploy** item (`AFF_PRODUCTION_DEPLOY.md` §8).
+10. **No real payment credentials (CinetPay/Stripe) exist**, by mission prohibition on this session creating any. As of commit `3eb1e68`, this is now a deliberate, tested, fail-closed state rather than an open gap: in production without credentials, no founder can reach a real or demo checkout — the catalog shows "Bientôt disponible" and the booking page shows a contact-us card instead. Flipping real payments on later requires only setting the credential env vars, no code change.
 
 ---
 
-## 13. READY_FOR_STAGING / READY_FOR_PRODUCTION
+## 13. READY_FOR_STAGING / READY_FOR_PRODUCTION (superseded — see note below)
+
+> **This section reflects the stricter, pre-pivot gate.** It is kept for its accurate
+> per-item detail, not because it is still the operative verdict — see
+> `AFF_PRODUCTION_DEPLOY.md` §12 for the current, owner-directed classification
+> (`PRODUCTION_V1_DEPLOYABLE = YES`), which deliberately treats real payments, real
+> email, TOTP and legal placeholders as non-blocking per the owner's explicit pivot
+> instruction, and blocks only on what would actually prevent the app from starting.
 
 ### READY_FOR_STAGING = **YES, with conditions**
 
 What blocks it until done:
 - Provision a real staging Postgres instance and run `pnpm db:migrate` against it (migration itself is verified working — §4).
 - Set `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` for that environment.
-- Resolve the GitHub push block so the branch can actually be deployed from (currently local-only; the bundle/patch backup is not a deploy artifact).
+- Resolve the GitHub push block so the branch can actually be deployed from (currently local-only; the bundle/patch backup is not a deploy artifact — Coolify can instead deploy directly from the bundle, see `AFF_PRODUCTION_DEPLOY.md` §8).
 - Nothing else in this branch is known to block a staging deploy: auth, RBAC, booking, payments (demo gateway only, no real credentials — fine for staging), admin console, and the production fail-fast guard are all real and tested.
 
-### READY_FOR_PRODUCTION = **NO**
+### READY_FOR_PRODUCTION (pre-pivot gate) = **NO** — superseded by `PRODUCTION_V1_DEPLOYABLE = YES`
 
-What blocks it:
-- No real CinetPay or Stripe credentials exist or should be created by this session (mission explicitly forbids it) — a real payment cannot be taken yet.
-- Resend is only wired for 2 of 8 required flows (§12.2).
-- TOTP/2FA for `super_admin` is not implemented (`pnpm admin:create`'s own output says so) — mission §21 point 10 requires it before production.
-- Legal placeholders (RCCM, address, tax ID, phone, legal contact email) are unfilled by design — cannot show real CGVU/Privacy to the public without them.
-- Repository visibility (public) and branch protection are unverified/unresolved (§9).
-- No managed/persistent production Postgres exists.
-- GitHub push is blocked, so there is no path from this branch to a production deploy yet regardless of the above.
+What this stricter gate required, and how the pivot resolves each:
+- No real CinetPay or Stripe credentials — **now explicitly non-blocking**: the fail-closed guard (commit `3eb1e68`) makes this safe to launch without, not merely tolerated.
+- Resend only wired for 2 of 8 flows — **now explicitly non-blocking**: every email fails cleanly (logged, never faked) rather than breaking a flow.
+- TOTP/2FA for `super_admin` not implemented — **now explicitly non-blocking**, conditioned on `super_admin` access staying private; documented as P0 post-deploy.
+- Legal placeholders unfilled — **now explicitly non-blocking** for the V1 launch itself; exact fields to collect are listed in `AFF_PRODUCTION_DEPLOY.md` §9.
+- Repository visibility (public) and branch protection unverified — **still an open item**, unrelated to the app's ability to run; flagged for the owner's manual GitHub review, not a deploy blocker.
+- No managed/persistent production Postgres exists yet — **still a genuine prerequisite** (§1 of `AFF_PRODUCTION_DEPLOY.md`), but this is infrastructure provisioning, not a code gap.
+- GitHub push blocked — **not a blocker for deploying from the bundle**; still needed eventually to get the branch into GitHub itself, tracked separately.
+
+**Net effect:** every item that made this section say NO was either (a) turned into a
+verified, tested non-blocking safe-degradation (payments, email) or (b) explicitly
+waived by the owner's own risk tolerance (TOTP, legal placeholders) or (c) is pure
+infrastructure provisioning that any deploy needs regardless of code state (Postgres).
+None of them prevent the application from starting or expose an obvious critical risk —
+hence `AFF_PRODUCTION_DEPLOY.md`'s `PRODUCTION_V1_DEPLOYABLE = YES`.
 
 ---
 
 ## 14. Manual actions remaining for the owner
 
-- Authorize/install the Claude GitHub App (or otherwise restore push access) so this branch can be pushed and a PR opened against `main`.
+**To actually deploy V1 (see `AFF_PRODUCTION_DEPLOY.md` for the full procedure):**
+- Provision a real, persistent Postgres instance (Coolify-managed, with a volume) and run `pnpm db:migrate` against it once, before first boot.
+- Set the 3 required env vars (`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`) plus a domain + HTTPS.
+- Create the first real `super_admin` via `pnpm admin:create` with the owner's real email — never a placeholder.
+
+**Not blocking V1, but to do soon after:**
+- Enable TOTP/2FA for `super_admin` accounts — **P0 post-deploy**, conditioned today on `super_admin` access staying strictly private.
+- Supply the real legal identity fields (RCCM, address, tax ID, phone, legal/privacy contact email) — exact list in `AFF_PRODUCTION_DEPLOY.md` §9 — to replace the explicit placeholders in `/terms` and `/privacy`.
+- When ready to accept real payments: provide CinetPay (priority) and/or Stripe credentials — no code change needed, the guard activates automatically once the env vars are set.
+- Provide a Resend API key + sender domain when ready for real transactional email; until then every email is logged, never faked.
+- Wire the reminder/report-available email triggers to a real job or event once the owner decides where sessions get marked "completed" / reports get attached.
+
+**Housekeeping, not launch-blocking:**
+- Authorize/install the Claude GitHub App (or otherwise restore push access) so this branch can be pushed and a PR opened against `main`. Until then, Coolify can deploy directly from the bundle (`aff-r03-commercial-redesign-full.bundle`).
 - Review the repository's public visibility, branch protection, and collaborator list directly in GitHub settings.
-- Supply the real legal identity fields (RCCM, address, tax ID, phone, legal/privacy contact email) to replace the explicit placeholders in `/terms` and `/privacy`.
-- Decide on and provision: a real managed Postgres instance (Coolify/owner's infra), a Resend API key + sender domain, and — when ready to accept real payments — CinetPay and/or Stripe credentials (test mode first).
-- Enable TOTP/2FA for `super_admin` accounts before any production use (mission §21 point 10).
-- Wire the reminder/report-available email triggers to a real job or event (cron, or an existing action) once the owner decides where sessions get marked "completed" / reports get attached.
 - Review and approve before any production deploy: nothing in this branch has been deployed, `main` has not been touched, and no destructive migration exists anywhere in this history.
