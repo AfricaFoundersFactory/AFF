@@ -1651,7 +1651,7 @@
       },
       "tasks": {
         "title": "Tâches",
-        "description": "Toutes les actions recommandées pour améliorer votre readiness, réunies au même endroit."
+        "description": "Toutes les actions recommandées pour améliorer votre AFF Score, réunies au même endroit."
       },
       "pitch": {
         "title": "Pitch Lab",
@@ -1695,7 +1695,7 @@
       },
       "analytics": {
         "title": "Analytique",
-        "description": "Une vision approfondie de la traction et de la readiness de votre startup dans le temps."
+        "description": "Une vision approfondie de la traction et de l’AFF Score de votre startup dans le temps."
       },
       "settings": {
         "title": "Paramètres",
@@ -2238,17 +2238,17 @@
     },
     "roadmap": {
       "pageTitle": "Feuille de route",
-      "pageSubtitle": "Votre parcours personnalisé, construit à partir de vos écarts de préparation et de vos objectifs.",
+      "pageSubtitle": "Votre parcours personnalisé, construit à partir de vos écarts d'AFF Score et de vos objectifs.",
       "versionLabel": "Version {version}",
       "basedOnAssessment": "Basé sur l'évaluation n°{version}",
       "lastUpdated": "Mise à jour le {date}",
       "generateButton": "Générer votre feuille de route",
       "regenerateButton": "Régénérer la feuille de route",
       "noRoadmapTitle": "Aucune feuille de route pour le moment",
-      "noRoadmapBody": "Générez une feuille de route personnalisée à partir de votre dernière évaluation de préparation et de vos objectifs.",
-      "needsAssessmentTitle": "Complétez d'abord votre évaluation de préparation",
-      "needsAssessmentBody": "Votre feuille de route est construite à partir de vos écarts de préparation — complétez une évaluation pour en générer une.",
-      "needsAssessmentCta": "Démarrer l'évaluation de préparation",
+      "noRoadmapBody": "Générez une feuille de route personnalisée à partir de votre dernier AFF Score et de vos objectifs.",
+      "needsAssessmentTitle": "Complétez d'abord votre AFF Score",
+      "needsAssessmentBody": "Votre feuille de route est construite à partir de vos écarts d'AFF Score — complétez une évaluation pour en générer une.",
+      "needsAssessmentCta": "Démarrer mon AFF Score",
       "progress": {
         "completed": "{count} terminées",
         "inProgress": "{count} en cours",
@@ -2297,7 +2297,7 @@
         "long": "Long"
       },
       "sourceLabels": {
-        "READINESS_GAP": "Issu de votre évaluation de préparation",
+        "READINESS_GAP": "Issu de votre AFF Score",
         "FOUNDER_GOAL": "Soutient l'un de vos objectifs",
         "PROFILE_COMPLETION": "Issu de votre profil Profil projet",
         "FOUNDER_CREATED": "Ajouté par vous",
@@ -2310,8 +2310,8 @@
         "back": "Retour à la feuille de route",
         "whyThisMatters": "Pourquoi c'est important",
         "source": "Source",
-        "dimension": "Dimension de préparation",
-        "criterion": "Critère de préparation",
+        "dimension": "Dimension AFF Score",
+        "criterion": "Critère AFF Score",
         "expectedOutcome": "Résultat attendu",
         "effort": "Effort",
         "estimatedDuration": "Durée estimée",
@@ -2345,12 +2345,12 @@
       },
       "generateCta": {
         "title": "Générez votre feuille de route personnalisée",
-        "description": "Transformez vos écarts de préparation et vos objectifs en un plan d'action concret et priorisé.",
+        "description": "Transformez vos écarts d'AFF Score et vos objectifs en un plan d'action concret et priorisé.",
         "button": "Générer la feuille de route"
       },
       "reassessBanner": {
         "title": "Prêt à réévaluer ?",
-        "body": "Vous avez terminé {count} actions liées à la préparation depuis votre dernière évaluation — une nouvelle évaluation pourrait refléter vos progrès.",
+        "body": "Vous avez terminé {count} actions liées à l'AFF Score depuis votre dernière évaluation — une nouvelle évaluation pourrait refléter vos progrès.",
         "cta": "Réévaluer maintenant"
       },
       "addToRoadmap": "Ajouter à la feuille de route",
@@ -2902,7 +2902,7 @@
       "signals": {
         "title": "Ce qui mérite votre attention",
         "empty": "Rien ne nécessite une attention urgente d'après vos données financières actuelles.",
-        "disclaimer": "Ces signaux sont uniquement informatifs — ils ne constituent pas des recommandations d'investissement, des valorisations, des scores de crédit, ni des modifications du score AFF Readiness.",
+        "disclaimer": "Ces signaux sont uniquement informatifs — ils ne constituent pas des recommandations d'investissement, des valorisations, des scores de crédit, ni des modifications de l'AFF Score.",
         "messages": {
           "revenue_declining": "Votre revenu a diminué de {growthPct}% d'un mois sur l'autre.",
           "expenses_outpacing_revenue": "Vos dépenses augmentent plus vite ({expenseGrowthPct}%) que votre revenu ({revenueGrowthPct}%).",
@@ -3009,7 +3009,7 @@
         "available": "Disponibles",
         "outdated": "Obsolètes",
         "missing": "Manquants",
-        "disclaimer": "Ce pourcentage de complétude est distinct de votre score AFF Readiness, et n'y est jamais fusionné."
+        "disclaimer": "Ce pourcentage de complétude est distinct de votre AFF Score, et n'y est jamais fusionné."
       },
       "noStorage": {
         "title": "À propos du stockage de fichiers",
@@ -3182,7 +3182,7 @@
       },
       "needs": {
         "sourceLabels": {
-          "READINESS_GAP": "Écart de préparation AFF",
+          "READINESS_GAP": "Écart d'AFF Score",
           "ROADMAP_ITEM": "Élément de la feuille de route",
           "TASK": "Tâche",
           "PITCH_GAP": "Écart dans le pitch",
@@ -3191,8 +3191,8 @@
           "FOUNDER_DECLARED": "Déclaré par vous"
         },
         "readinessGap": {
-          "title": "Une dimension de la préparation AFF nécessite votre attention",
-          "description": "Cette dimension a obtenu un score inférieur au seuil lors de votre dernière évaluation de préparation AFF."
+          "title": "Une dimension de l'AFF Score nécessite votre attention",
+          "description": "Cette dimension a obtenu un score inférieur au seuil lors de votre dernier AFF Score."
         },
         "financialSignal": {
           "title": {
@@ -3492,7 +3492,7 @@
       "categories": {
         "GETTING_STARTED": "Premiers pas",
         "MY_STARTUP": "Ma startup",
-        "READINESS": "Préparation",
+        "READINESS": "AFF Score",
         "ROADMAP_TASKS": "Feuille de route et tâches",
         "PITCH": "Pitch",
         "FINANCIALS": "Finances",
@@ -3598,7 +3598,7 @@
       },
       "metrics": {
         "profileCompletion": "Complétion du profil",
-        "readiness": "Score de préparation",
+        "readiness": "AFF Score",
         "roadmapProgress": "Avancement de la feuille de route",
         "tasksCompleted": "Tâches terminées",
         "tasksOverdueHint": "{count} en retard",
@@ -3630,7 +3630,7 @@
       "timeline": {
         "empty": "Aucun événement pour l'instant",
         "events": {
-          "readinessAssessmentCompleted": "Évaluation de préparation terminée (v{version})",
+          "readinessAssessmentCompleted": "AFF Score terminé (v{version})",
           "roadmapGenerated": "Feuille de route générée",
           "taskCompleted": "Tâche terminée : {title}",
           "pitchVersionCreated": "Version de pitch {version} créée",

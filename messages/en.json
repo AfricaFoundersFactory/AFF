@@ -1651,7 +1651,7 @@
       },
       "tasks": {
         "title": "Tasks",
-        "description": "Every action recommended to improve your readiness, in one list."
+        "description": "Every action recommended to improve your AFF Score, in one list."
       },
       "pitch": {
         "title": "Pitch Lab",
@@ -1695,7 +1695,7 @@
       },
       "analytics": {
         "title": "Analytics",
-        "description": "Deeper insight into your startup's traction and readiness over time."
+        "description": "Deeper insight into your startup's traction and AFF Score over time."
       },
       "settings": {
         "title": "Settings",
@@ -2238,17 +2238,17 @@
     },
     "roadmap": {
       "pageTitle": "Roadmap",
-      "pageSubtitle": "Your personalized path forward, built from your Readiness gaps and your goals.",
+      "pageSubtitle": "Your personalized path forward, built from your AFF Score gaps and your goals.",
       "versionLabel": "Version {version}",
       "basedOnAssessment": "Based on Assessment #{version}",
       "lastUpdated": "Last updated {date}",
       "generateButton": "Generate your roadmap",
       "regenerateButton": "Regenerate roadmap",
       "noRoadmapTitle": "No roadmap yet",
-      "noRoadmapBody": "Generate a personalized roadmap from your latest Readiness Assessment and Project profile goals.",
-      "needsAssessmentTitle": "Complete your Readiness Assessment first",
-      "needsAssessmentBody": "Your roadmap is built from your Readiness gaps — complete an assessment to generate one.",
-      "needsAssessmentCta": "Start Readiness Assessment",
+      "noRoadmapBody": "Generate a personalized roadmap from your latest AFF Score Assessment and Project profile goals.",
+      "needsAssessmentTitle": "Complete your AFF Score Assessment first",
+      "needsAssessmentBody": "Your roadmap is built from your AFF Score gaps — complete an assessment to generate one.",
+      "needsAssessmentCta": "Start AFF Score Assessment",
       "progress": {
         "completed": "{count} completed",
         "inProgress": "{count} in progress",
@@ -2297,7 +2297,7 @@
         "long": "Long"
       },
       "sourceLabels": {
-        "READINESS_GAP": "From your Readiness Assessment",
+        "READINESS_GAP": "From your AFF Score Assessment",
         "FOUNDER_GOAL": "Supports one of your goals",
         "PROFILE_COMPLETION": "From your Project profile profile",
         "FOUNDER_CREATED": "Added by you",
@@ -2310,8 +2310,8 @@
         "back": "Back to roadmap",
         "whyThisMatters": "Why this matters",
         "source": "Source",
-        "dimension": "Readiness dimension",
-        "criterion": "Readiness criterion",
+        "dimension": "AFF Score dimension",
+        "criterion": "AFF Score criterion",
         "expectedOutcome": "Expected outcome",
         "effort": "Effort",
         "estimatedDuration": "Estimated duration",
@@ -2345,12 +2345,12 @@
       },
       "generateCta": {
         "title": "Generate your personalized roadmap",
-        "description": "Turn your Readiness gaps and goals into a concrete, prioritized action plan.",
+        "description": "Turn your AFF Score gaps and goals into a concrete, prioritized action plan.",
         "button": "Generate roadmap"
       },
       "reassessBanner": {
         "title": "Ready to reassess?",
-        "body": "You've completed {count} readiness-related actions since your last assessment — a new assessment may reflect your progress.",
+        "body": "You've completed {count} AFF Score-related actions since your last assessment — a new assessment may reflect your progress.",
         "cta": "Reassess now"
       },
       "addToRoadmap": "Add to roadmap",
@@ -2902,7 +2902,7 @@
       "signals": {
         "title": "What needs your attention",
         "empty": "Nothing needs urgent attention based on your current financial data.",
-        "disclaimer": "These are informational signals only — not investment recommendations, valuations, credit scores, or AFF Readiness changes.",
+        "disclaimer": "These are informational signals only — not investment recommendations, valuations, credit scores, or AFF Score changes.",
         "messages": {
           "revenue_declining": "Your revenue declined {growthPct}% month over month.",
           "expenses_outpacing_revenue": "Your expenses are growing faster ({expenseGrowthPct}%) than your revenue ({revenueGrowthPct}%).",
@@ -3009,7 +3009,7 @@
         "available": "Available",
         "outdated": "Outdated",
         "missing": "Missing",
-        "disclaimer": "This completion percentage is separate from — and never merged into — your AFF Readiness score."
+        "disclaimer": "This completion percentage is separate from — and never merged into — your AFF Score."
       },
       "noStorage": {
         "title": "About file storage",
@@ -3182,7 +3182,7 @@
       },
       "needs": {
         "sourceLabels": {
-          "READINESS_GAP": "AFF Readiness gap",
+          "READINESS_GAP": "AFF Score gap",
           "ROADMAP_ITEM": "Roadmap item",
           "TASK": "Task",
           "PITCH_GAP": "Pitch gap",
@@ -3191,8 +3191,8 @@
           "FOUNDER_DECLARED": "Declared by you"
         },
         "readinessGap": {
-          "title": "An AFF Readiness dimension needs attention",
-          "description": "This dimension scored below the threshold in your latest AFF Readiness assessment."
+          "title": "An AFF Score dimension needs attention",
+          "description": "This dimension scored below the threshold in your latest AFF Score assessment."
         },
         "financialSignal": {
           "title": {
@@ -3492,7 +3492,7 @@
       "categories": {
         "GETTING_STARTED": "Getting Started",
         "MY_STARTUP": "My Startup",
-        "READINESS": "Readiness",
+        "READINESS": "AFF Score",
         "ROADMAP_TASKS": "Roadmap & Tasks",
         "PITCH": "Pitch",
         "FINANCIALS": "Financials",
@@ -3598,7 +3598,7 @@
       },
       "metrics": {
         "profileCompletion": "Profile completion",
-        "readiness": "Readiness score",
+        "readiness": "AFF Score",
         "roadmapProgress": "Roadmap progress",
         "tasksCompleted": "Tasks completed",
         "tasksOverdueHint": "{count} overdue",
@@ -3630,7 +3630,7 @@
       "timeline": {
         "empty": "No timeline events yet",
         "events": {
-          "readinessAssessmentCompleted": "Readiness assessment completed (v{version})",
+          "readinessAssessmentCompleted": "AFF Score assessment completed (v{version})",
           "roadmapGenerated": "Roadmap generated",
           "taskCompleted": "Task completed: {title}",
           "pitchVersionCreated": "Pitch version {version} created",
