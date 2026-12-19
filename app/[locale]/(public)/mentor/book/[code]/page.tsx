@@ -100,6 +100,9 @@ export default async function BookMentorPackPage({
           priceLabel: t("summary.priceLabel"),
           timeLabel: t("summary.timeLabel"),
           mentorNote: t("summary.mentorNote"),
+          legalConsent: t.raw("step2.legalConsent") as string,
+          termsLabel: t("step2.termsLabel"),
+          privacyLabel: t("step2.privacyLabel"),
         }}
       />
     </Container>

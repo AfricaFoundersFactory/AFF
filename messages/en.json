@@ -723,7 +723,64 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "body": "Our full privacy policy is being finalized alongside the platform. In the meantime, information submitted through this site (community applications, pitch submissions) is used only to operate Africa Founders Factory and is not sold to third parties."
+    "intro": "This policy explains what data AFF collects, why, who can access it, and what rights you can exercise. It complements the Terms and applies to the public site, the founder dashboard, and AFF Mentor sessions.",
+    "placeholderNotice": "Some administrative details (data controller, dedicated personal-data contact) are flagged as placeholders below: they will be completed by the owner before any real commercial launch, never invented.",
+    "sections": [
+      {
+        "anchor": "responsable",
+        "title": "1. Data controller",
+        "body": "Africa Founders Factory (AFF) is a brand and activity operated by CI Drone & Robotics. Address: [Administrative detail to be completed by the owner — not available yet]. Dedicated personal-data email: [Administrative detail to be completed by the owner — not available yet]. See also the “Provider identification” section of the Terms."
+      },
+      {
+        "title": "2. Data we collect",
+        "body": "Depending on how you use AFF, we process: identity and contact details (name, email); information about your startup (project profile, stage, sector); your AFF Score diagnostic answers; content you upload (Roadmap, Data Room, Pitch Lab); booking and payment data (chosen pack, time slot, payment status — never your card number or Mobile Money credentials, which only ever pass through the payment provider); exchanges with a mentor as part of a session."
+      },
+      {
+        "title": "3. Purposes",
+        "body": "This data is used to: provide the AFF Score diagnostic and dashboard tools; organize and prepare AFF Mentor sessions without asking you to re-enter information we already have; process your payments and activate the corresponding entitlements; contact you about your account, a booking or a payment; improve AFF. We never use your data for credit scoring, financial rating, or an automated decision without human review."
+      },
+      {
+        "title": "4. Legal basis",
+        "body": "Processing relies, depending on the case, on performance of the contract between you and AFF (account creation, diagnostic, booking, payment), your consent (e.g. for optional content), or AFF's legitimate interest in securing the platform and preventing fraud."
+      },
+      {
+        "title": "5. Recipients and processors",
+        "body": "Your data may be processed by the following providers, strictly to the extent their function requires: CinetPay (Mobile Money and card payments, Africa); Stripe (international card payments); a transactional email service (confirmations, session reminders); our database host. None of these providers is authorized to reuse your data for its own commercial purposes."
+      },
+      {
+        "title": "6. International transfers",
+        "body": "Some providers (international payment, technical infrastructure) may process data outside your country of residence. We only work with providers offering appropriate security and confidentiality guarantees."
+      },
+      {
+        "title": "7. Retention",
+        "body": "Account and startup data is kept while your account is active. Payment data is kept for as long as our accounting and tax obligations require. You may request deletion of data not subject to a legal retention requirement."
+      },
+      {
+        "anchor": "cookies",
+        "title": "8. Cookies and trackers",
+        "body": "AFF uses no advertising cookie and no marketing tracker. Only cookies strictly necessary for the site to function are set: a session cookie (to keep you signed in) and a language-preference cookie (French/English). These cookies do not require a consent banner because they are essential to the service you asked for — no non-essential cookie is set without your explicit consent should that ever change."
+      },
+      {
+        "title": "9. Data security",
+        "body": "Access to data is protected by authentication and role-based control (founder, mentor, admin, super admin). Passwords are never stored in plain text. Payments are confirmed server-side only, never on the basis of a state merely displayed in the browser."
+      },
+      {
+        "title": "10. Your rights",
+        "body": "You have a right of access, rectification, erasure, restriction and objection over your data, as well as a right to portability. To exercise these rights, contact: [Administrative detail to be completed by the owner — not available yet]."
+      },
+      {
+        "title": "11. Minors",
+        "body": "AFF is not directed at minors. We do not knowingly collect data about minors."
+      },
+      {
+        "title": "12. Changes to this policy",
+        "body": "This policy may be updated to reflect changes to the service or to regulation. The last-updated date is shown at the bottom of the page; significant changes will be flagged to you."
+      },
+      {
+        "title": "13. Contact",
+        "body": "For any question about this policy or your personal data: [Administrative detail to be completed by the owner — not available yet]."
+      }
+    ]
   },
   "terms": {
     "title": "Terms of Sale and Use",
@@ -752,11 +809,11 @@
       },
       {
         "title": "6. Payment",
-        "body": "Payment is made via Mobile Money or card through a third-party payment provider. No service is confirmed before server-side payment validation."
+        "body": "Payment is made via Mobile Money or card through CinetPay (primary provider, Africa) or Stripe (international). No service is confirmed before the provider's server-side payment validation; the corresponding entitlement is activated automatically upon that confirmation, never on the basis of a state merely displayed in the browser."
       },
       {
         "title": "7. Booking",
-        "body": "A session is booked on the mentor's available slots after payment. A confirmation is sent by email."
+        "body": "A session is booked in 2 steps (objective, then time slot) from the indicative slots offered; the AFF team confirms the exact time by email once payment is validated. Session preparation automatically reuses your project profile, your AFF Score and your Roadmap — nothing to re-enter."
       },
       {
         "title": "8. Rescheduling",
@@ -4068,7 +4125,10 @@
         "label": "Step 2 of 2",
         "title": "Choose a time slot",
         "help": "Indicative slots — the AFF team confirms the exact time by email after payment.",
-        "pay": "Pay and book"
+        "pay": "Pay and book",
+        "legalConsent": "By clicking “Pay and book”, you accept our {terms} and our {privacy}.",
+        "termsLabel": "Terms",
+        "privacyLabel": "Privacy Policy"
       },
       "summary": {
         "priceLabel": "Pack price",

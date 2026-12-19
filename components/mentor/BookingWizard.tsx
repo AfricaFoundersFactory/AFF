@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "@/i18n/navigation";
+import { useRouter, Link } from "@/i18n/navigation";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import {
@@ -22,7 +22,32 @@ type Strings = {
   priceLabel: string;
   timeLabel: string;
   mentorNote: string;
+  legalConsent: string;
+  termsLabel: string;
+  privacyLabel: string;
 };
+
+/** Splits a "...{terms}...{privacy}..." string into real inline links. */
+function renderLegalConsent(template: string, termsLabel: string, privacyLabel: string) {
+  const parts = template.split(/(\{terms\}|\{privacy\})/);
+  return parts.map((part, i) => {
+    if (part === "{terms}") {
+      return (
+        <Link key={i} href="/terms" className="underline hover:text-aff-accent">
+          {termsLabel}
+        </Link>
+      );
+    }
+    if (part === "{privacy}") {
+      return (
+        <Link key={i} href="/privacy" className="underline hover:text-aff-accent">
+          {privacyLabel}
+        </Link>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
 
 type Props = {
   bookingId: string;
@@ -142,6 +167,9 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
             </div>
 
             {error ? <p className="mb-3 text-sm text-aff-orange-text">{error}</p> : null}
+            <p className="mb-3 text-[12.5px] leading-relaxed text-aff-muted">
+              {renderLegalConsent(strings.legalConsent, strings.termsLabel, strings.privacyLabel)}
+            </p>
             <Button block disabled={!slot || isPending} onClick={handlePay}>
               {strings.step2Pay}
             </Button>

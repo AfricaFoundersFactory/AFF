@@ -102,9 +102,9 @@ export async function Footer() {
           <Link href="/terms" className="text-aff-muted no-underline hover:text-aff-accent">
             {t("terms")}
           </Link>
-          <a href="#" className="text-aff-muted no-underline hover:text-aff-accent">
+          <Link href="/privacy#cookies" className="text-aff-muted no-underline hover:text-aff-accent">
             {t("cookies")}
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

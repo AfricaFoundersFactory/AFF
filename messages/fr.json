@@ -723,7 +723,64 @@
   },
   "privacy": {
     "title": "Politique de confidentialité",
-    "body": "Notre politique de confidentialité complète est en cours de finalisation avec la plateforme. En attendant, les informations soumises sur ce site (candidatures communauté, candidatures pitch) ne servent qu'au fonctionnement d'Africa Founders Factory et ne sont jamais vendues à des tiers."
+    "intro": "Cette politique explique quelles données AFF collecte, pourquoi, qui peut y accéder, et quels droits vous pouvez exercer. Elle complète les CGVU et s'applique au site public, au tableau de bord fondateur et aux séances AFF Mentor.",
+    "placeholderNotice": "Certaines informations administratives (responsable du traitement, contact dédié aux données personnelles) sont signalées comme placeholders ci-dessous : elles seront complétées par le propriétaire avant tout lancement commercial réel, jamais inventées.",
+    "sections": [
+      {
+        "anchor": "responsable",
+        "title": "1. Responsable du traitement",
+        "body": "Africa Founders Factory (AFF) est une marque et une activité portée par CI Drone & Robotics. Adresse : [Donnée administrative à compléter par le propriétaire — non disponible à ce jour]. Email dédié aux données personnelles : [Donnée administrative à compléter par le propriétaire — non disponible à ce jour]. Voir aussi la section « Identification du prestataire » des CGVU."
+      },
+      {
+        "title": "2. Données collectées",
+        "body": "Selon votre usage d'AFF, nous traitons : identité et contact (nom, email) ; informations sur votre startup (profil projet, stade, secteur) ; réponses au diagnostic AFF Score ; contenus que vous déposez (Roadmap, Data Room, Pitch Lab) ; données de réservation et de paiement (pack choisi, créneau, statut de paiement — jamais le numéro de carte ou les identifiants Mobile Money, qui ne transitent que par le prestataire de paiement) ; échanges avec un mentor dans le cadre d'une séance."
+      },
+      {
+        "title": "3. Finalités du traitement",
+        "body": "Ces données servent à : fournir le diagnostic AFF Score et les outils du tableau de bord ; organiser et préparer les séances AFF Mentor sans vous redemander une information déjà connue ; traiter vos paiements et activer les droits (entitlements) correspondants ; vous contacter au sujet de votre compte, d'une réservation ou d'un paiement ; améliorer AFF. Nous n'utilisons jamais vos données pour un scoring de crédit, une notation financière ou une décision automatisée sans intervention humaine."
+      },
+      {
+        "title": "4. Base légale",
+        "body": "Le traitement repose selon les cas sur l'exécution du contrat qui vous lie à AFF (création de compte, diagnostic, réservation, paiement), votre consentement (par exemple pour un contenu optionnel), ou l'intérêt légitime d'AFF à sécuriser la plateforme et prévenir la fraude."
+      },
+      {
+        "title": "5. Destinataires et sous-traitants",
+        "body": "Vos données peuvent être traitées par les prestataires suivants, dans la stricte mesure nécessaire à leur fonction : CinetPay (paiement Mobile Money et carte, Afrique) ; Stripe (paiement carte à l'international) ; un service d'email transactionnel (confirmations, rappels de séance) ; l'hébergeur de notre base de données. Aucun de ces prestataires n'est autorisé à réutiliser vos données à ses propres fins commerciales."
+      },
+      {
+        "title": "6. Transferts internationaux",
+        "body": "Certains prestataires (paiement international, infrastructure technique) peuvent traiter des données en dehors de votre pays de résidence. Nous veillons à ne retenir que des prestataires offrant des garanties de sécurité et de confidentialité appropriées."
+      },
+      {
+        "title": "7. Durée de conservation",
+        "body": "Les données de compte et de startup sont conservées tant que votre compte est actif. Les données de paiement sont conservées pour la durée requise par nos obligations comptables et fiscales. Vous pouvez demander la suppression des données qui ne sont pas soumises à une obligation légale de conservation."
+      },
+      {
+        "anchor": "cookies",
+        "title": "8. Cookies et traceurs",
+        "body": "AFF n'utilise aucun cookie publicitaire ni traceur de suivi marketing. Seuls des cookies strictement nécessaires au fonctionnement du site sont déposés : un cookie de session (pour rester connecté à votre compte) et un cookie de préférence de langue (français/anglais). Ces cookies ne nécessitent pas de bannière de consentement car ils sont indispensables au service demandé — aucun cookie non essentiel n'est déposé sans votre accord explicite si cela devait changer."
+      },
+      {
+        "title": "9. Sécurité des données",
+        "body": "L'accès aux données est protégé par authentification et par un contrôle des rôles (fondateur, mentor, administrateur, super administrateur). Les mots de passe ne sont jamais stockés en clair. Les paiements sont confirmés côté serveur uniquement, jamais sur la seule base d'un état affiché dans le navigateur."
+      },
+      {
+        "title": "10. Vos droits",
+        "body": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition sur vos données, ainsi que d'un droit à la portabilité. Pour exercer ces droits, contactez : [Donnée administrative à compléter par le propriétaire — non disponible à ce jour]."
+      },
+      {
+        "title": "11. Mineurs",
+        "body": "AFF ne s'adresse pas aux mineurs. Nous ne collectons pas sciemment de données concernant des personnes mineures."
+      },
+      {
+        "title": "12. Modification de cette politique",
+        "body": "Cette politique peut être mise à jour pour refléter une évolution du service ou de la réglementation. La date de dernière mise à jour est indiquée en bas de page ; les changements significatifs vous seront signalés."
+      },
+      {
+        "title": "13. Contact",
+        "body": "Pour toute question relative à cette politique ou à vos données personnelles : [Donnée administrative à compléter par le propriétaire — non disponible à ce jour]."
+      }
+    ]
   },
   "terms": {
     "title": "Conditions Générales de Vente et d'Utilisation (CGVU)",
@@ -752,11 +809,11 @@
       },
       {
         "title": "6. Paiement",
-        "body": "Le paiement s'effectue par Mobile Money ou carte bancaire via un prestataire de paiement tiers. Aucune prestation n'est confirmée avant validation serveur du paiement."
+        "body": "Le paiement s'effectue par Mobile Money ou carte bancaire via CinetPay (prestataire principal, Afrique) ou Stripe (international). Aucune prestation n'est confirmée avant validation serveur du paiement par le prestataire ; le droit d'accès (entitlement) correspondant est activé automatiquement dès cette confirmation, jamais sur la seule base d'un affichage côté navigateur."
       },
       {
         "title": "7. Réservation",
-        "body": "La réservation d'une séance se fait sur les créneaux disponibles du mentor après paiement. Une confirmation est envoyée par email."
+        "body": "La réservation d'une séance se fait en 2 étapes (objectif, puis créneau) sur les créneaux indicatifs proposés ; l'équipe AFF confirme l'horaire exact par email une fois le paiement validé. La préparation de la séance réutilise automatiquement votre profil projet, votre AFF Score et votre Roadmap, sans nouvelle saisie."
       },
       {
         "title": "8. Report",
@@ -4068,7 +4125,10 @@
         "label": "Étape 2 sur 2",
         "title": "Choisissez un créneau",
         "help": "Créneaux indicatifs — l'équipe AFF confirme l'horaire exact par email après paiement.",
-        "pay": "Payer et réserver"
+        "pay": "Payer et réserver",
+        "legalConsent": "En cliquant sur « Payer et réserver », vous acceptez nos {terms} et notre {privacy}.",
+        "termsLabel": "CGVU",
+        "privacyLabel": "Politique de confidentialité"
       },
       "summary": {
         "priceLabel": "Prix du pack",
