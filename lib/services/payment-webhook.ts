@@ -2,6 +2,9 @@ import type { PaymentProvider } from "@/types/domain";
 import { findPaymentByProviderRef, markPaymentStatus } from "@/lib/services/payments";
 import { grantEntitlement } from "@/lib/services/entitlements";
 import { confirmBooking, getBookingByPaymentId } from "@/lib/services/bookings";
+import { getUserEmail } from "@/lib/services/users";
+import { sendPaymentConfirmationEmail, sendBookingConfirmationEmail } from "@/lib/email/send";
+import { MENTOR_PACK_NAMES } from "@/lib/mentor/catalog";
 
 export type WebhookOutcome =
   | { ok: true; alreadyProcessed: boolean }
@@ -44,6 +47,27 @@ export async function processPaymentWebhook(
     const relatedBooking = await getBookingByPaymentId(paymentRecord.id);
     if (relatedBooking) {
       await confirmBooking(relatedBooking.id);
+    }
+
+    // Best-effort notification — never let an email failure affect the
+    // payment/entitlement outcome already committed above.
+    try {
+      const email = await getUserEmail(paymentRecord.userId);
+      const packName = MENTOR_PACK_NAMES[paymentRecord.entitlementCode];
+      if (email && packName) {
+        await sendPaymentConfirmationEmail(email, "fr", {
+          packName,
+          amountXof: paymentRecord.amount,
+        });
+        if (relatedBooking?.slotStartsAt) {
+          await sendBookingConfirmationEmail(email, "fr", {
+            packName,
+            slotLabel: new Date(relatedBooking.slotStartsAt).toLocaleString("fr-FR"),
+          });
+        }
+      }
+    } catch (err) {
+      console.error("[payment-webhook] confirmation email failed", err);
     }
   }
 

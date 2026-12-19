@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { getDb, isDatabaseConfigured } from "@/db/client";
 import * as schema from "@/db/schema";
+import { sendPasswordResetEmail } from "@/lib/email/send";
 
 /**
  * Real Better Auth instance — only constructed when DATABASE_URL is set.
@@ -27,6 +28,11 @@ function createAuth() {
     emailAndPassword: {
       enabled: true,
       requireEmailVerification: false,
+      sendResetPassword: async ({ user, url }) => {
+        // Default to French — this app has no per-user locale preference
+        // stored yet; the link itself works regardless of email language.
+        await sendPasswordResetEmail(user.email, "fr", { resetUrl: url });
+      },
     },
   });
 }

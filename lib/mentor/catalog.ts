@@ -43,6 +43,28 @@ export const BOOKABLE_ENTITLEMENT_CODES = Object.values(MENTOR_PACKS)
   .filter((pack) => pack.bookable)
   .map((pack) => pack.code);
 
+/**
+ * Server-trusted display name per pack, for contexts without access to the
+ * i18n message tree (transactional emails, server logs, admin exports).
+ * UI components should keep using "mentor.catalog[].name" from messages/*
+ * — this exists only where next-intl's t() isn't available.
+ */
+export const MENTOR_PACK_NAMES: Record<EntitlementCode, string> = {
+  AFF_SCORE_FREE: "AFF Score",
+  AFF_DIAGNOSTIC: "AFF Diagnostic",
+  DECISION_ROOM: "AFF Decision Room",
+  BUSINESS_MODEL_SPRINT: "AFF Business Model Sprint",
+  B2B_DEAL_READY: "AFF B2B Deal Ready",
+  PITCH_READY: "AFF Pitch Ready",
+  GRANT_READY: "AFF Grant Ready",
+  PRODUCT_ARCH_REVIEW: "AFF Product & Architecture Review",
+  INVESTOR_READY: "AFF Investor Ready Audit",
+  DATA_ROOM_READY: "AFF Data Room Ready",
+  FOUNDER_OS: "AFF Founder OS — 30 jours",
+  FUNDRAISING_READY: "AFF Fundraising Ready Sprint",
+  EXECUTIVE_ADVISORY: "AFF Executive Advisory",
+};
+
 export function getMentorPack(code: string): MentorPack | null {
   return (MENTOR_PACKS as Record<string, MentorPack>)[code] ?? null;
 }

@@ -78,3 +78,28 @@ describe("payment webhook processing is idempotent end-to-end", () => {
     expect(manualRetry).toEqual({ granted: false, alreadyHeld: true });
   });
 });
+
+describe("payment webhook sends a confirmation email on success", () => {
+  it("emails the founder when the booking's user has a known demo email", async () => {
+    const { demoUser } = await import("@/lib/demo");
+    const { demoSentEmails, __resetDemoEmailsForTests } = await import("@/lib/demo/emails");
+    __resetDemoEmailsForTests();
+
+    const booking = await createDraftBooking(demoUser.id, "AFF_DIAGNOSTIC");
+    await setBookingSlot(booking.id, "2026-03-01T10:00:00.000Z");
+    const payment = await createPendingPayment({
+      userId: demoUser.id,
+      entitlementCode: "AFF_DIAGNOSTIC",
+      provider: "cinetpay",
+      providerRef: "ref-email-test",
+      amount: 50_000,
+      currency: "XOF",
+    });
+    await attachPaymentToBooking(booking.id, payment.id);
+
+    await processPaymentWebhook("cinetpay", "ref-email-test", true, {});
+
+    expect(demoSentEmails.some((e) => e.to === demoUser.email && e.subject.includes("confirmé"))).toBe(true);
+    expect(demoSentEmails.some((e) => e.to === demoUser.email && e.subject.includes("confirmée"))).toBe(true);
+  });
+});
