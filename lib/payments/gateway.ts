@@ -51,6 +51,21 @@ export function isGatewayConfigured(provider: PaymentProvider): boolean {
   return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_WEBHOOK_SECRET);
 }
 
+/**
+ * Production safety rail (launch decision: ship V1 without real payment
+ * credentials rather than wait for them): the demo gateway — which never
+ * charges anyone and always "succeeds" on a button click — must never be
+ * reachable as a real public checkout path once NODE_ENV=production.
+ * Checked both here (getGateway throws instead of silently demo-izing)
+ * and by callers that want to show "not yet available" UI before the
+ * user ever reaches a checkout button.
+ */
+export function canAcceptRealPayments(provider: PaymentProvider): boolean {
+  if (isGatewayConfigured(provider)) return true;
+  if (process.env.NODE_ENV !== "production") return true; // demo gateway OK in dev/staging
+  return process.env.AFF_ALLOW_DEMO_PAYMENTS_IN_PRODUCTION === "true";
+}
+
 /** Preferred provider for a given currency — Mobile Money/XOF always goes to CinetPay. */
 export function preferredProviderForCurrency(currency: string): PaymentProvider {
   return currency === "XOF" ? "cinetpay" : "stripe";
@@ -61,6 +76,13 @@ export function preferredProviderForCurrency(currency: string): PaymentProvider 
 // no provider credentials at all (this sandbox included).
 export async function getGateway(provider: PaymentProvider): Promise<PaymentGateway> {
   if (!isGatewayConfigured(provider)) {
+    if (!canAcceptRealPayments(provider)) {
+      throw new Error(
+        `Payment provider "${provider}" has no real credentials and the demo gateway is disabled in ` +
+          "production (NODE_ENV=production). Set the provider's env vars, or explicitly set " +
+          "AFF_ALLOW_DEMO_PAYMENTS_IN_PRODUCTION=true if this is intentional (never for a real public launch).",
+      );
+    }
     return (await import("./demo-gateway")).demoGateway;
   }
   if (provider === "cinetpay") {

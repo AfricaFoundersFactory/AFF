@@ -7,7 +7,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PricingCard } from "@/components/ui/PricingCard";
 import { Card } from "@/components/ui/Card";
 import { ButtonLink } from "@/components/ui/Button";
-import { isBookableCode } from "@/lib/mentor/catalog";
+import { getMentorPack, isBookableCode } from "@/lib/mentor/catalog";
+import { canAcceptRealPayments } from "@/lib/payments/gateway";
 import type { EntitlementCode } from "@/types/domain";
 
 type Door = { title: string; product: string; price: string; code: EntitlementCode | null };
@@ -39,6 +40,8 @@ export default async function MentorPage({
   const t = await getTranslations("mentor");
   const doors = t.raw("entryDoors.doors") as Door[];
   const catalog = t.raw("catalog") as Pack[];
+  const paymentsAvailable = canAcceptRealPayments("cinetpay");
+  const notYetAvailableBadge = t("catalogBadges.notYetAvailable");
 
   return (
     <>
@@ -80,17 +83,22 @@ export default async function MentorPage({
         <Container>
           <SectionHeading size="sm">{t("catalogHeadline")}</SectionHeading>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {catalog.map((pack) => (
-              <PricingCard
-                key={pack.name}
-                title={pack.name}
-                price={pack.price}
-                description={pack.note}
-                features={[pack.body]}
-                ctaLabel={t("cta")}
-                ctaHref={packHref(pack.code)}
-              />
-            ))}
+            {catalog.map((pack) => {
+              const bookable = isBookableCode(pack.code) && getMentorPack(pack.code)?.bookable;
+              const showNotYetAvailable = bookable && !paymentsAvailable;
+              return (
+                <PricingCard
+                  key={pack.name}
+                  eyebrow={showNotYetAvailable ? notYetAvailableBadge : undefined}
+                  title={pack.name}
+                  price={pack.price}
+                  description={pack.note}
+                  features={[pack.body]}
+                  ctaLabel={t("cta")}
+                  ctaHref={packHref(pack.code)}
+                />
+              );
+            })}
           </div>
         </Container>
       </section>

@@ -4153,7 +4153,14 @@
         "prepTitle": "Préparation automatique",
         "prepBody": "AFF prépare votre séance à partir de votre profil projet, votre AFF Score et votre Roadmap — vous n'avez rien à ressaisir.",
         "backToDashboard": "Aller au tableau de bord"
+      },
+      "paymentsNotYetAvailable": {
+        "body": "Le paiement en ligne pour cette offre n'est pas encore activé. Contactez-nous directement pour réserver cette séance en attendant.",
+        "cta": "Retour au catalogue AFF Mentor"
       }
+    },
+    "catalogBadges": {
+      "notYetAvailable": "Bientôt disponible"
     }
   },
   "admin": {

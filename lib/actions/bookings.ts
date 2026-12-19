@@ -16,7 +16,7 @@ import { getSession } from "@/lib/auth/session";
 import { isBookableCode, getMentorPack } from "@/lib/mentor/catalog";
 import * as bookingsService from "@/lib/services/bookings";
 import { createPendingPayment, getPaymentById } from "@/lib/services/payments";
-import { getGateway, isGatewayConfigured } from "@/lib/payments/gateway";
+import { getGateway, isGatewayConfigured, canAcceptRealPayments } from "@/lib/payments/gateway";
 import { processPaymentWebhook } from "@/lib/services/payment-webhook";
 import type { EntitlementCode } from "@/types/domain";
 
@@ -68,6 +68,13 @@ export async function selectSlotAndCheckoutAction(
 
   const currency = "XOF";
   const provider = currency === "XOF" ? "cinetpay" : "stripe";
+
+  // Launch safety rail: never let the demo "always succeeds" gateway be
+  // reachable as a real public checkout path in production.
+  if (!canAcceptRealPayments(provider)) {
+    return { ok: false, error: "payments_not_yet_available" };
+  }
+
   const providerRef = randomUUID();
 
   const payment = await createPendingPayment({

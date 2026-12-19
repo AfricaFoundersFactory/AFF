@@ -4153,7 +4153,14 @@
         "prepTitle": "Automatic preparation",
         "prepBody": "AFF prepares your session from your project profile, your AFF Score and your Roadmap — nothing to re-enter.",
         "backToDashboard": "Go to dashboard"
+      },
+      "paymentsNotYetAvailable": {
+        "body": "Online payment for this offer is not yet activated. Contact us directly to book this session in the meantime.",
+        "cta": "Back to the AFF Mentor catalog"
       }
+    },
+    "catalogBadges": {
+      "notYetAvailable": "Coming soon"
     }
   },
   "admin": {

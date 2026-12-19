@@ -9,6 +9,7 @@ import { getSession } from "@/lib/auth/session";
 import { getMentorPack, isBookableCode } from "@/lib/mentor/catalog";
 import { getOrCreateDraftBooking } from "@/lib/services/bookings";
 import { BookingWizard } from "@/components/mentor/BookingWizard";
+import { canAcceptRealPayments } from "@/lib/payments/gateway";
 
 type Pack = { name: string; price: string; code: string };
 
@@ -65,6 +66,29 @@ export default async function BookMentorPackPage({
           <p className="mb-6 text-sm leading-relaxed text-aff-muted">{t("signInRequired.body")}</p>
           <ButtonLink href={`/sign-in?next=/mentor/book/${code}`} block>
             {t("signInRequired.cta")}
+          </ButtonLink>
+        </Card>
+      </Container>
+    );
+  }
+
+  // Launch safety rail: V1 can ship with no real CinetPay/Stripe
+  // credentials, but the public booking flow must then say so plainly
+  // rather than let anyone reach a checkout button that "succeeds" for
+  // free — the demo gateway must never be reachable as a real public
+  // payment path in production.
+  if (!canAcceptRealPayments("cinetpay")) {
+    return (
+      <Container narrow className="py-20 text-center">
+        <Card padding="lg" className="mx-auto max-w-md">
+          <h1 className="mb-3 font-heading text-xl font-semibold text-aff-text">
+            {display?.name ?? pack.code}
+          </h1>
+          <p className="mb-6 text-sm leading-relaxed text-aff-muted">
+            {t("paymentsNotYetAvailable.body")}
+          </p>
+          <ButtonLink href="/mentor" block>
+            {t("paymentsNotYetAvailable.cta")}
           </ButtonLink>
         </Card>
       </Container>
