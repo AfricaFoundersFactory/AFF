@@ -86,10 +86,10 @@ function TodaySection({ queue }: { queue: TodayQueueItem[] }) {
         <div className="space-y-2">
           {queue.map((item) => (
             <Card key={`${item.kind}-${item.id}`} padding="sm" className="flex items-center justify-between gap-4">
-              <div>
+              <div className="min-w-0 flex-1">
                 <StatusPill tone={kindTone[item.kind]}>{kindLabel[item.kind]}</StatusPill>
-                <p className="mt-2 text-sm text-aff-text">{item.detail}</p>
-                <p className="text-xs text-aff-muted">{item.userEmail}</p>
+                <p className="mt-2 truncate text-sm text-aff-text">{item.detail}</p>
+                <p className="truncate text-xs text-aff-muted">{item.userEmail}</p>
               </div>
               {item.dueAt && (
                 <p className="shrink-0 text-xs text-aff-muted">{new Date(item.dueAt).toLocaleString("fr-FR")}</p>
@@ -166,11 +166,13 @@ function ActivitySection({ activity }: { activity: Awaited<ReturnType<typeof get
       ) : (
         <Card className="space-y-2">
           {activity.map((item, i) => (
-            <div key={i} className="flex items-center justify-between text-sm">
-              <span className="text-aff-text">
+            <div key={i} className="flex items-center justify-between gap-3 text-sm">
+              <span className="min-w-0 flex-1 truncate text-aff-text">
                 {item.label} {item.actorEmail ? `— ${item.actorEmail}` : ""}
               </span>
-              <span className="text-xs text-aff-muted">{new Date(item.createdAt).toLocaleString("fr-FR")}</span>
+              <span className="shrink-0 text-xs text-aff-muted">
+                {new Date(item.createdAt).toLocaleString("fr-FR")}
+              </span>
             </div>
           ))}
         </Card>
@@ -190,9 +192,9 @@ function CandidatesSection({ candidates }: { candidates: Awaited<ReturnType<type
           {candidates.map((c) => (
             <Link key={c.id} href={`/admin/candidates/${c.id}`}>
               <Card padding="sm" className="flex items-center justify-between gap-4 transition hover:border-aff-accent/40">
-                <div>
-                  <p className="text-sm font-medium text-aff-text">{c.name}</p>
-                  <p className="text-xs text-aff-muted">{c.email}</p>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-aff-text">{c.name}</p>
+                  <p className="truncate text-xs text-aff-muted">{c.email}</p>
                 </div>
                 <div className="flex shrink-0 items-center gap-3 text-xs text-aff-muted">
                   <span>{c.entitlementCount} droit(s)</span>
