@@ -19,6 +19,7 @@ import { createPendingPayment, getPaymentById } from "@/lib/services/payments";
 import { getGateway, isGatewayConfigured, canAcceptRealPayments } from "@/lib/payments/gateway";
 import { processPaymentWebhook } from "@/lib/services/payment-webhook";
 import type { EntitlementCode } from "@/types/domain";
+import { sendAdminNotificationEmail } from "@/lib/email/send";
 
 export type BookingActionResult =
   | { ok: true; booking: bookingsService.BookingRecord }
@@ -38,6 +39,20 @@ export async function createBookingAction(code: EntitlementCode): Promise<Bookin
   if (!isBookableCode(code)) return { ok: false, error: "not_bookable" };
 
   const booking = await bookingsService.createDraftBooking(session.user.id, code);
+
+  try {
+    await sendAdminNotificationEmail({
+      title: "Nouvelle demande AFF Mentor",
+      detail: [
+        `Utilisateur: ${session.user.email ?? session.user.id}`,
+        `Pack: ${code}`,
+        `Booking: ${booking.id}`,
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error("[booking] admin notification failed", error);
+  }
+
   return { ok: true, booking };
 }
 

@@ -1,4 +1,4 @@
-import { getEmailGateway } from "./gateway";
+import { getEmailGateway, isEmailConfigured } from "./gateway";
 import * as templates from "./templates";
 
 type Locale = "fr" | "en";
@@ -54,4 +54,34 @@ export async function sendAdminAlertEmail(
   args: { title: string; detail: string },
 ) {
   return dispatch(to, templates.adminAlertTemplate(locale, args));
+}
+
+
+/**
+ * Operational AFF notifications go to one owner-controlled inbox.
+ * RESEND_FROM_EMAIL is the verified sender; AFF_ADMIN_NOTIFICATION_EMAIL
+ * is the human recipient.
+ */
+export function getAdminNotificationEmail(): string | null {
+  const value = process.env.AFF_ADMIN_NOTIFICATION_EMAIL?.trim();
+  return value || null;
+}
+
+export async function sendAdminNotificationEmail(args: {
+  title: string;
+  detail: string;
+}) {
+  const to = getAdminNotificationEmail();
+
+  if (!to) {
+    return { ok: false, error: "AFF_ADMIN_NOTIFICATION_EMAIL not set" };
+  }
+
+  // Admin notifications must never pretend to have been delivered through
+  // the demo gateway in production.
+  if (!isEmailConfigured()) {
+    return { ok: false, error: "Resend is not configured" };
+  }
+
+  return sendAdminAlertEmail(to, "fr", args);
 }

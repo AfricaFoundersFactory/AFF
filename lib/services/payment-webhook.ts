@@ -3,7 +3,7 @@ import { findPaymentByProviderRef, markPaymentStatus } from "@/lib/services/paym
 import { grantEntitlement } from "@/lib/services/entitlements";
 import { confirmBooking, getBookingByPaymentId } from "@/lib/services/bookings";
 import { getUserEmail } from "@/lib/services/users";
-import { sendPaymentConfirmationEmail, sendBookingConfirmationEmail } from "@/lib/email/send";
+import { sendPaymentConfirmationEmail, sendBookingConfirmationEmail, sendAdminNotificationEmail } from "@/lib/email/send";
 import { MENTOR_PACK_NAMES } from "@/lib/mentor/catalog";
 
 export type WebhookOutcome =
@@ -69,6 +69,29 @@ export async function processPaymentWebhook(
     } catch (err) {
       console.error("[payment-webhook] confirmation email failed", err);
     }
+  }
+
+  // Operational owner notification. It is deliberately best-effort:
+  // payment state has already been committed and must never be rolled back
+  // because an email provider is unavailable.
+  try {
+    const userEmail = await getUserEmail(paymentRecord.userId);
+    const packName =
+      MENTOR_PACK_NAMES[paymentRecord.entitlementCode] ??
+      paymentRecord.entitlementCode;
+
+    await sendAdminNotificationEmail({
+      title: succeeded ? "Paiement AFF confirmé" : "Paiement AFF échoué",
+      detail: [
+        `Client: ${userEmail ?? paymentRecord.userId}`,
+        `Offre: ${packName}`,
+        `Montant: ${paymentRecord.amount.toLocaleString("fr-FR")} ${paymentRecord.currency}`,
+        `Provider: ${provider}`,
+        `Référence: ${providerRef}`,
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error("[payment-webhook] admin notification failed", error);
   }
 
   return { ok: true, alreadyProcessed: false };

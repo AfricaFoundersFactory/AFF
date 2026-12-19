@@ -6,6 +6,16 @@ interface Rendered {
   text: string;
 }
 
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
 function layout(bodyHtml: string, bodyText: string): { html: string; text: string } {
   const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,sans-serif;background:#F7F6F2;padding:32px;color:#151515">
 <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:32px">
@@ -91,7 +101,12 @@ export function superAdminPasswordChangedTemplate(locale: Locale, args: { email:
 }
 
 export function adminAlertTemplate(locale: Locale, args: { title: string; detail: string }): Rendered {
-  const subject = locale === "fr" ? `[AFF Admin] ${args.title}` : `[AFF Admin] ${args.title}`;
-  const body = { html: `<p><strong>${args.title}</strong></p><p>${args.detail}</p>`, text: `${args.title}\n\n${args.detail}` };
+  const subject = `[AFF Admin] ${args.title}`;
+  const safeTitle = escapeHtml(args.title);
+  const safeDetail = escapeHtml(args.detail).replaceAll("\n", "<br>");
+  const body = {
+    html: `<p><strong>${safeTitle}</strong></p><p>${safeDetail}</p>`,
+    text: `${args.title}\n\n${args.detail}`,
+  };
   return { subject, ...layout(body.html, body.text) };
 }

@@ -24,6 +24,7 @@ import type {
   SupportRequestStatus,
 } from "@/types/experts";
 import type { Task } from "@/types/roadmap";
+import { sendAdminNotificationEmail } from "@/lib/email/send";
 
 function nowIso(): string {
   return new Date().toISOString();
@@ -85,7 +86,31 @@ export async function createSupportRequestAction(
   if (!isNonEmpty(input.expertId) || !isNonEmpty(input.topic) || !isNonEmpty(input.message)) {
     return { ok: false, error: "validation" };
   }
-  return guard(() => supportRequestsService.createSupportRequest(startupId, input, nowIso()));
+  const result = guard(() =>
+    supportRequestsService.createSupportRequest(startupId, input, nowIso()),
+  );
+
+  if (result.ok) {
+    try {
+      await sendAdminNotificationEmail({
+        title: "Nouvelle demande Mentor / Expert AFF",
+        detail: [
+          `Startup: ${startupId}`,
+          `Founder: ${input.founderId}`,
+          `Expert: ${input.expertId}`,
+          `Sujet: ${input.topic}`,
+          `Format: ${input.preferredFormat}`,
+          `Langue: ${input.preferredLanguage}`,
+          "",
+          input.message,
+        ].join("\n"),
+      });
+    } catch (error) {
+      console.error("[experts] admin notification failed", error);
+    }
+  }
+
+  return result;
 }
 
 export async function updateSupportRequestStatusAction(

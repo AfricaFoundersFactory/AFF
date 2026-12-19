@@ -4,41 +4,35 @@ import type {
   SubmissionResult,
 } from "@/types/forms";
 
-/**
- * Mock submission boundary for the V1 prototype.
- *
- * No backend exists yet. These functions simulate network latency and
- * always resolve successfully, but are isolated behind this module so
- * Phase 2 can swap in a real API call (fetch to a route handler / external
- * service) without touching any form component.
- */
+async function submit(
+  kind: "community" | "pitch",
+  data: JoinCommunityFormData | ApplyToPitchFormData,
+): Promise<SubmissionResult> {
+  try {
+    const response = await fetch("/api/submissions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, data }),
+    });
 
-const MOCK_LATENCY_MS = 650;
+    if (!response.ok) {
+      return { ok: false, error: "notification_failed" };
+    }
 
-function wait(ms: number) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "network_error" };
+  }
 }
 
 export async function submitCommunityApplication(
   data: JoinCommunityFormData,
 ): Promise<SubmissionResult> {
-  await wait(MOCK_LATENCY_MS);
-
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[mock] community application submitted", data);
-  }
-
-  return { ok: true };
+  return submit("community", data);
 }
 
 export async function submitPitchApplication(
   data: ApplyToPitchFormData,
 ): Promise<SubmissionResult> {
-  await wait(MOCK_LATENCY_MS);
-
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[mock] pitch application submitted", data);
-  }
-
-  return { ok: true };
+  return submit("pitch", data);
 }
