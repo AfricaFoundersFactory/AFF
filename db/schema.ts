@@ -148,6 +148,7 @@ export const entitlementCodeEnum = [
   "FOUNDER_OS",
   "FUNDRAISING_READY",
   "EXECUTIVE_ADVISORY",
+  "AFF_EXPERT_PACK",
 ] as const;
 
 export const entitlement = pgTable(
@@ -236,5 +237,48 @@ export const auditLog = pgTable("audit_log", {
   action: text("action").notNull(),
   targetUserId: text("target_user_id").references(() => user.id),
   metadata: jsonb("metadata"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+/**
+ * Newsletter subscriptions with explicit consent, hashed confirmation &
+ * unsubscribe tokens, and durable unsubscribe state.
+ */
+export const newsletterStatusEnum = ["pending", "confirmed", "unsubscribed"] as const;
+export type NewsletterStatus = (typeof newsletterStatusEnum)[number];
+
+export const newsletterSubscription = pgTable(
+  "newsletter_subscription",
+  {
+    id: text("id").primaryKey(),
+    email: text("email").notNull(),
+    locale: text("locale").notNull().default("fr"),
+    status: text("status", { enum: newsletterStatusEnum }).notNull().default("pending"),
+    consentVersion: text("consent_version").notNull().default("2026-12"),
+    confirmTokenHash: text("confirm_token_hash"),
+    unsubscribeTokenHash: text("unsubscribe_token_hash").notNull(),
+    consentedAt: timestamp("consented_at").notNull().defaultNow(),
+    confirmedAt: timestamp("confirmed_at"),
+    unsubscribedAt: timestamp("unsubscribed_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (table) => [uniqueIndex("newsletter_subscription_email_unique").on(table.email)],
+);
+
+/**
+ * Durable store for public form submissions (contact, community join,
+ * pitch applications) so inquiries are never lost even when Resend is not
+ * yet configured in the environment.
+ */
+export const publicSubmissionKindEnum = ["contact", "community", "pitch"] as const;
+export type PublicSubmissionKind = (typeof publicSubmissionKindEnum)[number];
+
+export const publicSubmission = pgTable("public_submission", {
+  id: text("id").primaryKey(),
+  kind: text("kind", { enum: publicSubmissionKindEnum }).notNull(),
+  email: text("email"),
+  payload: jsonb("payload").notNull(),
+  emailDelivered: boolean("email_delivered").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

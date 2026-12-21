@@ -48,6 +48,14 @@ export async function sendSuperAdminPasswordChangedEmail(to: string, locale: Loc
   return dispatch(to, templates.superAdminPasswordChangedTemplate(locale, { email: to }));
 }
 
+export async function sendNewsletterConfirmationEmail(
+  to: string,
+  locale: Locale,
+  args: { confirmUrl: string; unsubscribeUrl: string },
+) {
+  return dispatch(to, templates.newsletterConfirmationTemplate(locale, args));
+}
+
 export async function sendAdminAlertEmail(
   to: string,
   locale: Locale,
@@ -55,7 +63,6 @@ export async function sendAdminAlertEmail(
 ) {
   return dispatch(to, templates.adminAlertTemplate(locale, args));
 }
-
 
 /**
  * Operational AFF notifications go to one owner-controlled inbox.

@@ -19,7 +19,7 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="flex items-center gap-4 lg:hidden">
+    <div className="flex shrink-0 items-center gap-3.5 xl:hidden">
       <LanguageSwitcher className="text-[12px]" />
       <button
         type="button"

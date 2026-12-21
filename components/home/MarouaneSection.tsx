@@ -2,22 +2,28 @@ import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 
-/**
- * Short, factual credibility section (mission §17): AFF stays a brand, not a
- * personal-branding site — this is a single compact block, not a biography.
- */
 export async function MarouaneSection() {
   const t = await getTranslations("home.marouane");
 
   return (
     <section className="px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
-      <Container narrow>
-        <Eyebrow>{t("eyebrow")}</Eyebrow>
-        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-3">
-          <span className="font-heading text-xl font-semibold text-aff-text">{t("name")}</span>
-          <span className="text-sm text-aff-muted">{t("role")}</span>
+      <Container>
+        <div className="grid gap-8 rounded-[var(--radius-aff-lg)] border border-aff-line bg-aff-bg2 p-7 text-left shadow-[var(--shadow-aff-card)] sm:p-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="lg:col-span-5">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <h2 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">
+              {t("name")}
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-aff-muted">
+              {t("role")}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="max-w-[62ch] text-[15.5px] leading-[1.72] text-aff-muted sm:text-base">
+              {t("bio")}
+            </p>
+          </div>
         </div>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-aff-muted">{t("bio")}</p>
       </Container>
     </section>
   );

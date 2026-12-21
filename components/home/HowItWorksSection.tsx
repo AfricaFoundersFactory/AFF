@@ -12,20 +12,29 @@ export async function HowItWorksSection() {
   return (
     <section className="px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
       <Container>
-        <SectionHeading eyebrow={<Eyebrow>{t("eyebrow")}</Eyebrow>} size="md">
+        <SectionHeading
+          eyebrow={<Eyebrow>{t("eyebrow")}</Eyebrow>}
+          align="left"
+          size="md"
+        >
           {t("headline")}
         </SectionHeading>
 
         <div className="grid gap-8 sm:grid-cols-3 sm:gap-10">
           {steps.map((step, i) => (
-            <div key={step.title} className="relative">
-              <div className="mb-5 font-serif text-5xl text-aff-violet">
+            <div
+              key={step.title}
+              className="relative rounded-[var(--radius-aff-md)] border border-aff-line bg-aff-bg2 p-7 text-left shadow-[var(--shadow-aff-card)]"
+            >
+              <div className="mb-4 font-serif text-4xl text-aff-violet sm:text-5xl">
                 {String(i + 1).padStart(2, "0")}
               </div>
               <h3 className="mb-2.5 font-heading text-xl font-semibold text-aff-text">
                 {step.title}
               </h3>
-              <p className="text-[15px] leading-relaxed text-aff-muted">{step.body}</p>
+              <p className="max-w-[40ch] text-[15px] leading-relaxed text-aff-muted">
+                {step.body}
+              </p>
             </div>
           ))}
         </div>

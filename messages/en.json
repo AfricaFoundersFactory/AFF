@@ -12,7 +12,7 @@
   },
   "common": {
     "joinCta": "Join the Community",
-    "pitchCta": "Pitch Your Startup",
+    "pitchCta": "Apply to Pitch Live",
     "back": "Back",
     "continue": "Continue",
     "submit": "Submit",
@@ -22,35 +22,41 @@
     "siteName": "Africa Founders Factory",
     "siteUrl": "AfricaFoundersFactory.com",
     "scoreCta": "Take my AFF Score",
-    "mentorCta": "Talk to a mentor",
+    "mentorCta": "Explore our offers",
     "freePrice": "Free",
     "fcfa": "FCFA",
     "placeholderNote": "Administrative information to be completed by the owner.",
-    "mentorHelpCta": "Talk to a mentor"
+    "mentorHelpCta": "Talk to a mentor",
+    "contactUsPrice": "Contact us",
+    "whatsappBookCta": "Book via WhatsApp",
+    "emailBookFallbackCta": "Book via email"
   },
   "footer": {
-    "mission": "A pan-African community where founders build, pitch, get challenged and grow.",
-    "colExplore": "EXPLORE",
+    "mission": "Diagnostic, editorial resources and strategic advisory platform helping founders build durable ventures across Africa.",
+    "operatorLine": "Platform operated by CI Drone & Robotics.",
+    "signature": "By Wakama Edge Ventures US",
+    "colExplore": "OFFERS & TOOLS",
     "colCommunity": "COMMUNITY",
     "colResources": "RESOURCES",
     "colCompany": "COMPANY",
-    "scoring": "Founder Scoring",
-    "joinLink": "Join",
-    "whoCanJoin": "Who Can Join",
-    "library": "Library",
+    "scoring": "AFF Score (Free)",
+    "joinLink": "Join the network",
+    "whoCanJoin": "Who can join",
+    "telegramLink": "Telegram Community",
+    "library": "Library & Ebook",
     "privacy": "Privacy",
     "terms": "Terms",
     "cookies": "Cookies"
   },
   "home": {
     "hero": {
-      "eyebrow": "THE PAN-AFRICAN FOUNDER COMMUNITY",
-      "headlinePre": "Building a startup is hard.",
-      "headlineMid": "Deciding what to do next",
-      "headlineAccent": "shouldn't be",
+      "eyebrow": "ENTREPRENEURIAL SUPPORT PLATFORM",
+      "headlinePre": "Africa doesn't lack ideas.",
+      "headlineMid": "It needs",
+      "headlineAccent": "stronger ventures",
       "headlineEnd": ".",
-      "body": "AFF turns your assumptions, your evidence and your blockers into concrete next actions — with a structured diagnostic, a roadmap, and a human mentor when it matters.",
-      "tagline": "FOUNDERS · EXPERTS · MENTORS · DIASPORA · ECOSYSTEM"
+      "body": "Africa Founders Factory combines an entrepreneurial diagnostic, practical resources and strategic advisory to help founders validate assumptions, structure their business model and execute with clarity.",
+      "tagline": "DIAGNOSTIC · RESOURCES · STRATEGIC SUPPORT · COMMUNITY"
     },
     "heroJourney": {
       "labels": [
@@ -121,7 +127,7 @@
       "demoScoreLabel": "DEMO SCORE",
       "demoScoreValue": 64,
       "demoScoreMax": 100,
-      "disclaimer": "Not an investor rating. Not a valuation. Not a fundraising promise — a structured diagnostic to help founders understand their readiness.",
+      "disclaimer": "Not an investor rating. Not a valuation. Not a fundraising promise: a structured diagnostic to help founders understand their readiness.",
       "dimensions": [
         {
           "label": "PROBLEM CLARITY",
@@ -391,104 +397,78 @@
       "body": "Africa Founders Factory aims to connect entrepreneurial talent across African markets with experienced professionals, operators and members of the African diaspora."
     },
     "finalCta": {
-      "headline": "You're not buying an hour of coaching.",
-      "accent": "You're buying a structured resolution to your problem.",
+      "headline": "Assess where your venture stands and take the next step.",
+      "accent": "Start for free with AFF Score or request targeted strategic support.",
       "scoreCta": "Take my AFF Score",
-      "mentorCta": "Talk to a mentor"
+      "mentorCta": "View AFF Mentor offers"
     },
     "howItWorks": {
-      "eyebrow": "HOW AFF WORKS",
-      "headline": "Three steps, not twelve tools.",
+      "eyebrow": "HOW IT WORKS",
+      "headline": "Three steps to move your startup forward",
       "steps": [
         {
           "title": "Diagnose",
-          "body": "Understand where you really are — not where you think you are."
+          "body": "Assess your venture objectively across customer problem, product readiness, business model and verified traction."
         },
         {
           "title": "Prioritize",
-          "body": "Identify the 3 things that deserve your attention right now."
+          "body": "Surface your top three immediate priorities so your time and resources stay focused on the highest-impact levers."
         },
         {
           "title": "Act",
-          "body": "Turn the diagnostic into a plan, short steps, and decisions."
+          "body": "Execute against a concrete 30-day action plan and engage targeted strategic support whenever a key decision requires it."
         }
       ]
     },
     "scoreTeaser": {
-      "eyebrow": "AFF SCORE",
-      "headline": "A diagnostic, not a grade.",
-      "body": "AFF Score measures your readiness on the dimensions that matter — problem & market, product, business model, traction — with an honest confidence level on what's proven and what isn't yet.",
-      "disclaimer": "AFF Score is an educational tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding.",
-      "cta": "Take my AFF Score for free",
-      "confidenceLabel": "Confidence",
+      "eyebrow": "AFF SCORE · FREE",
+      "headline": "A structured diagnostic to guide your decisions",
+      "body": "AFF Score evaluates the current readiness of your venture across four essential pillars (problem and market, product, business model, traction), separating verified evidence from assumptions still to be proven.",
+      "disclaimer": "Educational self-diagnostic tool. It is neither a financial valuation nor a guarantee of funding.",
+      "cta": "Take my free AFF Score",
+      "confidenceLabel": "Evidence index",
       "sampleDimensions": [
         {
-          "label": "Problem & Market",
-          "value": 74
+          "label": "Problem & market",
+          "value": 82
         },
         {
           "label": "Product",
-          "value": 61
+          "value": 71
         },
         {
           "label": "Business model",
-          "value": 55
+          "value": 54
         },
         {
           "label": "Traction",
-          "value": 48
+          "value": 61
         }
       ]
     },
     "coachingDoors": {
-      "eyebrow": "AFF MENTOR",
-      "headline": "One precise problem. One clear door.",
-      "body": "No need to pick between twelve offers. Tell us where you stand.",
-      "doors": [
-        {
-          "title": "I'm stuck",
-          "product": "AFF Diagnostic",
-          "price": "50,000",
-          "description": "One session to identify the real blocker and leave with 3 priorities and a 30-day plan."
-        },
-        {
-          "title": "I want to structure my startup",
-          "product": "AFF Founder OS — 30 days",
-          "price": "300,000",
-          "description": "A guided month to bring order: priorities, rituals, roadmap, follow-up."
-        },
-        {
-          "title": "I'm preparing a raise",
-          "product": "Investor Ready / Fundraising Ready",
-          "price": "from 175,000",
-          "description": "An honest audit of your investor case, then a full sprint once you're ready to raise."
-        },
-        {
-          "title": "I have a specific need",
-          "product": "Specialized sprints",
-          "price": "see the catalog",
-          "description": "Business model, B2B deal, pitch, grant, data room, product architecture, decision room."
-        }
-      ],
-      "cta": "See all sprints"
+      "eyebrow": "OUR SUPPORT OFFERS",
+      "headline": "Tailored support for every stage of your growth",
+      "body": "Tell us about your venture and let us identify the format best suited to your goals.",
+      "cta": "Compare all six offers in detail"
     },
     "whyAff": {
-      "eyebrow": "WHY AFF",
-      "headline": "AFF isn't just a conversation with a coach.",
-      "body": "It combines startup data, a structured diagnostic, short steps, a roadmap and a human mentor — so every conversation starts from a real state of play, not a blank page.",
+      "eyebrow": "OUR METHOD",
+      "headline": "A structured method built for execution",
+      "body": "Every engagement builds on a clear baseline diagnostic, explicit business assumptions and actionable deliverables designed to save founders valuable time.",
       "points": [
-        "Startup data centralized in your project profile",
-        "A structured diagnostic (AFF Score) instead of a gut feeling",
-        "Short 2-to-5-minute steps, with autosave",
-        "A roadmap that updates with your evidence",
-        "A human mentor when a decision really matters"
+        "Free initial diagnostic (AFF Score) to establish your real priorities",
+        "Practical editorial resources tailored to African market realities",
+        "Focused 1:1 sessions with clear scope and written deliverables",
+        "Specialized domain support consolidated within the AFF Expert Pack",
+        "Concrete recommendations ready for 30-day execution"
       ]
     },
     "marouane": {
       "eyebrow": "LEAD MENTOR",
       "name": "Marouane Jebbar",
-      "role": "Founder, Africa Founders Factory",
-      "bio": "Tech entrepreneur, founder of Côte d'Ivoire Drone, with a background in Business Intelligence in Geneva, B2B and institutional partnerships, grants (Africa4Future — Airbus/GIZ Top 10, Solana Foundation grantee) and innovation (Innovation Ambassador, Côte d'Ivoire). He works with founders on product, architecture, data, fundraising and institutional partnerships."
+      "role": "Founder of Africa Founders Factory & Managing Director at CI Drone & Robotics",
+      "bio": "Technology entrepreneur and author of \"Building a Tech Startup in Africa\", with experience in Business Intelligence in Geneva, B2B and institutional partnerships, international innovation programs (Africa4Future Airbus/GIZ Top 10, Solana Foundation recipient) and industrial innovation in Côte d'Ivoire. He advises founders on product strategy, business models, operational structuring and partner readiness."
     }
   },
   "readinessStages": [
@@ -610,40 +590,42 @@
     "eyebrow": "OUR MISSION",
     "headline1": "Africa doesn't lack ideas.",
     "headline2": "It needs",
-    "headlineAccent": "stronger founders",
+    "headlineAccent": "structured founders",
     "headlineEnd": ".",
-    "body1": "Africa Founders Factory is a pan-African community built around one loop: build, pitch, get challenged, improve, connect, grow. There are no paid plans, no consulting packages and no fundraising promises today — only a place where founders can pressure-test their ideas against real people who understand the journey.",
-    "body2": "We believe the biggest constraint on African founders isn't a shortage of ideas — it's the lack of structured challenge, storytelling practice and access to experienced people that turns a promising idea into a venture people believe in."
+    "body1": "Africa Founders Factory supports African and diaspora entrepreneurs around one clear standard: replacing guesswork with field evidence, sharp priorities and disciplined execution.",
+    "body2": "By combining accessible educational resources, a free entrepreneurial diagnostic (AFF Score) and targeted strategic advisory (AFF Mentor), we help project leaders build credible, resilient businesses."
   },
   "about": {
     "eyebrow": "ABOUT",
-    "headline": "A pan-African community, built community-first.",
-    "body1": "Africa Founders Factory is starting as a community: founders, aspiring founders, experts, mentors, operators, diaspora and ecosystem partners, gathering around one loop — build, pitch, get challenged, improve, connect, grow.",
-    "body2": "There are no paid plans, consulting packages or subscriptions today. Advanced programs may come later, once the community and the Factory model are proven together.",
+    "headline": "A platform built to turn entrepreneurial ambition into solid ventures.",
+    "body1": "Africa Founders Factory brings together entrepreneurs, aspiring founders, experts, mentors and partners around a shared ambition: helping project leaders make better decisions, validate their ideas and build durable companies.",
+    "body2": "Our approach combines educational resources, an entrepreneurial diagnostic and strategic support. Founders can access initial tools for free, then choose targeted support tailored to their needs, maturity and goals.",
+    "body3": "AFF is a platform operated by CI Drone & Robotics. It draws on hands-on experience in technology entrepreneurship, industrial projects, innovation and partnerships across Africa.",
     "contact": {
       "heading": "Contact us",
-      "body": "Have a question, a proposal, or want to contribute to Africa Founders Factory? Get in touch.",
-      "emailLabel": "Email us directly",
+      "body": "For any question, support inquiry or partnership proposal, complete the form below or write to us directly.",
+      "emailLabel": "Direct email:",
+      "prefillNotice": "Your inquiry for the selected offer has been pre-filled. Add your contact details and submit.",
       "fullName": "Full name",
-      "email": "Email",
-      "organization": "Organization (optional)",
+      "email": "Email address",
+      "organization": "Startup or organization (optional)",
       "subject": "Subject",
-      "message": "Message",
-      "consent": "I agree that Africa Founders Factory may use this information to respond to my message.",
-      "send": "Send",
-      "sending": "Sending…",
-      "errorValidation": "Please fill in all required fields with a valid email address.",
-      "errorNotConfigured": "Email delivery isn't connected yet. Please write to us directly at",
-      "errorSendFailed": "Something went wrong sending your message. Please try again or email us directly.",
-      "successTitle": "Message sent.",
-      "successBody": "Thanks for reaching out — we'll get back to you soon."
+      "message": "Your message",
+      "consent": "I agree that Africa Founders Factory may process this information to respond to my inquiry, in accordance with the Privacy Policy.",
+      "send": "Send inquiry",
+      "sending": "Sending...",
+      "errorValidation": "Please complete all required fields with a valid email address and check the consent box.",
+      "errorRateLimited": "Too many attempts in a short time. Please wait a few minutes before trying again.",
+      "errorSendFailed": "A technical error occurred. Please try again or email us directly.",
+      "successTitle": "Inquiry received.",
+      "successBody": "Thank you for reaching out. Our team has recorded your request and will get back to you shortly."
     }
   },
   "founders": {
     "eyebrow": "FOR FOUNDERS",
     "headline1": "Different stages.",
     "headline2": "Different priorities.",
-    "body": "Wherever your venture stands today, the Factory helps you understand what matters next — through structured diagnostic, deliberate pitch practice and honest challenge.",
+    "body": "Whatever stage your venture has reached today, Africa Founders Factory helps clarify your next priorities through a structured diagnostic, practical resources and targeted strategic support.",
     "disclaimer": "Fundraising is one possible path, not the definition of startup success."
   },
   "community": {
@@ -672,8 +654,8 @@
   },
   "pitchLive": {
     "eyebrow": "AFF PITCH LIVE",
-    "headline1": "Don't pitch for applause.",
-    "headline2": "Pitch to improve.",
+    "headline1": "Present your startup to experienced peers and mentors.",
+    "headline2": "Strengthen your pitch with every session.",
     "body": "Selected founders present their venture during community live sessions and receive structured questions and feedback from entrepreneurs, experts and community members. Submission does not guarantee selection.",
     "applyCta": "Apply to Pitch",
     "afterHeadline1": "The Live ends.",
@@ -707,10 +689,33 @@
     ]
   },
   "resources": {
-    "headline": "Learn. Apply. Improve.",
-    "searchPlaceholder": "Search resources...",
-    "comingSoon": "COMING SOON",
-    "emptyState": "Our resource library is growing. The first guides and templates are being built."
+    "eyebrow": "AFF EDITORIAL LIBRARY",
+    "headline": "Practical guidance to structure and grow your startup",
+    "body": "Read our free introductory briefs, explore the flagship Africa Founders Factory book and review previews of our applied advisory frameworks.",
+    "ebookBadge": "FLAGSHIP EBOOK",
+    "ebookBy": "By",
+    "ebookChaptersTitle": "Core themes covered in the book",
+    "ebookBuyCta": "Order the ebook",
+    "ebookNotifyCta": "Request availability and ordering details",
+    "ebookNewsletterCta": "Receive excerpts via the newsletter",
+    "searchPlaceholder": "Search by topic, keyword or question...",
+    "filterAllCategories": "All categories",
+    "filterAccessAll": "All resources",
+    "filterAccessFree": "Free guides",
+    "filterAccessPreview": "Method previews",
+    "badgeFree": "Free access",
+    "badgePreview": "AFF Method Preview",
+    "readingTime": "{minutes} min read",
+    "readGuide": "Read brief",
+    "hideGuide": "Collapse details",
+    "keyPointsTitle": "Key takeaways",
+    "relatedOfferPrefix": "To apply this to your venture:",
+    "resultsCount": "{count} resources shown",
+    "emptySearch": "No resource matches your current filter.",
+    "resetFilters": "Reset filters",
+    "offersBridgeEyebrow": "APPLY THIS TO YOUR VENTURE",
+    "offersBridgeHeadline": "Ready to apply these frameworks to your own company?",
+    "offersBridgeBody": "Our advisory packages let you work directly on your numbers, business model and strategic files."
   },
   "signIn": {
     "title": "Sign in",
@@ -724,178 +729,108 @@
     "genericError": "Incorrect email or password."
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "intro": "This policy explains what data AFF collects, why, who can access it, and what rights you can exercise. It complements the Terms and applies to the public site, the founder dashboard, and AFF Mentor sessions.",
-    "placeholderNotice": "Some administrative details (data controller, dedicated personal-data contact) are flagged as placeholders below: they will be completed by the owner before any real commercial launch, never invented.",
+    "title": "Privacy and Personal Data Protection Policy",
+    "lastUpdated": "Pre-production version (December 2026)",
+    "intro": "This policy informs visitors and users of AfricaFoundersFactory.com about how their personal data is collected, processed and safeguarded, in accordance with Ivorian Law No. 2013-450 of June 19, 2013 on personal data protection, Law No. 2013-546 of July 30, 2013 on electronic transactions and ECOWAS Supplementary Act A/SA.1/01/10.",
+    "placeholderNotice": "Administrative validation prerequisite: bracketed items marked [To be completed by the operator] (corporate registration/RCCM, registered address, tax ID, dedicated privacy/DPO contact, ARTCI filing reference and the formal legal relationship between CI Drone & Robotics and Wakama Edge Ventures US) must be completed and signed off by the owner prior to final legal sign-off.",
     "sections": [
       {
-        "anchor": "responsable",
-        "title": "1. Data controller",
-        "body": "Africa Founders Factory (AFF) is a brand and activity operated by CI Drone & Robotics. Address: [Administrative detail to be completed by the owner — not available yet]. Dedicated personal-data email: [Administrative detail to be completed by the owner — not available yet]. See also the “Provider identification” section of the Terms."
+        "anchor": "controller",
+        "title": "1. Operator identity and data controller",
+        "body": "Africa Founders Factory (AFF) is operated by CI Drone & Robotics, acting as data controller for personal data collected through this site. Legal entity name and corporate form: CI Drone & Robotics [corporate form and RCCM registration number to be completed by the operator]. Registered office: [Physical and postal address in Côte d'Ivoire to be completed by the operator]. Privacy contact: contact@africafoundersfactory.com [dedicated privacy/DPO inbox to be confirmed by the operator]. The footer signature \"By Wakama Edge Ventures US\" reflects product design and venture partnership attribution; the exact corporate or contractual relationship between CI Drone & Robotics and Wakama Edge Ventures US is subject to formal owner confirmation and does not alter the identity of the data controller unless expressly updated."
       },
       {
-        "title": "2. Data we collect",
-        "body": "Depending on how you use AFF, we process: identity and contact details (name, email); information about your startup (project profile, stage, sector); your AFF Score diagnostic answers; content you upload (Roadmap, Data Room, Pitch Lab); booking and payment data (chosen pack, time slot, payment status — never your card number or Mobile Money credentials, which only ever pass through the payment provider); exchanges with a mentor as part of a session."
+        "anchor": "data-collected",
+        "title": "2. Categories of personal data collected",
+        "body": "Depending on how you interact with AFF, we collect only strictly relevant data: (a) contact and identification details (full name, email address, organization, country) submitted via contact, community or Pitch Live forms; (b) AFF Newsletter subscription records (email address, preferred language, consent timestamp, subscription status); (c) founder account and diagnostic data (project profile, AFF Score responses, roadmap); (d) details voluntarily shared when requesting an advisory booking; (e) minimal security logs (hashed IP identifier for rate limiting, timestamps and delivery status)."
       },
       {
-        "title": "3. Purposes",
-        "body": "This data is used to: provide the AFF Score diagnostic and dashboard tools; organize and prepare AFF Mentor sessions without asking you to re-enter information we already have; process your payments and activate the corresponding entitlements; contact you about your account, a booking or a payment; improve AFF. We never use your data for credit scoring, financial rating, or an automated decision without human review."
+        "anchor": "purposes-legal-bases",
+        "title": "3. Purposes and legal bases for processing",
+        "body": "Under Law No. 2013-450 of June 19, 2013, each processing activity relies on a defined legal basis: (a) performance of pre-contractual steps or a contract when you create an account, run AFF Score or request an AFF Mentor engagement; (b) your prior, free, specific and informed consent for the AFF Newsletter and editorial updates; (c) our legitimate interest in maintaining platform security, preventing spam/abuse and improving educational resources; (d) compliance with applicable legal, accounting and tax obligations in Côte d'Ivoire."
       },
       {
-        "title": "4. Legal basis",
-        "body": "Processing relies, depending on the case, on performance of the contract between you and AFF (account creation, diagnostic, booking, payment), your consent (e.g. for optional content), or AFF's legitimate interest in securing the platform and preventing fraud."
+        "anchor": "newsletter",
+        "title": "4. AFF Newsletter and electronic communications",
+        "body": "In compliance with electronic marketing rules (Law No. 2013-546 and Law No. 2013-450), we never send newsletter emails unless you actively check the explicit consent box. A double opt-in confirmation email verifies ownership of the address provided. You may withdraw consent free of charge at any time using the one-click unsubscribe link included in every email or directly on /newsletter/unsubscribe."
       },
       {
-        "title": "5. Recipients and processors",
-        "body": "Your data may be processed by the following providers, strictly to the extent their function requires: CinetPay (Mobile Money and card payments, Africa); Stripe (international card payments); a transactional email service (confirmations, session reminders); our database host. None of these providers is authorized to reuse your data for its own commercial purposes."
+        "anchor": "whatsapp-bookings",
+        "title": "5. Booking requests via WhatsApp or email",
+        "body": "To book a commercial offer (AFF Diagnostic, AFF Decision Room, AFF Business Model Sprint, AFF Executive Advisor or AFF Expert Pack), you may initiate a WhatsApp message or use our email contact form. Choosing WhatsApp is an explicit user action and messages travel across infrastructure operated by WhatsApp LLC (Meta group) under WhatsApp's own terms and privacy policy. AFF uses the information shared solely to qualify your request, confirm time slots, coordinate payment and prepare your session. If you prefer not to use WhatsApp, our contact form and official email address provide a full alternative."
       },
       {
-        "title": "6. International transfers",
-        "body": "Some providers (international payment, technical infrastructure) may process data outside your country of residence. We only work with providers offering appropriate security and confidentiality guarantees."
+        "anchor": "subprocessors-transfers",
+        "title": "6. Hosting, subprocessors and international transfers",
+        "body": "Application servers and the PostgreSQL database run on secured cloud infrastructure [hosting provider and server jurisdiction to be confirmed by the operator]. When enabled, transactional and confirmation emails are delivered through Resend. Because certain technical subprocessors may operate outside Côte d'Ivoire or the ECOWAS region, cross-border transfers are governed by appropriate technical and contractual safeguards and, where required under Article 26 of Law No. 2013-450, prior regulatory formalities with ARTCI [ARTCI filing reference to be completed by the operator]."
       },
       {
-        "title": "7. Retention",
-        "body": "Account and startup data is kept while your account is active. Payment data is kept for as long as our accounting and tax obligations require. You may request deletion of data not subject to a legal retention requirement."
+        "anchor": "retention",
+        "title": "7. Data retention periods",
+        "body": "Personal data is retained only as long as necessary for its purpose: (a) public contact inquiries and applications: up to 24 months after the last interaction; (b) AFF Newsletter records: while active, and deactivated immediately upon unsubscribing (retaining only minimal suppression metadata so no further marketing email is sent); (c) founder workspace accounts: for the duration of active use, or deleted upon request or after 36 months of inactivity following notice; (d) billing and commercial records: retained for statutory accounting and tax periods under Ivorian law (10 years for accounting records)."
+      },
+      {
+        "anchor": "rights",
+        "title": "8. Your rights and supervisory authority (ARTCI)",
+        "body": "Under Law No. 2013-450 of June 19, 2013, you have the right to be informed, to access, rectify, erase, restrict or object on legitimate grounds to the processing of your data, and to withdraw consent at any time. To exercise these rights, write to contact@africafoundersfactory.com [or the registered postal address to be completed by the operator]. We respond within 30 days. If an issue remains unresolved, you may lodge a complaint with the Autorité de Régulation des Télécommunications/TIC de Côte d'Ivoire (ARTCI), Côte d'Ivoire's data protection authority."
+      },
+      {
+        "anchor": "security",
+        "title": "9. Security measures",
+        "body": "AFF enforces technical and organizational safeguards including HTTPS/TLS encryption in transit, cryptographic hashing of passwords and confirmation/unsubscribe tokens, role-based access control, rate limiting on public endpoints and audit logging of sensitive administrative actions."
       },
       {
         "anchor": "cookies",
-        "title": "8. Cookies and trackers",
-        "body": "AFF uses no advertising cookie and no marketing tracker. Only cookies strictly necessary for the site to function are set: a session cookie (to keep you signed in) and a language-preference cookie (French/English). These cookies do not require a consent banner because they are essential to the service you asked for — no non-essential cookie is set without your explicit consent should that ever change."
-      },
-      {
-        "title": "9. Data security",
-        "body": "Access to data is protected by authentication and role-based control (founder, mentor, admin, super admin). Passwords are never stored in plain text. Payments are confirmed server-side only, never on the basis of a state merely displayed in the browser."
-      },
-      {
-        "title": "10. Your rights",
-        "body": "You have a right of access, rectification, erasure, restriction and objection over your data, as well as a right to portability. To exercise these rights, contact: [Administrative detail to be completed by the owner — not available yet]."
-      },
-      {
-        "title": "11. Minors",
-        "body": "AFF is not directed at minors. We do not knowingly collect data about minors."
-      },
-      {
-        "title": "12. Changes to this policy",
-        "body": "This policy may be updated to reflect changes to the service or to regulation. The last-updated date is shown at the bottom of the page; significant changes will be flagged to you."
-      },
-      {
-        "title": "13. Contact",
-        "body": "For any question about this policy or your personal data: [Administrative detail to be completed by the owner — not available yet]."
+        "title": "10. Cookies and trackers",
+        "body": "AFF deploys zero advertising cookies, zero retargeting pixels and zero third-party behavioral analytics trackers. Only strictly necessary technical cookies (language preference FR/EN and authenticated session cookie) are used. Full details are set out in our Cookie Policy at /cookies."
       }
     ]
   },
   "terms": {
-    "title": "Terms of Sale and Use",
-    "intro": "These terms are a structuring draft for Africa Founders Factory's (AFF) future terms of sale and use. They cover the topics required below; missing administrative information is clearly flagged and must be validated by the owner before final publication.",
-    "placeholderNotice": "Fields marked [Administrative data to be completed by the owner — not available at this time] are not invented: they are waiting for real data from the owner.",
+    "title": "Terms of Use and Advisory Services (Terms & Conditions)",
+    "lastUpdated": "Pre-production version (December 2026)",
+    "intro": "These terms govern access to AfricaFoundersFactory.com as well as the booking and delivery of advisory services offered by Africa Founders Factory, in accordance with the laws of the Republic of Côte d'Ivoire, including Law No. 2013-546 of July 30, 2013 on electronic transactions.",
+    "placeholderNotice": "Administrative and legal validation prerequisite: bracketed fields marked [To be completed by the operator] (corporate form, RCCM number, registered office, tax ID, legal phone number, tax/VAT status and formal relationship between CI Drone & Robotics and Wakama Edge Ventures US) must be completed by the owner before final legal sign-off.",
     "sections": [
       {
-        "title": "1. Provider identification",
-        "body": "Africa Founders Factory (AFF) is a brand and activity operated by CI Drone & Robotics. Company registration: [Administrative data to be completed by the owner — not available at this time]. Address: [Administrative data to be completed by the owner — not available at this time]. Tax ID: [Administrative data to be completed by the owner — not available at this time]. Phone: [Administrative data to be completed by the owner — not available at this time]. Legal email: [Administrative data to be completed by the owner — not available at this time]."
+        "title": "1. Operator identification",
+        "body": "AfricaFoundersFactory.com and Africa Founders Factory (AFF) services are operated by CI Drone & Robotics [corporate form to be completed by the operator], registered with the RCCM under number [To be completed by the operator], tax ID / NCC [To be completed by the operator], with its registered office at [Full address to be completed by the operator]. Contact email: contact@africafoundersfactory.com. Phone: [To be completed by the operator]. The footer mention \"By Wakama Edge Ventures US\" appears as a design/venture partnership attribution [exact legal relationship with the operator to be confirmed by the owner]."
       },
       {
-        "title": "2. Nature of services",
-        "body": "AFF offers a founder-readiness diagnostic (AFF Score), tracking tools (roadmap, Data Room, Pitch Lab) and structured coaching sessions (AFF Mentor) described on the Coaching page."
+        "title": "2. Scope of services and official six-offer catalog",
+        "body": "AFF provides: (a) an editorial library of free introductory briefs and method previews; (b) a free self-diagnostic tool named AFF Score; (c) five commercial advisory offers: AFF Diagnostic (30,000 FCFA, one 45-minute 1:1 session and written 30-day action plan), AFF Decision Room (45,000 FCFA, one 60-minute focused working session and written decision brief), AFF Business Model Sprint (59,000 FCFA, one 90-minute 1:1 workshop and written commercial hypotheses summary), AFF Executive Advisor (custom executive advisory upon quote) and AFF Expert Pack (bespoke program consolidating our specialized engagements: pitch, B2B partnerships, grants, investor preparation, Data Room, product/architecture review and in-depth operational support)."
       },
       {
-        "title": "3. AFF Score",
-        "body": "AFF Score is an educational self-diagnostic tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding."
+        "title": "3. Educational nature of AFF Score and no guarantee of funding or business outcomes",
+        "body": "AFF operates under a best-efforts advisory standard (obligation de moyens). AFF Score is an educational self-assessment indicator: it is not an accounting audit, financial valuation or credit rating. No AFF engagement (including under the AFF Expert Pack) guarantees commercial revenue, investor introductions, capital raised, valuation or grant awards. AFF services do not replace regulated legal, accounting, audit or tax professionals."
       },
       {
-        "title": "4. Orders",
-        "body": "An order is confirmed once a pack is selected, an objective and a slot are chosen, and payment is validated by the payment provider."
+        "title": "4. Booking process (WhatsApp or email) and contract formation",
+        "body": "Booking requests for paid or custom offers are initiated via the dedicated WhatsApp button on each offer (or through our email contact form). Sending a WhatsApp message or contact form constitutes a booking inquiry, not an automatically paid or confirmed order. A booking becomes binding only once: (1) the AFF team confirms offer fit and an agreed time slot in writing (or written acceptance of a custom quote for AFF Executive Advisor and AFF Expert Pack) and (2) payment is actually received according to the payment instructions provided."
       },
       {
-        "title": "5. Pricing",
-        "body": "Prices are expressed in CFA Francs (FCFA), all taxes included unless stated otherwise, and may change. The price applied is the one shown at the time of the order."
+        "title": "5. Pricing and payment coordination",
+        "body": "Published package prices are stated in CFA Francs (FCFA / XOF): 30,000 FCFA for AFF Diagnostic, 45,000 FCFA for AFF Decision Room and 59,000 FCFA for AFF Business Model Sprint [applicable tax/VAT status to be confirmed by the operator]. AFF Executive Advisor and AFF Expert Pack are quoted individually prior to commitment. Payments are currently coordinated manually after initial contact (via bank transfer, Mobile Money or official payment instructions communicated in writing by AFF). Written payment confirmation is issued upon receipt."
       },
       {
-        "title": "6. Payment",
-        "body": "Payment is made via Mobile Money or card through CinetPay (primary provider, Africa) or Stripe (international). No service is confirmed before the provider's server-side payment validation; the corresponding entitlement is activated automatically upon that confirmation, never on the basis of a state merely displayed in the browser."
+        "title": "6. Session delivery and client responsibilities",
+        "body": "To make full use of the scheduled session duration, the client agrees to share accurate information and any requested preparatory notes ahead of the meeting. The client remains solely responsible for the strategic, commercial, technical and financial decisions implemented in their business."
       },
       {
-        "title": "7. Booking",
-        "body": "A session is booked in 2 steps (objective, then time slot) from the indicative slots offered; the AFF team confirms the exact time by email once payment is validated. Session preparation automatically reuses your project profile, your AFF Score and your Roadmap — nothing to re-enter."
+        "title": "7. Rescheduling, lateness, cancellation and refunds",
+        "body": "Any request to reschedule a confirmed session must be sent in writing (official email or WhatsApp) at least 24 business hours before the scheduled start time, in which case a new slot is offered at no extra charge. Late arrival shortens usable session time so subsequent appointments are respected. Unreported no-shows with less than 24 hours' notice may forfeit the session except in documented force majeure situations. If AFF must reschedule due to mentor unavailability, a priority replacement slot is offered, or a full refund if no slot works within 30 days. Completed sessions and delivered written briefs are non-refundable, subject to mandatory statutory rights."
       },
       {
-        "title": "8. Rescheduling",
-        "body": "A session can be rescheduled subject to a minimum notice communicated at booking time, within available slots."
+        "title": "8. Intellectual property and confidentiality",
+        "body": "All editorial guides, methodological frameworks, trademarks and excerpts from \"Building a Tech Startup in Africa\" published on this site remain the exclusive intellectual property of their respective owners. Unauthorized commercial reproduction or redistribution is prohibited. Client-specific venture materials and personalized session briefs belong to the client for their internal business use. Confidential business information shared during sessions is treated in strict confidence."
       },
       {
-        "title": "9. Lateness and no-show",
-        "body": "Lateness reduces the usable session time. An unreported absence beyond the announced notice period may forfeit the session, without refund."
+        "title": "9. Liability and platform availability",
+        "body": "AFF strives to keep the website accessible while not guaranteeing uninterrupted uptime during maintenance or network incidents. To the fullest extent permitted by applicable law, AFF's total liability in connection with any paid service is capped at the amount actually paid by the client for that specific service."
       },
       {
-        "title": "10. Cancellation by AFF",
-        "body": "AFF may cancel or reschedule a session if the mentor is unavailable; a new slot is offered at no extra cost."
-      },
-      {
-        "title": "11. Pack expiry",
-        "body": "Each pack must be used within a period communicated at purchase. Past that period, the pack may expire without refund, unless otherwise agreed."
-      },
-      {
-        "title": "12. Refunds",
-        "body": "Refund conditions are specified at the time of purchase for each pack. As a rule, a service already started is not refundable."
-      },
-      {
-        "title": "13. Client responsibilities",
-        "body": "The client commits to providing accurate information and preparing requested material ahead of each session, to protect the mentor's time."
-      },
-      {
-        "title": "14. Fundraising",
-        "body": "AFF supports fundraising preparation but does not guarantee any introduction, investor meeting, raise, or valuation."
-      },
-      {
-        "title": "15. Grants",
-        "body": "AFF supports grant application preparation but does not guarantee obtaining a grant."
-      },
-      {
-        "title": "16. Data Room",
-        "body": "The Data Room service is limited to 20 documents as standard. AFF does not replace a lawyer, accountant or tax advisor."
-      },
-      {
-        "title": "17. Confidentiality",
-        "body": "Information shared by the client within a session or file is treated confidentially, within the limits of applicable law."
-      },
-      {
-        "title": "18. Use of AI",
-        "body": "AFF may use artificial intelligence tools to prepare, summarize or structure certain content. Final decisions remain under human supervision."
-      },
-      {
-        "title": "19. Personal data",
-        "body": "Personal data processing is described in the privacy policy, accessible from the footer."
-      },
-      {
-        "title": "20. Session recording",
-        "body": "A session may be recorded for summary purposes, with the client's prior consent."
-      },
-      {
-        "title": "21. Intellectual property",
-        "body": "AFF content, methods and tools remain the property of AFF / CI Drone & Robotics. Client-specific deliverables belong to the client."
-      },
-      {
-        "title": "22. Accounts",
-        "body": "Each user is responsible for the confidentiality of their credentials and their account activity."
-      },
-      {
-        "title": "23. Availability",
-        "body": "AFF strives to ensure service availability but does not guarantee continuous, uninterrupted availability."
-      },
-      {
-        "title": "24. Liability",
-        "body": "AFF's liability is limited to the amounts actually paid for the relevant service, within the limits permitted by applicable law."
-      },
-      {
-        "title": "25. Force majeure",
-        "body": "AFF cannot be held liable for a failure caused by a force majeure event."
-      },
-      {
-        "title": "26. Changes to these terms",
-        "body": "AFF may amend these terms; the applicable version is the one in force on the order date."
-      },
-      {
-        "title": "27. Governing law and disputes",
-        "body": "These terms are governed by the law in force in Côte d'Ivoire. Any dispute will, absent an amicable resolution, be brought before the competent courts."
+        "title": "10. Governing law and dispute resolution",
+        "body": "These terms are governed by the laws of the Republic of Côte d'Ivoire. In the event of any dispute regarding interpretation or performance, the parties will seek an amicable resolution within 30 days before referring the matter to the competent courts of Abidjan [exact jurisdiction clause to be confirmed by the operator]."
       }
     ]
   },
@@ -938,14 +873,15 @@
       "Country",
       "Description",
       "Why join"
-    ]
+    ],
+    "errorSubmit": "An error occurred while submitting. Please try again in a moment."
   },
   "applyToPitch": {
     "stepLabel": "STEP",
     "step1Title": "Your startup, briefly.",
     "step2Title": "The pitch.",
     "step3Title": "Materials.",
-    "step3Sub": "All optional — share what you have.",
+    "step3Sub": "All items are optional: share the materials you currently have.",
     "step4Title": "The signature question.",
     "step4Sub": "What is the #1 question you want our experts to challenge you on?",
     "step5Title": "Review + submit.",
@@ -974,64 +910,85 @@
       "One-liner",
       "Video pitch",
       "Signature question"
-    ]
+    ],
+    "errorSubmit": "An error occurred while submitting. Please try again in a moment."
   },
   "metadata": {
     "home": {
-      "title": "Africa Founders Factory — The Pan-African Founder Community",
-      "description": "A community where African founders challenge their ideas, sharpen their pitch, strengthen their ventures and connect with people who can help them move forward."
+      "title": "Africa Founders Factory | Startup diagnostic, resources and strategic support in Africa",
+      "description": "Validate your ideas, structure your business model and move your startup forward with AFF Score, practical editorial resources and AFF Mentor advisory."
     },
     "mission": {
-      "title": "Our Mission — Africa Founders Factory",
-      "description": "Africa Founders Factory is a pan-African community built around one loop: build, pitch, get challenged, improve, connect, grow."
+      "title": "Our Mission",
+      "description": "Supporting African and diaspora founders with practical resources, an objective diagnostic and rigorous strategic advisory."
     },
     "about": {
-      "title": "About — Africa Founders Factory",
-      "description": "A pan-African community, built community-first: founders, experts, mentors, operators, diaspora and ecosystem partners."
+      "title": "About",
+      "description": "Africa Founders Factory is a platform operated by CI Drone & Robotics combining educational resources, an entrepreneurial diagnostic and strategic support."
     },
     "founders": {
-      "title": "For Founders — Africa Founders Factory",
-      "description": "Different stages, different priorities — structured diagnostic, pitch practice and honest challenge for African founders."
+      "title": "For Founders",
+      "description": "Structured priorities at every stage of startup maturity: problem validation, MVP, early traction and scale."
     },
     "pitchLive": {
-      "title": "Pitch Live — Africa Founders Factory",
-      "description": "Selected founders present their venture during community live sessions and receive structured feedback."
+      "title": "Pitch Live",
+      "description": "Present your venture during Africa Founders Factory Pitch Live sessions and receive structured feedback."
     },
     "community": {
-      "title": "Community — Africa Founders Factory",
-      "description": "Founders, experts, mentors, operators, diaspora and ecosystem partners building the pan-African founder community together."
+      "title": "Community",
+      "description": "Connect with founders, mentors, domain experts and ecosystem partners across Africa Founders Factory."
     },
     "resources": {
-      "title": "Resources — Africa Founders Factory",
-      "description": "Guides, templates and frameworks for African founders. Library coming soon."
+      "title": "Resources & Ebook",
+      "description": "AFF Editorial Library: free practical guides, method previews and the book Building a Tech Startup in Africa by Marouane Jebbar."
     },
     "join": {
-      "title": "Join the Community — Africa Founders Factory",
-      "description": "Join the Africa Founders Factory community as a founder, mentor, expert or ecosystem partner."
+      "title": "Join the Community",
+      "description": "Apply to join the Africa Founders Factory network as a founder, mentor, expert or ecosystem partner."
     },
     "applyToPitch": {
-      "title": "Apply to Pitch — Africa Founders Factory",
-      "description": "Apply to present your venture during an Africa Founders Factory Pitch Live session."
+      "title": "Apply to Pitch Live",
+      "description": "Submit your startup to present at an upcoming Africa Founders Factory Pitch Live session."
     },
     "signIn": {
-      "title": "Sign in — Africa Founders Factory",
-      "description": "Sign in to the Africa Founders Factory Founder Platform."
+      "title": "Sign in",
+      "description": "Sign in to your Africa Founders Factory workspace."
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Request a password reset link for your Africa Founders Factory account."
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Set a new password for your Africa Founders Factory account."
     },
     "privacy": {
-      "title": "Privacy Policy — Africa Founders Factory",
-      "description": "How Africa Founders Factory handles information submitted through this site."
+      "title": "Privacy Policy",
+      "description": "Personal data protection, user rights and compliance with Ivorian Law No. 2013-450 at Africa Founders Factory."
     },
     "terms": {
-      "title": "Terms of Service — Africa Founders Factory",
-      "description": "Terms of Service for Africa Founders Factory."
+      "title": "Terms & Conditions",
+      "description": "Terms of use, six-offer catalog, WhatsApp booking conditions and liability limitations for Africa Founders Factory."
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "Transparent inventory of the strictly necessary technical cookies used on AfricaFoundersFactory.com."
+    },
+    "newsletterConfirm": {
+      "title": "Newsletter Subscription Confirmation",
+      "description": "Confirm your subscription to the Africa Founders Factory Newsletter."
+    },
+    "newsletterUnsubscribe": {
+      "title": "Newsletter Unsubscribe",
+      "description": "Manage or cancel your subscription to the Africa Founders Factory Newsletter."
     },
     "score": {
-      "title": "AFF Score — Free diagnostic",
-      "description": "Understand in a few minutes where your startup really stands, and the next action that matters."
+      "title": "AFF Score (Free Diagnostic)",
+      "description": "Assess your startup's readiness for free and surface your top three execution priorities."
     },
     "mentor": {
-      "title": "AFF Mentor — Structured coaching for founders",
-      "description": "Short, targeted coaching sprints with a human mentor, built to unblock one precise decision."
+      "title": "AFF Mentor (Offers & Pricing)",
+      "description": "Explore our six offers: AFF Score (Free), AFF Diagnostic (30,000 FCFA), AFF Decision Room (45,000 FCFA), AFF Business Model Sprint (59,000 FCFA), AFF Executive Advisor and AFF Expert Pack."
     }
   },
   "dashboard": {
@@ -1087,7 +1044,7 @@
     "placeholder": {
       "badge": "Module under construction"
     },
-    "demoDataNotice": "Illustrative demo data — this workspace is not yet connected to a live assessment.",
+    "demoDataNotice": "Illustrative demo data: this workspace is not yet connected to a live assessment.",
     "greeting": {
       "morning": "Good morning, {name}",
       "afternoon": "Good afternoon, {name}",
@@ -1125,7 +1082,7 @@
       "draftInProgress": "You have an assessment in progress.",
       "resumeAssessment": "Resume assessment",
       "pageTitle": "AFF Score",
-      "pageSubtitle": "An explainable, evidence-based diagnostic of your startup's readiness — not an investment recommendation.",
+      "pageSubtitle": "An explainable, evidence-based diagnostic of your startup's readiness, not an investment recommendation.",
       "strengthsGapsTitle": "Strengths & Gaps",
       "topStrengths": "Top strengths",
       "priorityGaps": "Priority gaps",
@@ -1134,7 +1091,7 @@
       "strengthsLabel": "Strengths",
       "gapsLabel": "Gaps",
       "historyTitle": "AFF Score Over Time",
-      "historyDisclaimer": "Score change since previous assessment. This reflects new or updated evidence — it does not imply AFF caused the change.",
+      "historyDisclaimer": "Score change since previous assessment. This reflects new or updated evidence: it does not imply AFF caused the change.",
       "whyThisScore": "Why this score",
       "evidenceUsed": "Evidence used",
       "missingEvidenceTitle": "Missing evidence",
@@ -1142,20 +1099,20 @@
       "noEvidenceYet": "No evidence recorded for this criterion yet.",
       "potentialImprovement": "Potential",
       "potentialImprovementValue": "+{points} points",
-      "potentialImprovementHint": "Based on currently weak or unevaluated criteria — an illustration of possible upside, not a guarantee.",
+      "potentialImprovementHint": "Based on currently weak or unevaluated criteria: an illustration of possible upside, not a guarantee.",
       "backToReadiness": "Back to AFF Score",
       "assessmentSuccessTitle": "Assessment completed.",
-      "assessmentSuccessBody": "Your AFF Score has been updated — view your score, confidence, strengths and gaps.",
+      "assessmentSuccessBody": "Your AFF Score has been updated: view your score, confidence, strengths and gaps.",
       "assessmentTitle": "AFF Score Assessment",
       "assessmentProgress": "Assessment progress: {pct}%",
-      "assessmentIntro": "AFF already knows most of what's in your Project profile — you'll only be asked what it can't derive on its own.",
+      "assessmentIntro": "AFF already knows most of what's in your Project profile: you'll only be asked what it can't derive on its own.",
       "saveAndExit": "Save and exit",
       "completeAssessment": "Complete assessment",
       "reviewTitle": "Review",
       "reviewIntro": "You can go back to any dimension before completing.",
       "requiredLabel": "Required",
       "optionalLabel": "Optional",
-      "notApplicableSkipped": "Not applicable — skipped",
+      "notApplicableSkipped": "Not applicable: skipped",
       "scaleLow": "Not at all",
       "scaleHigh": "Completely",
       "yes": "Yes",
@@ -1220,277 +1177,277 @@
       "criteria": {
         "problem_clarity": {
           "label": "Problem clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate problem clarity — no problem statement was found.} other {Problem clarity scored {score}/100 based on the statement and supporting evidence in your Project profile.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate problem clarity: no problem statement was found.} other {Problem clarity scored {score}/100 based on the statement and supporting evidence in your Project profile.}}",
           "improvementHint": "Describe the problem you solve and add evidence in My Startup → Problem."
         },
         "target_customer_definition": {
           "label": "Target customer definition",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your target customer definition — no target customer was found.} other {Target customer definition scored {score}/100 based on how precisely your Project profile describes who you serve.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your target customer definition: no target customer was found.} other {Target customer definition scored {score}/100 based on how precisely your Project profile describes who you serve.}}",
           "improvementHint": "Describe your target customer precisely in My Startup → Problem."
         },
         "market_evidence": {
           "label": "Market evidence",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate market evidence — no supporting evidence or trends were found.} other {Market evidence scored {score}/100 based on the validation evidence and market trends recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate market evidence: no supporting evidence or trends were found.} other {Market evidence scored {score}/100 based on the validation evidence and market trends recorded.}}",
           "improvementHint": "Add validation evidence and market trends in My Startup → Problem and Market."
         },
         "competitive_understanding": {
           "label": "Competitive understanding",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your competitive understanding — no competitors or advantage were found.} other {Competitive understanding scored {score}/100 based on the competitors and competitive advantage recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your competitive understanding: no competitors or advantage were found.} other {Competitive understanding scored {score}/100 based on the competitors and competitive advantage recorded.}}",
           "improvementHint": "List your competitors and articulate your competitive advantage in My Startup → Market."
         },
         "market_sizing": {
           "label": "Market sizing",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate market sizing — no TAM was found.} other {Market sizing scored {score}/100 based on how much of TAM/SAM/SOM is documented.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate market sizing: no TAM was found.} other {Market sizing scored {score}/100 based on how much of TAM/SAM/SOM is documented.}}",
           "improvementHint": "Add at least a TAM estimate with its methodology in My Startup → Market."
         },
         "solution_definition": {
           "label": "Solution definition",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your solution definition — no description or value proposition was found.} other {Solution definition scored {score}/100 based on your product description and value proposition.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your solution definition: no description or value proposition was found.} other {Solution definition scored {score}/100 based on your product description and value proposition.}}",
           "improvementHint": "Add a product description and value proposition in My Startup → Product."
         },
         "development_stage": {
           "label": "Development stage",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your development stage — none was recorded.} other {Development stage scored {score}/100 based on the stage recorded for your product.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your development stage: none was recorded.} other {Development stage scored {score}/100 based on the stage recorded for your product.}}",
           "improvementHint": "Set your product's development stage in My Startup → Product."
         },
         "product_validation": {
           "label": "Product validation",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate product validation — this question hasn't been answered yet.} other {Product validation scored {score}/100 based on your assessment answer about validating with real users.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate product validation: this question hasn't been answered yet.} other {Product validation scored {score}/100 based on your assessment answer about validating with real users.}}",
           "improvementHint": "Validate your product with real users beyond friends and family, then confirm it in your next assessment."
         },
         "differentiation": {
           "label": "Differentiation",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate differentiation — no competitive advantage was found.} other {Differentiation scored {score}/100 based on the competitive advantage described in your Project profile.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate differentiation: no competitive advantage was found.} other {Differentiation scored {score}/100 based on the competitive advantage described in your Project profile.}}",
           "improvementHint": "Describe what makes your product different in My Startup → Market."
         },
         "technical_feasibility": {
           "label": "Technical feasibility",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate technical feasibility — this question hasn't been answered yet.} other {Technical feasibility scored {score}/100 based on your self-assessment of technical de-risking.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate technical feasibility: this question hasn't been answered yet.} other {Technical feasibility scored {score}/100 based on your self-assessment of technical de-risking.}}",
           "improvementHint": "Answer the technical feasibility question in your next assessment."
         },
         "adoption": {
           "label": "Adoption",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate adoption — no active usage or retention metric was found.} other {Adoption scored {score}/100 based on active usage or retention metrics recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate adoption: no active usage or retention metric was found.} other {Adoption scored {score}/100 based on active usage or retention metrics recorded.}}",
           "improvementHint": "Add an active users or retention metric in My Startup → Traction."
         },
         "product_roadmap": {
           "label": "Product roadmap",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your product roadmap — this question hasn't been answered yet.} other {Product roadmap scored {score}/100 based on your assessment answer about having a roadmap.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your product roadmap: this question hasn't been answered yet.} other {Product roadmap scored {score}/100 based on your assessment answer about having a roadmap.}}",
           "improvementHint": "Define a roadmap for the next two quarters and confirm it in your next assessment."
         },
         "revenue_model_clarity": {
           "label": "Revenue model clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue model clarity — no revenue streams or pricing model were found.} other {Revenue model clarity scored {score}/100 based on your revenue streams and pricing model.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue model clarity: no revenue streams or pricing model were found.} other {Revenue model clarity scored {score}/100 based on your revenue streams and pricing model.}}",
           "improvementHint": "Define your revenue streams and pricing model in My Startup → Business."
         },
         "pricing_defined": {
           "label": "Pricing defined",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate pricing — no pricing model was found.} other {Pricing defined scored {score}/100 based on the pricing model recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate pricing: no pricing model was found.} other {Pricing defined scored {score}/100 based on the pricing model recorded.}}",
           "improvementHint": "Define your pricing model in My Startup → Business."
         },
         "unit_economics_clarity": {
           "label": "Unit economics clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate unit economics clarity — no average revenue per customer was found.} other {Unit economics clarity scored {score}/100 based on the average revenue per customer recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate unit economics clarity: no average revenue per customer was found.} other {Unit economics clarity scored {score}/100 based on the average revenue per customer recorded.}}",
           "improvementHint": "Add your average revenue per customer in My Startup → Business."
         },
         "distribution_clarity": {
           "label": "Distribution clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate distribution clarity — no distribution model was found.} other {Distribution clarity scored {score}/100 based on the distribution model recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate distribution clarity: no distribution model was found.} other {Distribution clarity scored {score}/100 based on the distribution model recorded.}}",
           "improvementHint": "Describe your distribution model in My Startup → Business."
         },
         "key_partnerships": {
           "label": "Key partnerships",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate key partnerships — none were recorded.} other {Key partnerships scored {score}/100 based on the number of partnerships recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate key partnerships: none were recorded.} other {Key partnerships scored {score}/100 based on the number of partnerships recorded.}}",
           "improvementHint": "Add key partnerships in My Startup → Business."
         },
         "customer_validation": {
           "label": "Customer validation",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate customer validation — no traction narrative or evidence was found.} other {Customer validation scored {score}/100 based on your traction narrative and problem evidence.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate customer validation: no traction narrative or evidence was found.} other {Customer validation scored {score}/100 based on your traction narrative and problem evidence.}}",
           "improvementHint": "Add a traction narrative describing customer validation in My Startup → Traction."
         },
         "paying_customers": {
           "label": "Paying customers",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate paying customers — no customer metric was found.} other {Paying customers scored {score}/100 based on the customer count metric recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate paying customers: no customer metric was found.} other {Paying customers scored {score}/100 based on the customer count metric recorded.}}",
           "improvementHint": "Add a customers metric in My Startup → Traction."
         },
         "revenue_evidence": {
           "label": "Revenue evidence",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue evidence — no revenue metric was found.} other {Revenue evidence scored {score}/100 based on the revenue-type metric recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue evidence: no revenue metric was found.} other {Revenue evidence scored {score}/100 based on the revenue-type metric recorded.}}",
           "improvementHint": "Add a revenue, MRR, ARR or GMV metric in My Startup → Traction."
         },
         "growth": {
           "label": "Growth",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate growth — no revenue growth metric was found.} other {Growth scored {score}/100 based on the revenue growth metric recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate growth: no revenue growth metric was found.} other {Growth scored {score}/100 based on the revenue growth metric recorded.}}",
           "improvementHint": "Add a revenue growth metric in My Startup → Traction."
         },
         "retention": {
           "label": "Retention",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate customer retention reliably — no retention metric was found.} other {Retention scored {score}/100 based on the retention metric recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate customer retention reliably: no retention metric was found.} other {Retention scored {score}/100 based on the retention metric recorded.}}",
           "improvementHint": "Add at least one retention metric in My Startup → Traction."
         },
         "commercial_pipeline": {
           "label": "Commercial pipeline",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your commercial pipeline — no pilots or contracts metric was found.} other {Commercial pipeline scored {score}/100 based on the pilots or contracts metric recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your commercial pipeline: no pilots or contracts metric was found.} other {Commercial pipeline scored {score}/100 based on the pilots or contracts metric recorded.}}",
           "improvementHint": "Add a pilots or contracts metric in My Startup → Traction."
         },
         "partnerships": {
           "label": "Partnerships",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate partnerships — none were recorded.} other {Partnerships scored {score}/100 based on major customers and key partnerships recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate partnerships: none were recorded.} other {Partnerships scored {score}/100 based on major customers and key partnerships recorded.}}",
           "improvementHint": "Add major customers or key partnerships in My Startup → Traction or Business."
         },
         "founder_commitment": {
           "label": "Founder commitment",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate founder commitment — no founders were found.} other {Founder commitment scored {score}/100 based on how many founders are full-time.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate founder commitment: no founders were found.} other {Founder commitment scored {score}/100 based on how many founders are full-time.}}",
           "improvementHint": "Add your founders and their engagement level in My Startup → Team."
         },
         "complementary_skills": {
           "label": "Complementary skills",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate complementary skills — at least two founders are needed to assess this.} other {Complementary skills scored {score}/100 based on how distinct your co-founders' roles are.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate complementary skills: at least two founders are needed to assess this.} other {Complementary skills scored {score}/100 based on how distinct your co-founders' roles are.}}",
           "improvementHint": "Add a second founder with a distinct role in My Startup → Team."
         },
         "key_roles": {
           "label": "Key roles coverage",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate key roles coverage — no founders or team members were found.} other {Key roles coverage scored {score}/100 based on your combined founder and team headcount.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate key roles coverage: no founders or team members were found.} other {Key roles coverage scored {score}/100 based on your combined founder and team headcount.}}",
           "improvementHint": "Add founders and team members in My Startup → Team."
         },
         "execution_capacity": {
           "label": "Execution capacity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate execution capacity — this question hasn't been answered yet.} other {Execution capacity scored {score}/100 based on your self-assessment.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate execution capacity: this question hasn't been answered yet.} other {Execution capacity scored {score}/100 based on your self-assessment.}}",
           "improvementHint": "Answer the execution capacity question in your next assessment."
         },
         "domain_expertise": {
           "label": "Domain expertise",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate domain expertise — this question hasn't been answered yet.} other {Domain expertise scored {score}/100 based on your assessment answer about prior industry experience.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate domain expertise: this question hasn't been answered yet.} other {Domain expertise scored {score}/100 based on your assessment answer about prior industry experience.}}",
           "improvementHint": "Answer the domain expertise question in your next assessment."
         },
         "governance_structure": {
           "label": "Team governance",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate team governance — this question hasn't been answered yet.} other {Team governance scored {score}/100 based on your assessment answer about decision-making structure.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate team governance: this question hasn't been answered yet.} other {Team governance scored {score}/100 based on your assessment answer about decision-making structure.}}",
           "improvementHint": "Define a clear decision-making process among founders and confirm it in your next assessment."
         },
         "financial_visibility": {
           "label": "Financial visibility",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate financial visibility — no revenue or expenses were found.} other {Financial visibility scored {score}/100 based on the revenue and expenses recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate financial visibility: no revenue or expenses were found.} other {Financial visibility scored {score}/100 based on the revenue and expenses recorded.}}",
           "improvementHint": "Add your monthly revenue and expenses in My Startup → Financials."
         },
         "revenue_quality": {
           "label": "Revenue quality",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue quality — this question hasn't been answered yet.} other {Revenue quality scored {score}/100 based on your assessment answers about revenue consistency.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate revenue quality: this question hasn't been answered yet.} other {Revenue quality scored {score}/100 based on your assessment answers about revenue consistency.}}",
           "improvementHint": "Answer the revenue questions in your next assessment."
         },
         "cost_structure": {
           "label": "Cost structure",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your cost structure — no monthly expenses were found.} other {Cost structure scored {score}/100 based on the monthly expenses recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate your cost structure: no monthly expenses were found.} other {Cost structure scored {score}/100 based on the monthly expenses recorded.}}",
           "improvementHint": "Add your monthly expenses in My Startup → Financials."
         },
         "burn_control": {
           "label": "Burn control",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate burn control — no monthly burn was found.} other {Burn control scored {score}/100 based on your monthly burn relative to revenue.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate burn control: no monthly burn was found.} other {Burn control scored {score}/100 based on your monthly burn relative to revenue.}}",
           "improvementHint": "Add your monthly burn in My Startup → Financials."
         },
         "runway": {
           "label": "Runway",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate runway — no runway was found.} other {Runway scored {score}/100 based on the number of months of runway recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate runway: no runway was found.} other {Runway scored {score}/100 based on the number of months of runway recorded.}}",
           "improvementHint": "Add your runway in months in My Startup → Financials."
         },
         "forecasting": {
           "label": "Forecasting",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate forecasting — this question hasn't been answered yet.} other {Forecasting scored {score}/100 based on your assessment answer about maintaining a financial forecast.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate forecasting: this question hasn't been answered yet.} other {Forecasting scored {score}/100 based on your assessment answer about maintaining a financial forecast.}}",
           "improvementHint": "Build a financial forecast and confirm it in your next assessment."
         },
         "unit_economics": {
           "label": "Unit economics",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate unit economics — no CAC or LTV metric was found.} other {Unit economics scored {score}/100 based on the CAC and LTV metrics recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate unit economics: no CAC or LTV metric was found.} other {Unit economics scored {score}/100 based on the CAC and LTV metrics recorded.}}",
           "improvementHint": "Add CAC and LTV metrics in My Startup → Traction."
         },
         "funding_history_clarity": {
           "label": "Funding history clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate funding history clarity — no funding information was found.} other {Funding history clarity scored {score}/100 based on the funding status and history recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate funding history clarity: no funding information was found.} other {Funding history clarity scored {score}/100 based on the funding status and history recorded.}}",
           "improvementHint": "Record your funding status and history in My Startup → Funding."
         },
         "fundraising_readiness": {
           "label": "Fundraising readiness",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate fundraising readiness — this question hasn't been answered yet.} other {Fundraising readiness scored {score}/100 based on your assessment answer about pitch materials.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate fundraising readiness: this question hasn't been answered yet.} other {Fundraising readiness scored {score}/100 based on your assessment answer about pitch materials.}}",
           "improvementHint": "Prepare an up-to-date pitch deck and financial model, then confirm it in your next assessment."
         },
         "use_of_funds_clarity": {
           "label": "Use of funds clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate use of funds clarity — none was found.} other {Use of funds clarity scored {score}/100 based on the use of funds recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate use of funds clarity: none was found.} other {Use of funds clarity scored {score}/100 based on the use of funds recorded.}}",
           "improvementHint": "Describe your planned use of funds in My Startup → Funding."
         },
         "instrument_clarity": {
           "label": "Instrument clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate instrument clarity — none was found.} other {Instrument clarity scored {score}/100 based on the funding instrument recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate instrument clarity: none was found.} other {Instrument clarity scored {score}/100 based on the funding instrument recorded.}}",
           "improvementHint": "Select your funding instrument in My Startup → Funding."
         },
         "investor_readiness": {
           "label": "Investor readiness",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate investor readiness — no target raise was found.} other {Investor readiness scored {score}/100 based on the target raise and ticket size recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate investor readiness: no target raise was found.} other {Investor readiness scored {score}/100 based on the target raise and ticket size recorded.}}",
           "improvementHint": "Add your target raise and ticket size in My Startup → Funding."
         },
         "operational_processes": {
           "label": "Operational processes",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate operational processes — this question hasn't been answered yet.} other {Operational processes scored {score}/100 based on your assessment answer about documented processes.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate operational processes: this question hasn't been answered yet.} other {Operational processes scored {score}/100 based on your assessment answer about documented processes.}}",
           "improvementHint": "Document your core operating processes and confirm it in your next assessment."
         },
         "delivery_capacity": {
           "label": "Delivery capacity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate delivery capacity — this question hasn't been answered yet.} other {Delivery capacity scored {score}/100 based on your self-assessment.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate delivery capacity: this question hasn't been answered yet.} other {Delivery capacity scored {score}/100 based on your self-assessment.}}",
           "improvementHint": "Answer the delivery capacity question in your next assessment."
         },
         "tooling_and_systems": {
           "label": "Tooling and systems",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate tooling and systems — this question hasn't been answered yet.} other {Tooling and systems scored {score}/100 based on your assessment answer about operating tools.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate tooling and systems: this question hasn't been answered yet.} other {Tooling and systems scored {score}/100 based on your assessment answer about operating tools.}}",
           "improvementHint": "Adopt dedicated tools for daily operations and confirm it in your next assessment."
         },
         "scalability_readiness": {
           "label": "Scalability readiness",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate scalability readiness — this question hasn't been answered yet.} other {Scalability readiness scored {score}/100 based on your self-assessment.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate scalability readiness: this question hasn't been answered yet.} other {Scalability readiness scored {score}/100 based on your self-assessment.}}",
           "improvementHint": "Answer the scalability readiness question in your next assessment."
         },
         "legal_entity_status": {
           "label": "Legal entity status",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate legal entity status — no registration information was found.} other {Legal entity status scored {score}/100 based on the registration status recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate legal entity status: no registration information was found.} other {Legal entity status scored {score}/100 based on the registration status recorded.}}",
           "improvementHint": "Record your company registration status in My Startup → Overview."
         },
         "ip_protection": {
           "label": "IP protection",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate IP protection — no IP status was found.} other {IP protection scored {score}/100 based on the IP status recorded for your product.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate IP protection: no IP status was found.} other {IP protection scored {score}/100 based on the IP status recorded for your product.}}",
           "improvementHint": "Record your IP status in My Startup → Product."
         },
         "regulatory_compliance": {
           "label": "Regulatory compliance",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate regulatory compliance — this question hasn't been answered yet.} other {Regulatory compliance scored {score}/100 based on your assessment answer about regulatory awareness.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate regulatory compliance: this question hasn't been answered yet.} other {Regulatory compliance scored {score}/100 based on your assessment answer about regulatory awareness.}}",
           "improvementHint": "Review the regulatory requirements for your industry and markets, then confirm it in your next assessment."
         },
         "contracts_and_agreements": {
           "label": "Contracts and agreements",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate contracts and agreements — this question hasn't been answered yet.} other {Contracts and agreements scored {score}/100 based on your assessment answer about signed agreements.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate contracts and agreements: this question hasn't been answered yet.} other {Contracts and agreements scored {score}/100 based on your assessment answer about signed agreements.}}",
           "improvementHint": "Put founder agreements, IP assignment and key contracts in place, then confirm it in your next assessment."
         },
         "board_governance": {
           "label": "Board governance",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate board governance — this question hasn't been answered yet.} other {Board governance scored {score}/100 based on your assessment answer about a board or advisory structure.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate board governance: this question hasn't been answered yet.} other {Board governance scored {score}/100 based on your assessment answer about a board or advisory structure.}}",
           "improvementHint": "Consider setting up a board or advisory structure and confirm it in your next assessment."
         },
         "impact_thesis_clarity": {
           "label": "Impact thesis clarity",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate impact thesis clarity — no thesis was found.} other {Impact thesis clarity scored {score}/100 based on the impact thesis recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate impact thesis clarity: no thesis was found.} other {Impact thesis clarity scored {score}/100 based on the impact thesis recorded.}}",
           "improvementHint": "Write your impact thesis in My Startup → Impact."
         },
         "impact_metrics_tracked": {
           "label": "Impact metrics tracked",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate impact metrics — none were found.} other {Impact metrics tracked scored {score}/100 based on the beneficiaries, jobs or metrics recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate impact metrics: none were found.} other {Impact metrics tracked scored {score}/100 based on the beneficiaries, jobs or metrics recorded.}}",
           "improvementHint": "Record at least one impact metric in My Startup → Impact."
         },
         "beneficiary_evidence": {
           "label": "Beneficiary evidence",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate beneficiary evidence — no beneficiary count was found.} other {Beneficiary evidence scored {score}/100 based on the number of beneficiaries recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate beneficiary evidence: no beneficiary count was found.} other {Beneficiary evidence scored {score}/100 based on the number of beneficiaries recorded.}}",
           "improvementHint": "Record your beneficiary count in My Startup → Impact."
         },
         "esg_considerations": {
           "label": "ESG considerations",
-          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate ESG considerations — none were found.} other {ESG considerations scored {score}/100 based on the environmental or social impact recorded.}}",
+          "explanation": "{status, select, insufficient_evidence {AFF could not evaluate ESG considerations: none were found.} other {ESG considerations scored {score}/100 based on the environmental or social impact recorded.}}",
           "improvementHint": "Describe your environmental or social impact in My Startup → Impact."
         }
       },
@@ -1641,7 +1598,7 @@
     "module": {
       "startup": {
         "title": "My Startup",
-        "description": "Your startup's identity, team, product and market — all in one place."
+        "description": "Your startup's identity, team, product and market, all in one place."
       },
       "readiness": {
         "title": "AFF Score",
@@ -1711,7 +1668,7 @@
     "profileCompletion": {
       "eyebrow": "PROFILE COMPLETION",
       "label": "Profile completion",
-      "disclaimer": "Measures whether your startup profile is filled in — separate from your AFF Score.",
+      "disclaimer": "Measures whether your startup profile is filled in, separate from your AFF Score.",
       "cta": "Complete profile",
       "missingTitle": "Missing information",
       "missingCount": "{count} important items missing",
@@ -1935,7 +1892,7 @@
         "completionLabel": "Overall completion",
         "missingTitle": "Missing Information",
         "missingCount": "{count} important items missing",
-        "missingEmpty": "Nothing missing — great work.",
+        "missingEmpty": "Nothing missing: great work.",
         "commaSeparated": "Comma-separated",
         "field": {
           "name": "Startup name",
@@ -2187,15 +2144,15 @@
       "saveAndExit": "Save and exit",
       "complete": "Complete Startup Profile",
       "successTitle": "Startup profile completed.",
-      "successBody": "Your Project profile is ready — you can keep refining it any time from My Startup.",
+      "successBody": "Your Project profile is ready: you can keep refining it any time from My Startup.",
       "goToMyStartup": "Go to My Startup",
       "commaSeparated": "Comma-separated",
-      "marketSizingHint": "You can add TAM/SAM/SOM later from My Startup — this step is optional.",
+      "marketSizingHint": "You can add TAM/SAM/SOM later from My Startup: this step is optional.",
       "tractionHint": "Select the metrics that are relevant to your startup, then enter their current value.",
-      "teamHint": "Founders and team members are managed from My Startup — add or edit them there.",
+      "teamHint": "Founders and team members are managed from My Startup: add or edit them there.",
       "teamEditHint": "You can add or edit founders and team members after finishing setup, from My Startup → Team.",
       "noFoundersWarning": "Add at least one founder from My Startup → Team before completing your profile.",
-      "dontKnowHint": "Leave any field blank if you don't know yet — you can fill it in later.",
+      "dontKnowHint": "Leave any field blank if you don't know yet: you can fill it in later.",
       "trackImpact": "We track impact",
       "impactNotTracked": "Impact is not currently part of our reporting.",
       "goalsHint": "What are your 3 most important objectives for the next 6–12 months?",
@@ -2249,7 +2206,7 @@
       "noRoadmapTitle": "No roadmap yet",
       "noRoadmapBody": "Generate a personalized roadmap from your latest AFF Score Assessment and Project profile goals.",
       "needsAssessmentTitle": "Complete your AFF Score Assessment first",
-      "needsAssessmentBody": "Your roadmap is built from your AFF Score gaps — complete an assessment to generate one.",
+      "needsAssessmentBody": "Your roadmap is built from your AFF Score gaps: complete an assessment to generate one.",
       "needsAssessmentCta": "Start AFF Score Assessment",
       "progress": {
         "completed": "{count} completed",
@@ -2258,13 +2215,13 @@
       },
       "priorities": {
         "title": "Your Priorities",
-        "empty": "No priority actions right now — nice work.",
+        "empty": "No priority actions right now: nice work.",
         "startCta": "Start",
         "viewCta": "View details"
       },
       "quickWins": {
         "title": "Quick Wins",
-        "subtitle": "High or medium impact, low effort — the fastest ways to move forward.",
+        "subtitle": "High or medium impact, low effort: the fastest ways to move forward.",
         "empty": "No quick wins available right now.",
         "badge": "Quick win"
       },
@@ -2325,7 +2282,7 @@
         "noTasks": "No tasks linked yet",
         "evidenceExpected": "Evidence expected",
         "markComplete": "Mark complete",
-        "readyToComplete": "All tasks are done — you can mark this complete.",
+        "readyToComplete": "All tasks are done: you can mark this complete.",
         "dismiss": "Dismiss",
         "reopenAction": "Reopen",
         "startAction": "Start"
@@ -2352,7 +2309,7 @@
       },
       "reassessBanner": {
         "title": "Ready to reassess?",
-        "body": "You've completed {count} AFF Score-related actions since your last assessment — a new assessment may reflect your progress.",
+        "body": "You've completed {count} AFF Score-related actions since your last assessment: a new assessment may reflect your progress.",
         "cta": "Reassess now"
       },
       "addToRoadmap": "Add to roadmap",
@@ -2370,7 +2327,7 @@
       "catalog": {
         "validate_market_evidence": {
           "title": "Validate your market with real evidence",
-          "description": "Gather concrete evidence — customer interviews, survey data, or market research — that confirms the problem you're solving is real and widespread.",
+          "description": "Gather concrete evidence (customer interviews, survey data, or market research) that confirms the problem you're solving is real and widespread.",
           "evidenceRequirement": "At least 10 documented customer interviews or a market study with sourced data.",
           "task1": "Interview 10 target customers about the problem",
           "task2": "Summarize findings into a one-page market evidence brief"
@@ -2396,7 +2353,7 @@
         },
         "define_unit_economics": {
           "title": "Define your unit economics",
-          "description": "Calculate the core unit economics of your business — cost to acquire, cost to serve, and revenue per unit — so profitability is measurable.",
+          "description": "Calculate the core unit economics of your business (cost to acquire, cost to serve, and revenue per unit) so profitability is measurable.",
           "evidenceRequirement": "A documented unit economics model (CAC, margin, LTV where applicable).",
           "task1": "Calculate cost to acquire and cost to serve per unit",
           "task2": "Document the unit economics model"
@@ -2429,7 +2386,7 @@
         },
         "formalize_governance": {
           "title": "Formalize your governance structure",
-          "description": "Put basic governance practices in place — regular founder/board check-ins and documented decision rights.",
+          "description": "Put basic governance practices in place: regular founder/board check-ins and documented decision rights.",
           "evidenceRequirement": "Documented governance cadence and decision-making process.",
           "task1": "Document your governance cadence and decision rights"
         },
@@ -2454,7 +2411,7 @@
         },
         "prepare_investor_materials": {
           "title": "Prepare your investor materials",
-          "description": "Assemble the core materials investors expect — a pitch deck and a data room — so you're ready to engage when the time comes.",
+          "description": "Assemble the core materials investors expect (a pitch deck and a data room) so you're ready to engage when the time comes.",
           "evidenceRequirement": "A pitch deck and a data room with core documents uploaded.",
           "task1": "Draft or update your pitch deck",
           "task2": "Assemble your data room's core documents"
@@ -2491,7 +2448,7 @@
         },
         "collect_beneficiary_evidence": {
           "title": "Collect beneficiary evidence",
-          "description": "Gather direct evidence — testimonials, surveys, or data — from the people your product is meant to benefit.",
+          "description": "Gather direct evidence (testimonials, surveys, or data) from the people your product is meant to benefit.",
           "evidenceRequirement": "At least 5 documented pieces of beneficiary feedback or evidence.",
           "task1": "Collect feedback or evidence from 5 beneficiaries",
           "task2": "Summarize the evidence collected"
@@ -2565,7 +2522,7 @@
         "continueEditing": "Continue editing",
         "practicePitch": "Practice pitch",
         "requestReview": "Request review",
-        "requestReviewComingSoon": "Real AFF expert matching is coming in a future release — no request is sent yet.",
+        "requestReviewComingSoon": "Real AFF expert matching is coming in a future release: no request is sent yet.",
         "startPitchLab": "Start Pitch Lab",
         "noPitchTitle": "Prepare your pitch",
         "noPitchBody": "Create your Pitch Lab workspace to structure your investment story.",
@@ -2605,7 +2562,7 @@
       "sections": {
         "hook": {
           "title": "Hook / Intro",
-          "guidance": "Open with one sharp sentence that makes the audience lean in — the stakes, not the company history."
+          "guidance": "Open with one sharp sentence that makes the audience lean in: the stakes, not the company history."
         },
         "problem": {
           "title": "Problem",
@@ -2613,7 +2570,7 @@
         },
         "solution": {
           "title": "Solution",
-          "guidance": "State what you built and why it solves the problem better than alternatives — one clear idea, not a feature list."
+          "guidance": "State what you built and why it solves the problem better than alternatives: one clear idea, not a feature list."
         },
         "product": {
           "title": "Product",
@@ -2621,7 +2578,7 @@
         },
         "market": {
           "title": "Market",
-          "guidance": "Size the opportunity and name the customer segments you're targeting — grounded numbers, not \"huge market\" claims."
+          "guidance": "Size the opportunity and name the customer segments you're targeting: grounded numbers, not \"huge market\" claims."
         },
         "business_model": {
           "title": "Business Model",
@@ -2629,7 +2586,7 @@
         },
         "traction": {
           "title": "Traction",
-          "guidance": "Show real evidence of progress — metrics with sources, not general claims of momentum."
+          "guidance": "Show real evidence of progress: metrics with sources, not general claims of momentum."
         },
         "competition": {
           "title": "Competition",
@@ -2641,15 +2598,15 @@
         },
         "team": {
           "title": "Team",
-          "guidance": "Show why this team is the right one to execute — relevant experience, not just titles."
+          "guidance": "Show why this team is the right one to execute: relevant experience, not just titles."
         },
         "financials": {
           "title": "Financials",
-          "guidance": "Summarize revenue, burn and runway — the numbers investors will ask for anyway."
+          "guidance": "Summarize revenue, burn and runway: the numbers investors will ask for anyway."
         },
         "fundraising_ask": {
           "title": "Fundraising / Ask",
-          "guidance": "State the amount, instrument and what it unlocks — a specific, answerable ask."
+          "guidance": "State the amount, instrument and what it unlocks: a specific, answerable ask."
         },
         "vision_impact": {
           "title": "Vision / Impact",
@@ -2730,8 +2687,8 @@
         "scoreSuffix": "/100",
         "confidenceLabel": "Confidence",
         "forLabel": "For: {title}",
-        "confidenceDisclaimer": "Confidence reflects structure and evidence coverage only — it never assesses persuasiveness, storytelling quality, semantic consistency, language quality, or investor objections.",
-        "notInvestmentJudgment": "Pitch Readiness measures pitch preparation — never investment quality or fundraising probability.",
+        "confidenceDisclaimer": "Confidence reflects structure and evidence coverage only: it never assesses persuasiveness, storytelling quality, semantic consistency, language quality, or investor objections.",
+        "notInvestmentJudgment": "Pitch Readiness measures pitch preparation, never investment quality or fundraising probability.",
         "dimensions": {
           "narrative_clarity": "Narrative Clarity",
           "problem_evidence": "Problem Evidence",
@@ -2770,7 +2727,7 @@
         "structureTitle": "Recommended structure",
         "scriptTitle": "Pitch script",
         "selfAssessmentTitle": "SELF-ASSESSMENT",
-        "selfAssessmentDisclaimer": "This is your own rating, not an AFF evaluation — it never affects your Pitch Readiness score.",
+        "selfAssessmentDisclaimer": "This is your own rating, not an AFF evaluation: it never affects your Pitch Readiness score.",
         "ratings": {
           "clarity": "Clarity",
           "confidence": "Confidence",
@@ -2784,7 +2741,7 @@
       },
       "qna": {
         "pageTitle": "Investor Q&A Preparation",
-        "pageSubtitle": "Questions selected based on your startup's profile — no AI generation.",
+        "pageSubtitle": "Questions selected based on your startup's profile: no AI generation.",
         "categories": {
           "problem": "Problem",
           "market": "Market",
@@ -2820,7 +2777,7 @@
           "business_model_pricing": "How did you arrive at this pricing?",
           "business_model_marketplace_dynamics": "How do you solve the chicken-and-egg problem between supply and demand?",
           "traction_mrr_growth": "What has your month-over-month revenue growth looked like?",
-          "traction_monetization_timing": "You're pre-revenue — when do you expect to start monetizing, and why then?",
+          "traction_monetization_timing": "You're pre-revenue. When do you expect to start monetizing, and why then?",
           "traction_retention": "What does customer retention look like so far?",
           "team_gaps": "What critical role is still missing from your team?",
           "team_why_you": "Why is this specific team the right one to execute on this?",
@@ -2836,7 +2793,7 @@
       },
       "review": {
         "pageTitle": "Expert Feedback",
-        "pageSubtitle": "Expert review foundation — no real expert review workflow exists yet.",
+        "pageSubtitle": "Expert review foundation: no real expert review workflow exists yet.",
         "unresolvedCount": "{count} unresolved",
         "demoLabel": "Demo / illustrative",
         "types": {
@@ -2869,7 +2826,7 @@
         "readyTitle": "Ready to apply",
         "notReadyTitle": "Preparation incomplete",
         "applyCta": "Apply to Pitch Live",
-        "applyComingSoon": "Pitch Live application is coming soon — nothing is submitted from this page yet.",
+        "applyComingSoon": "Pitch Live application is coming soon: nothing is submitted from this page yet.",
         "noPitchTitle": "No pitch yet",
         "noPitchBody": "Create your pitch in the Pitch Lab before preparing for Pitch Live."
       },
@@ -2883,7 +2840,7 @@
     },
     "financials": {
       "pageTitle": "Financials",
-      "pageSubtitle": "Your founder command center for cash, spend, runway and fundraising — not accounting software.",
+      "pageSubtitle": "Your founder command center for cash, spend, runway and fundraising, not accounting software.",
       "emptyTitle": "No financial workspace yet",
       "emptyBody": "Select a startup to view its financial command center.",
       "metrics": {
@@ -2897,22 +2854,22 @@
         "runwayMonths": "{months} months",
         "runwaySustainable": "Not burning cash",
         "runwayUnavailable": {
-          "missing_cash": "Runway unavailable — add your current cash balance.",
-          "missing_burn": "Runway unavailable — add your monthly revenue and expenses."
+          "missing_cash": "Runway unavailable: add your current cash balance.",
+          "missing_burn": "Runway unavailable: add your monthly revenue and expenses."
         }
       },
       "signals": {
         "title": "What needs your attention",
         "empty": "Nothing needs urgent attention based on your current financial data.",
-        "disclaimer": "These are informational signals only — not investment recommendations, valuations, credit scores, or AFF Score changes.",
+        "disclaimer": "These are informational signals only, not investment recommendations, valuations, credit scores, or AFF Score changes.",
         "messages": {
           "revenue_declining": "Your revenue declined {growthPct}% month over month.",
           "expenses_outpacing_revenue": "Your expenses are growing faster ({expenseGrowthPct}%) than your revenue ({revenueGrowthPct}%).",
           "runway_below_3_months": "Your estimated runway is {months} months based on your latest cash balance and net monthly burn.",
-          "runway_below_6_months": "Your estimated runway is {months} months — plan your next steps before it gets critical.",
-          "stale_financial_update": "Your last financial update was {lastUpdatedMonth} ({daysSinceUpdate} days ago) — keep it current for accurate signals.",
-          "no_forecast": "You don't have a financial forecast yet — add one to plan ahead.",
-          "funding_exceeds_forecast_need": "Your funding ask ({amountSought}) is well above your forecasted need ({forecastedNeed}) — double check your assumptions.",
+          "runway_below_6_months": "Your estimated runway is {months} months: plan your next steps before it gets critical.",
+          "stale_financial_update": "Your last financial update was {lastUpdatedMonth} ({daysSinceUpdate} days ago): keep it current for accurate signals.",
+          "no_forecast": "You don't have a financial forecast yet: add one to plan ahead.",
+          "funding_exceeds_forecast_need": "Your funding ask ({amountSought}) is well above your forecasted need ({forecastedNeed}): double check your assumptions.",
           "positive_operating_trend": "Positive trend: your operating result is {operatingResult} with {growthPct}% revenue growth."
         }
       },
@@ -2946,7 +2903,7 @@
           "projectedCash": "Projected cash",
           "assumptions": "Assumptions"
         },
-        "disclaimer": "All numbers come from your own inputs or deterministic calculations — never AI-generated.",
+        "disclaimer": "All numbers come from your own inputs or deterministic calculations, never AI-generated.",
         "assumptionsLabel": "Assumptions (comma-separated)",
         "assumptionsPlaceholder": "e.g. Hire a sales manager in March"
       },
@@ -2983,7 +2940,7 @@
       },
       "cashPosition": {
         "title": "Current cash balance",
-        "description": "This is the cash you have right now — used to calculate your runway."
+        "description": "This is the cash you have right now, used to calculate your runway."
       },
       "form": {
         "save": "Save",
@@ -3002,7 +2959,7 @@
     },
     "dataRoom": {
       "pageTitle": "Data Room",
-      "pageSubtitle": "Get due-diligence ready — organize what investors and experts will ask for.",
+      "pageSubtitle": "Get due-diligence ready: organize what investors and experts will ask for.",
       "emptyTitle": "No data room yet",
       "emptyBody": "Select a startup to view its data room.",
       "completion": {
@@ -3011,15 +2968,15 @@
         "available": "Available",
         "outdated": "Outdated",
         "missing": "Missing",
-        "disclaimer": "This completion percentage is separate from — and never merged into — your AFF Score."
+        "disclaimer": "This completion percentage is separate from (and never merged into) your AFF Score."
       },
       "noStorage": {
         "title": "About file storage",
-        "body": "This is a metadata-only workspace for now — there is no real file upload or cloud storage yet. You can track what exists and its status, but files themselves aren't stored here."
+        "body": "This is a metadata-only workspace for now: there is no real file upload or cloud storage yet. You can track what exists and its status, but files themselves aren't stored here."
       },
       "checklist": {
         "title": "Stage-aware checklist",
-        "stageNote": "Showing documents relevant to your current stage ({stage}) — you won't be asked for documents that don't apply yet.",
+        "stageNote": "Showing documents relevant to your current stage ({stage}): you won't be asked for documents that don't apply yet.",
         "startDocument": "Start this document"
       },
       "categories": {
@@ -3079,7 +3036,7 @@
         "recordVersion": "Record version",
         "markVerified": "Mark verified",
         "remove": "Remove",
-        "metadataOnlyDisclaimer": "\"Record version\" saves metadata only (file name, type, size) — no actual file is uploaded or stored."
+        "metadataOnlyDisclaimer": "\"Record version\" saves metadata only (file name, type, size): no actual file is uploaded or stored."
       },
       "form": {
         "save": "Save",
@@ -3096,7 +3053,7 @@
     "experts": {
       "pageTitle": "Experts & Mentors",
       "pageSubtitle": "Find experts and mentors who can help with what your startup needs right now.",
-      "demoDisclaimer": "All expert profiles are fictional demo data for this preview — no real experts are listed yet.",
+      "demoDisclaimer": "All expert profiles are fictional demo data for this preview: no real experts are listed yet.",
       "expertise": {
         "STRATEGY": "Strategy",
         "PROBLEM_MARKET_VALIDATION": "Problem & Market Validation",
@@ -3170,7 +3127,7 @@
         "viewProfile": "View profile",
         "empty": "No experts match these filters yet.",
         "relevantTitle": "Relevant to your current needs",
-        "relevantEmpty": "Explore the expert network — no specific need has been detected yet.",
+        "relevantEmpty": "Explore the expert network: no specific need has been detected yet.",
         "exploreCta": "Explore expert network",
         "findHelpTitle": "Find help",
         "findHelpBody": "Choose an area you need help with, or pick from a need AFF has detected below.",
@@ -3257,7 +3214,7 @@
           "available": "Available for mentoring"
         },
         "relevantCount": "Relevant to {count} of your current needs",
-        "disclaimer": "Matching is based on declared expertise, stage, industry, market and language overlap only — never a score, ranking, or AI recommendation."
+        "disclaimer": "Matching is based on declared expertise, stage, industry, market and language overlap only, never a score, ranking, or AI recommendation."
       },
       "profile": {
         "aboutTitle": "About",
@@ -3287,7 +3244,7 @@
         "needNone": "None",
         "submit": "Send request",
         "cancel": "Cancel",
-        "sentNotice": "This sends your request inside AFF only — no external email or notification is sent to the expert.",
+        "sentNotice": "This sends your request inside AFF only: no external email or notification is sent to the expert.",
         "successTitle": "Request sent",
         "successBody": "Your request has been recorded inside AFF. You can track it from My Support & Mentoring."
       },
@@ -3314,13 +3271,13 @@
         "requestsTitle": "Support requests",
         "sessionsTitle": "Mentoring sessions",
         "sessionsEmpty": "No mentoring sessions yet.",
-        "demoLabel": "Illustrative demo content — not real advice",
+        "demoLabel": "Illustrative demo content, not real advice",
         "recommendationsTitle": "Key recommendations",
         "actionItemsTitle": "Action items",
         "createTask": "Create task",
         "dismiss": "Dismiss",
         "taskCreated": "Task created",
-        "followUp": "{total} recommendations — {accepted} accepted, {convertedToTask} converted to task, {completed} completed",
+        "followUp": "{total} recommendations: {accepted} accepted, {convertedToTask} converted to task, {completed} completed",
         "addToRoadmap": "Add to roadmap",
         "addedToRoadmap": "Added to roadmap"
       },
@@ -3329,12 +3286,12 @@
         "needsBody": "{count} current needs could benefit from expert support",
         "findCta": "Find an expert",
         "exploreCta": "Explore expert network",
-        "noNeedsBody": "No specific need has been detected yet — browse the expert network anytime."
+        "noNeedsBody": "No specific need has been detected yet: browse the expert network anytime."
       }
     },
     "messages": {
       "pageTitle": "Messages",
-      "pageSubtitle": "A structured inbox for your expert conversations — not a real-time chat.",
+      "pageSubtitle": "A structured inbox for your expert conversations, not a real-time chat.",
       "inboxTitle": "Inbox",
       "filters": {
         "all": "All",
@@ -3350,15 +3307,15 @@
         "expert": "Expert support",
         "system": "System"
       },
-      "demoLabel": "Illustrative demo reply — not a real person",
+      "demoLabel": "Illustrative demo reply, not a real person",
       "composerPlaceholder": "Write a message…",
       "send": "Send",
       "selectConversation": "Select a conversation to view it",
-      "demoDisclaimer": "No real-time delivery, attachments or notifications exist yet — messages are stored inside AFF only."
+      "demoDisclaimer": "No real-time delivery, attachments or notifications exist yet: messages are stored inside AFF only."
     },
     "opportunities": {
       "pageTitle": "Opportunities",
-      "pageSubtitle": "Programs, grants and challenges matched to your startup — with honest, plain-language reasons.",
+      "pageSubtitle": "Programs, grants and challenges matched to your startup, with honest, plain-language reasons.",
       "demoDisclaimer": "Every program listed is fictional demo content for this preview, not a real, currently-open opportunity.",
       "tabs": {
         "recommended": "Recommended",
@@ -3404,7 +3361,7 @@
       },
       "addPrepTask": "Add preparation task",
       "prepTaskAdded": "Preparation task added",
-      "selfReportedNotice": "Status is self-reported by you — AFF has no live connection to this program.",
+      "selfReportedNotice": "Status is self-reported by you: AFF has no live connection to this program.",
       "requirements": {
         "incorporated": "Must be a registered company",
         "saasModel": "Best suited to SaaS/subscription business models"
@@ -3507,10 +3464,10 @@
       "noResultsTitle": "No articles match your search",
       "noResultsBody": "Try a different keyword or browse by category.",
       "contactTitle": "Still need help?",
-      "contactHonestCopy": "AFF doesn't have an automated support ticket system yet — messages sent here go straight to the team's email."
+      "contactHonestCopy": "AFF doesn't have an automated support ticket system yet: messages sent here go straight to the team's email."
     },
     "community": {
-      "demoNotice": "Illustrative community environment — all posts, profiles and events shown here are fictional demo content.",
+      "demoNotice": "Illustrative community environment, all posts, profiles and events shown here are fictional demo content.",
       "tabs": {
         "feed": "Feed",
         "circles": "Circles",
@@ -3523,7 +3480,7 @@
         "bodyPlaceholder": "What do you want to ask, share or discuss?",
         "submit": "Post",
         "startupWillShow": "Your startup will be shown to the community as configured in Settings.",
-        "startupHiddenNotice": "Your startup is currently hidden in Community — change this in Settings if you want it shown."
+        "startupHiddenNotice": "Your startup is currently hidden in Community: change this in Settings if you want it shown."
       },
       "postTypes": {
         "QUESTION": "Question",
@@ -3584,7 +3541,7 @@
       }
     },
     "analytics": {
-      "observationOnlyNotice": "Analytics is observation only — it reads from your existing AFF modules and never computes a combined or predictive score.",
+      "observationOnlyNotice": "Analytics is observation only: it reads from your existing AFF modules and never computes a combined or predictive score.",
       "ranges": {
         "30D": "30 days",
         "90D": "90 days",
@@ -3594,7 +3551,7 @@
       "sections": {
         "overview": "Overview",
         "opportunities": "Opportunity activity",
-        "opportunitiesHint": "Founder-entered statuses only — AFF does not track the real external outcome of your applications.",
+        "opportunitiesHint": "Founder-entered statuses only: AFF does not track the real external outcome of your applications.",
         "community": "Community activity",
         "timeline": "Progress timeline"
       },
@@ -3684,7 +3641,7 @@
         "showEventParticipation": "Show my event participation to the community"
       },
       "notifications": {
-        "emailUnsupportedNotice": "Email notifications are not yet operational — no email provider is connected. Only in-app notifications work today.",
+        "emailUnsupportedNotice": "Email notifications are not yet operational: no email provider is connected. Only in-app notifications work today.",
         "family": "Notification type",
         "inApp": "In-app",
         "email": "Email (unavailable)",
@@ -3701,14 +3658,14 @@
         "notice": "Production account security (password changes, 2FA) will be available once real authentication is connected. This demo uses a fixed session."
       },
       "account": {
-        "exportUnavailable": "Data export is not yet available — planned for a future release.",
-        "deleteUnavailable": "Account deletion is not yet available — planned for a future release.",
+        "exportUnavailable": "Data export is not yet available: planned for a future release.",
+        "deleteUnavailable": "Account deletion is not yet available: planned for a future release.",
         "persistenceNotice": "Settings changes persist only in server memory for this demo session and do not survive a server restart."
       }
     },
     "investors": {
       "pageTitle": "Investor Network",
-      "pageSubtitle": "A private founder workspace for investor discovery and fundraising relationship tracking — not a live investor database.",
+      "pageSubtitle": "A private founder workspace for investor discovery and fundraising relationship tracking, not a live investor database.",
       "demoNotice": "All investor organizations shown are illustrative demo investors. They do not represent real investor interest, commitment, or partnership with AFF.",
       "tabs": {
         "recommended": "Recommended",
@@ -3758,7 +3715,7 @@
         "STAGE_MISMATCH": "Usually invests at a different stage than yours",
         "GEOGRAPHY_MISMATCH": "Does not list your geography among its focus countries",
         "TICKET_MISMATCH": "Typical ticket size does not overlap your funding requirement",
-        "TICKET_COMPARISON_UNAVAILABLE": "Ticket comparison unavailable — currencies differ",
+        "TICKET_COMPARISON_UNAVAILABLE": "Ticket comparison unavailable: currencies differ",
         "INSTRUMENT_MISMATCH": "Does not typically use your preferred instrument"
       },
       "card": {
@@ -3839,7 +3796,7 @@
         "impactThemes": "Impact themes",
         "matchTitle": "Relevant match reasons",
         "mismatchTitle": "Known mismatches",
-        "noReasons": "Not enough startup data yet to compute match reasons — complete your Project profile and funding requirement.",
+        "noReasons": "Not enough startup data yet to compute match reasons: complete your Project profile and funding requirement.",
         "relationshipStatus": "Relationship status",
         "notInPipeline": "Not yet in your pipeline",
         "founderNotes": "Founder notes",
@@ -3865,7 +3822,7 @@
       },
       "introReadiness": {
         "title": "Introduction readiness checklist",
-        "note": "A factual checklist, not a score. Missing items are recommended before requesting an introduction — they do not block your request.",
+        "note": "A factual checklist, not a score. Missing items are recommended before requesting an introduction: they do not block your request.",
         "profileCompleted": "Startup profile sufficiently completed",
         "pitchExists": "Pitch exists",
         "fundingRequirementEntered": "Funding requirement entered",
@@ -3877,11 +3834,11 @@
         "title": "Request an introduction",
         "reason": "Why do you want this introduction?",
         "reasonPlaceholder": "e.g. Aligned thesis on stage and geography for our current round",
-        "noSlaNotice": "AFF reviews introduction requests manually — there is no automated delivery and no guaranteed timeframe.",
+        "noSlaNotice": "AFF reviews introduction requests manually: there is no automated delivery and no guaranteed timeframe.",
         "submit": "Submit request",
         "cancel": "Cancel request",
-        "draftNotice": "Saving as a draft does not send anything to AFF — it is a private preparation step. Only Submit request actually submits it.",
-        "draftBadge": "Draft — not yet submitted",
+        "draftNotice": "Saving as a draft does not send anything to AFF: it is a private preparation step. Only Submit request actually submits it.",
+        "draftBadge": "Draft, not yet submitted",
         "saveDraft": "Save as draft",
         "editDraft": "Edit draft",
         "discardDraft": "Discard draft",
@@ -3895,14 +3852,14 @@
         "introRequests": "Introduction requests",
         "currentRound": "Current round",
         "none": "None",
-        "empty": "No fundraising activity yet — visit the Investor Network to get started.",
+        "empty": "No fundraising activity yet: visit the Investor Network to get started.",
         "viewAll": "Open Investor Network"
       },
       "roundForm": {
         "sectionTitle": "Fundraising rounds",
         "explainer": "A Fundraising Round is your active or planned fundraising process (status, timeline). It does not replace your Funding Requirement in Financials, which stays the canonical statement of how much capital your startup needs.",
         "newRound": "New round",
-        "empty": "No fundraising rounds yet — create one to start tracking your process.",
+        "empty": "No fundraising rounds yet: create one to start tracking your process.",
         "edit": "Edit round",
         "name": "Round name",
         "targetAmount": "Target amount",
@@ -3931,7 +3888,7 @@
         "strong": "Strong"
       },
       "actionsCount": "{count, plural, =0 {No actions this week} one {# action this week} other {# actions this week}}",
-      "noLossNotice": "No loss for taking a pause — move at your own pace."
+      "noLossNotice": "No loss for taking a pause: move at your own pace."
     },
     "lab": {
       "eyebrow": "AFF Lab",
@@ -3971,203 +3928,260 @@
   "score": {
     "hero": {
       "eyebrow": "AFF SCORE · FREE",
-      "headline": "Where does your startup really stand?",
-      "body": "A structured diagnostic in a few minutes: your score, your confidence level, your 3 priorities and your first actions.",
-      "cta": "Start my AFF Score"
+      "headline": "Assess your startup's readiness objectively",
+      "body": "A structured diagnostic to review your fundamentals, measure your level of field evidence and identify your top three execution priorities.",
+      "cta": "Request my AFF Score access"
     },
     "whatYouGet": {
-      "headline": "What you get",
+      "headline": "What your diagnostic includes",
       "items": [
-        "A readiness score across 4 key dimensions",
-        "An honest confidence level on your answers",
-        "Your 3 priorities, not a list of 40 recommendations",
-        "Your first actions, ready to start"
+        "A structured evaluation across 4 core pillars: problem and market, product, business model, traction",
+        "An evidence index separating stated assumptions from verified proof",
+        "Your top 3 immediate priorities ranked by operational impact",
+        "A solid baseline to build on during a 1:1 AFF Diagnostic session if needed"
       ]
     },
-    "disclaimer": "AFF Score is an educational self-diagnostic tool. It is not a financial rating, not a credit score, not a prediction of success, and not a guarantee of funding.",
-    "cta": "Start — free"
+    "disclaimer": "AFF Score is an educational self-diagnostic tool. It is neither a financial rating, nor a credit score, nor a prediction of success, nor a guarantee of funding.",
+    "cta": "Start for free",
+    "nextStepTitle": "Ready to review your priorities with a mentor?",
+    "nextStepBody": "Pair your self-diagnostic with an individual AFF Diagnostic session (30,000 FCFA) and leave with a written 30-day action plan.",
+    "nextStepCta": "View AFF Diagnostic"
   },
   "mentor": {
     "hero": {
-      "eyebrow": "AFF MENTOR",
-      "headline": "Structured coaching, not hours sold by the yard.",
-      "body": "Each pack solves one precise problem, with a clear deliverable and protected mentor time."
+      "eyebrow": "AFF MENTOR · OFFICIAL CATALOG",
+      "headline": "Six clear offers to unblock and structure your startup",
+      "body": "Start with our free initial diagnostic, book a focused single-session package with clear deliverables or request a tailored program aligned with your company's maturity."
     },
-    "entryDoors": {
-      "headline": "Where to start",
-      "doors": [
+    "bookingNotice": {
+      "title": "Direct booking and coordinated payment",
+      "body": "Booking requests are initiated directly via WhatsApp (or through our email contact form). Our team confirms available time slots with you and coordinates payment details before confirming the session. No automated online charge is processed without prior confirmation."
+    },
+    "catalogHeadline": "Our six public offers",
+    "catalogSubheadline": "Each offer clearly specifies its positioning, session format and concrete deliverables.",
+    "offers": [
+      {
+        "code": "AFF_SCORE_FREE",
+        "badge": "Free access",
+        "name": "AFF Score",
+        "price": "Free",
+        "positioning": "Initial diagnostic and priorities",
+        "duration": "Online self-diagnostic (5 to 10 min)",
+        "deliverables": [
+          "Structured assessment across the 4 core startup pillars",
+          "Confidence index reflecting your current field evidence",
+          "Clear identification of your top 3 immediate priorities"
+        ],
+        "note": "Educational orientation tool, with no guarantee of funding.",
+        "featured": false
+      },
+      {
+        "code": "AFF_DIAGNOSTIC",
+        "badge": "Recommended first step",
+        "name": "AFF Diagnostic",
+        "price": "30,000 FCFA",
+        "positioning": "Identify blockers and build an action plan",
+        "duration": "1 individual video session (45 minutes)",
+        "deliverables": [
+          "Focused review of your current situation and primary bottleneck",
+          "Prioritization of 3 realistic operational actions",
+          "Written summary sheet with a concrete 30-day action plan"
+        ],
+        "note": "Designed to clarify your immediate direction before committing major spend.",
+        "featured": true
+      },
+      {
+        "code": "DECISION_ROOM",
+        "badge": "Targeted decision",
+        "name": "AFF Decision Room",
+        "price": "45,000 FCFA",
+        "positioning": "Clarify an important strategic decision",
+        "duration": "1 dedicated working session (60 minutes)",
+        "deliverables": [
+          "Structured analysis of one high-stakes decision (pricing, pivot, offer, partnership, key hire)",
+          "Comparison of viable options, underlying assumptions and key risks",
+          "Written decision brief summarizing the recommendation and execution conditions"
+        ],
+        "note": "Focused on one critical trade-off to maximize decision quality.",
+        "featured": false
+      },
+      {
+        "code": "BUSINESS_MODEL_SPRINT",
+        "badge": "Commercial structure",
+        "name": "AFF Business Model Sprint",
+        "price": "59,000 FCFA",
+        "positioning": "Structure the business model and commercial assumptions",
+        "duration": "1 intensive 1:1 workshop (90 minutes)",
+        "deliverables": [
+          "Alignment of primary customer segment and value proposition",
+          "Review of revenue mechanics, pricing structure and direct delivery costs",
+          "Written summary of critical commercial hypotheses to test over 30 days"
+        ],
+        "note": "Built to strengthen unit economics and commercial clarity.",
+        "featured": false
+      },
+      {
+        "code": "EXECUTIVE_ADVISORY",
+        "badge": "Leadership",
+        "name": "AFF Executive Advisor",
+        "price": "Contact us",
+        "positioning": "Strategic advisory for founders and executives",
+        "duration": "Custom monthly engagement tailored to your scope",
+        "deliverables": [
+          "Recurring strategic reviews with the founder or leadership team",
+          "Preparation of major trade-offs, governance and execution priorities",
+          "Written decision summaries and milestone follow-through over time"
+        ],
+        "note": "Built for leaders seeking a trusted, recurring strategic sparring partner.",
+        "featured": false
+      },
+      {
+        "code": "AFF_EXPERT_PACK",
+        "badge": "Tailored program",
+        "name": "AFF Expert Pack",
+        "price": "Contact us",
+        "positioning": "Specialized services consolidated into a single bespoke program",
+        "duration": "Scope, timeline and deliverables defined upon qualification",
+        "deliverables": [
+          "Initial scoping call to select the relevant intervention modules",
+          "Hands-on work on key deliverables (deck, application file, architecture or operations)",
+          "Operational roadmap matched to your commercial or financing deadline"
+        ],
+        "note": "Consolidates our specialized engagements with no guarantee of funding or grant awards.",
+        "featured": false
+      }
+    ],
+    "expertPackDomains": {
+      "eyebrow": "INSIDE THE AFF EXPERT PACK",
+      "headline": "Specialized intervention domains included on demand",
+      "body": "Rather than fragmenting support across isolated packages, specialized engagements are grouped inside one custom program tailored to your exact needs:",
+      "domains": [
         {
-          "title": "I'm stuck",
-          "product": "AFF Diagnostic",
-          "price": "50,000",
-          "code": "AFF_DIAGNOSTIC"
+          "title": "Pitch & strategic narrative",
+          "description": "Storyline structure, slide-by-slide pitch deck review, presentation script and Q&A preparation."
         },
         {
-          "title": "I want to structure my startup",
-          "product": "Founder OS",
-          "price": "300,000",
-          "code": "FOUNDER_OS"
+          "title": "B2B & corporate partnerships",
+          "description": "B2B value proposition, stakeholder mapping, pilot (POC) scoping and measurable ROI framing."
         },
         {
-          "title": "I'm preparing a raise",
-          "product": "Investor Ready / Fundraising Ready",
-          "price": "from 175,000",
-          "code": "INVESTOR_READY"
+          "title": "Grants & non-dilutive funding",
+          "description": "Program fit assessment, application structure, budget coherence and critical final review."
         },
         {
-          "title": "I have a specific need",
-          "product": "Specialized sprints",
-          "price": "see below",
-          "code": null
+          "title": "Investor & fundraising preparation",
+          "description": "Readiness audit prior to fundraising, capital ask calibration, approach strategy and preparation roadmap."
+        },
+        {
+          "title": "Data Room architecture",
+          "description": "Document index structure, diligence checklist and early inconsistency detection (excluding regulated legal or accounting advice)."
+        },
+        {
+          "title": "Product, data & technical architecture",
+          "description": "Product roadmap review, architecture choices, pragmatic AI integration and technical risk mitigation."
+        },
+        {
+          "title": "In-depth operational programs",
+          "description": "30- to 90-day founder and organizational structuring with guided execution follow-through."
         }
       ]
     },
-    "catalogHeadline": "Full catalog",
-    "catalog": [
-      {
-        "name": "AFF Score",
-        "price": "Free",
-        "body": "Diagnostic, score, confidence level, 3 priorities, first actions.",
-        "code": "AFF_SCORE_FREE"
-      },
-      {
-        "name": "AFF Diagnostic",
-        "price": "50,000 FCFA",
-        "body": "60-minute session, identifying the real blocker, 3 priorities, 30-day plan, written summary.",
-        "code": "AFF_DIAGNOSTIC"
-      },
-      {
-        "name": "AFF Decision Room",
-        "price": "75,000 FCFA",
-        "body": "For an important strategic decision: options A/B/C, pros, risks, a reasoned recommendation.",
-        "code": "DECISION_ROOM"
-      },
-      {
-        "name": "AFF Business Model Sprint",
-        "price": "125,000 FCFA",
-        "body": "2 sessions on problem, target, value proposition, pricing, critical assumptions, 30-day plan.",
-        "code": "BUSINESS_MODEL_SPRINT"
-      },
-      {
-        "name": "AFF B2B Deal Ready",
-        "price": "150,000 FCFA",
-        "body": "Decision-maker mapping, B2B value proposition, pilot/POC, KPIs, ROI, negotiation prep.",
-        "code": "B2B_DEAL_READY"
-      },
-      {
-        "name": "AFF Pitch Ready",
-        "price": "150,000 FCFA",
-        "body": "Pitch narrative, slide-by-slide deck review, pitch script, simulation, Investor Q&A.",
-        "note": "Does not include full deck graphic production.",
-        "code": "PITCH_READY"
-      },
-      {
-        "name": "AFF Grant Ready",
-        "price": "175,000 FCFA",
-        "body": "Program fit, file structure, impact, budget logic, checklist, final review.",
-        "note": "No guarantee of obtaining a grant.",
-        "code": "GRANT_READY"
-      },
-      {
-        "name": "AFF Product & Architecture Review",
-        "price": "175,000 FCFA",
-        "body": "Product, architecture, data and security analysis, technical debt — Risk Map and 30-day technical plan.",
-        "note": "This is not a certified pentest.",
-        "code": "PRODUCT_ARCH_REVIEW"
-      },
-      {
-        "name": "AFF Investor Ready Audit",
-        "price": "175,000 FCFA",
-        "body": "Traction, business model, team, finance, Data Room, ask — verdict NOT READY / ALMOST READY / INVESTOR READY.",
-        "code": "INVESTOR_READY"
-      },
-      {
-        "name": "AFF Data Room Ready",
-        "price": "200,000 FCFA",
-        "body": "Data Room architecture, index, checklist, missing documents, red flags.",
-        "note": "Standard limit of 20 documents. Does not replace a lawyer, accountant or tax advisor.",
-        "code": "DATA_ROOM_READY"
-      },
-      {
-        "name": "AFF Founder OS — 30 days",
-        "price": "300,000 FCFA",
-        "body": "30 days, 3 sessions, priorities, organization, CEO rituals, AFF follow-up.",
-        "code": "FOUNDER_OS"
-      },
-      {
-        "name": "AFF Fundraising Ready Sprint",
-        "price": "450,000 FCFA",
-        "body": "4 weeks, max 4 sessions: audit, fundraising strategy, pitch, Data Room, investor pipeline, 90-day roadmap.",
-        "note": "Does not include any guarantee of introduction, meeting, raise or valuation.",
-        "code": "FUNDRAISING_READY"
-      },
-      {
-        "name": "AFF Executive Advisory",
-        "price": "from 350,000 FCFA / month",
-        "body": "2 monthly strategic sessions, occasional Decision Room, monthly summary.",
-        "note": "No standing availability.",
-        "code": "EXECUTIVE_ADVISORY"
-      }
-    ],
-    "cta": "Book a session",
-    "booking": {
-      "signInRequired": {
-        "title": "Sign in to book",
-        "body": "Create your AFF account or sign in to book a mentor session.",
-        "cta": "Sign in"
-      },
-      "step1": {
-        "label": "Step 1 of 2",
-        "title": "Your objective for this session",
-        "help": "In one or two sentences, what is blocking you or what do you need to decide?",
-        "placeholder": "E.g.: I can't settle on my pricing for the B2B market...",
-        "continue": "Continue"
-      },
-      "step2": {
-        "label": "Step 2 of 2",
-        "title": "Choose a time slot",
-        "help": "Indicative slots — the AFF team confirms the exact time by email after payment.",
-        "pay": "Pay and book",
-        "legalConsent": "By clicking “Pay and book”, you accept our {terms} and our {privacy}.",
-        "termsLabel": "Terms",
-        "privacyLabel": "Privacy Policy"
-      },
-      "summary": {
-        "priceLabel": "Pack price",
-        "timeLabel": "Indicative session length",
-        "mentorNote": "Mentor time is a scarce resource: every pack has a capped duration to stay effective."
-      },
-      "demoCheckout": {
-        "title": "Payment (demo mode)",
-        "body": "No real CinetPay/Stripe credentials are configured in this environment. This screen simulates the payment provider's redirect — in production, the founder would pay here via Mobile Money or card.",
-        "succeed": "Simulate a successful payment",
-        "fail": "Simulate a failed payment"
-      },
-      "confirmation": {
-        "pendingTitle": "Payment pending",
-        "pendingBody": "We are waiting for payment confirmation.",
-        "succeededTitle": "Booking confirmed",
-        "succeededBody": "Your payment was confirmed. Your access is activated and your session now appears on your dashboard.",
-        "failedTitle": "Payment unsuccessful",
-        "failedBody": "The payment could not be confirmed. You can try again or talk to a mentor.",
-        "prepTitle": "Automatic preparation",
-        "prepBody": "AFF prepares your session from your project profile, your AFF Score and your Roadmap — nothing to re-enter.",
-        "backToDashboard": "Go to dashboard"
-      },
-      "paymentsNotYetAvailable": {
-        "body": "Online payment for this offer is not yet activated. Contact us directly to book this session in the meantime.",
-        "cta": "Back to the AFF Mentor catalog"
-      }
-    },
-    "catalogBadges": {
-      "notYetAvailable": "Coming soon"
+    "ctas": {
+      "freeScore": "Start for free",
+      "whatsappFixed": "Book via WhatsApp",
+      "whatsappCustom": "Request a quote on WhatsApp",
+      "emailFixed": "Book via email",
+      "emailCustom": "Contact us for a quote"
     }
   },
   "admin": {
     "title": "Super Admin Console",
     "todayHeadline": "To handle today",
-    "todayEmpty": "Nothing to handle right now — this space will list sessions to prepare, reports to send, payments to verify and accounts to activate once the booking and payment tables hold real data.",
+    "todayEmpty": "Nothing to handle right now: this space will list sessions to prepare, reports to send, payments to verify and accounts to activate once the booking and payment tables hold real data.",
     "kpiHeadline": "KPIs",
     "kpiEmpty": "KPIs, the funnel and the activity feed arrive with Phases 6/7 (commercial catalog, payment, booking)."
+  },
+  "newsletterBand": {
+    "newsletterEyebrow": "AFF NEWSLETTER",
+    "newsletterTitle": "AFF Newsletter",
+    "newsletterBody": "Receive our insights, resources and practical guidance to move your startup forward.",
+    "emailPlaceholder": "you@email.com",
+    "emailLabel": "Email address for the newsletter",
+    "consentLabel": "I agree to receive the Africa Founders Factory newsletter. Unsubscribe anytime.",
+    "privacyLinkLabel": "Privacy Policy",
+    "unsubscribeLinkLabel": "Unsubscribe",
+    "submitCta": "Subscribe",
+    "submitting": "Subscribing...",
+    "successEmailSent": "Thank you. A confirmation email has been sent to verify your subscription.",
+    "successRecorded": "Thank you. Your subscription and consent have been recorded.",
+    "successAlreadyConfirmed": "This email address is already subscribed to the AFF Newsletter.",
+    "errorInvalidEmail": "Please enter a valid email address.",
+    "errorConsentRequired": "Please check the explicit consent box to subscribe.",
+    "errorRateLimited": "Too many recent attempts. Please try again in a few minutes.",
+    "errorServer": "A temporary error occurred. Please try again shortly.",
+    "telegramEyebrow": "FOUNDER COMMUNITY",
+    "telegramTitle": "Telegram Community",
+    "telegramBody": "Join fellow founders and engage with the Africa Founders Factory community.",
+    "telegramCta": "Join the Telegram community"
+  },
+  "newsletterPages": {
+    "confirm": {
+      "eyebrow": "AFF NEWSLETTER",
+      "successTitle": "Your subscription is confirmed",
+      "successBody": "Thank you for confirming your email address. You will receive our upcoming analyses and practical resources.",
+      "invalidTitle": "Confirmation link invalid or already used",
+      "invalidBody": "This link is no longer active. If needed, you can subscribe again using the form at the bottom of the site.",
+      "backCta": "Explore AFF resources"
+    },
+    "unsubscribe": {
+      "eyebrow": "SUBSCRIPTION SETTINGS",
+      "title": "Unsubscribe from the AFF Newsletter",
+      "body": "Enter your email address below to stop receiving editorial updates from Africa Founders Factory.",
+      "doneTitle": "Unsubscribe request processed",
+      "doneBody": "Your unsubscribe request has been recorded. You will no longer receive the AFF Newsletter.",
+      "emailLabel": "Email address to unsubscribe",
+      "submitCta": "Confirm unsubscribe",
+      "submitting": "Processing...",
+      "errorInvalidEmail": "Please enter a valid email address.",
+      "errorRateLimited": "Too many attempts. Please wait a few minutes.",
+      "backHome": "Back to homepage"
+    }
+  },
+  "authPages": {
+    "forgotTitle": "Forgot password",
+    "forgotSubtitle": "Enter your email address to receive a password reset link.",
+    "forgotEmailLabel": "Email address",
+    "forgotSubmit": "Send reset link",
+    "forgotSubmitting": "Sending...",
+    "forgotSent": "If an account exists for {email}, a password reset link has been generated.",
+    "resetTitle": "Reset password",
+    "resetNewPassword": "New password",
+    "resetSubmit": "Update password",
+    "resetSubmitting": "Updating...",
+    "resetInvalidToken": "This reset link is invalid or expired. Please request a new link.",
+    "resetGenericError": "An error occurred while updating your password."
+  },
+  "cookies": {
+    "title": "Cookie and Tracker Policy",
+    "lastUpdated": "Pre-production version (December 2026)",
+    "intro": "This page transparently lists the only cookies and browser storage mechanisms actually used on AfricaFoundersFactory.com, in line with Ivorian Law No. 2013-450 of June 19, 2013 and international privacy standards.",
+    "sections": [
+      {
+        "title": "1. Zero advertising cookies or third-party marketing trackers",
+        "body": "Africa Founders Factory sets zero advertising cookies, zero commercial retargeting pixels and zero third-party behavioral tracking scripts."
+      },
+      {
+        "title": "2. Exact inventory of strictly necessary technical cookies",
+        "body": "Only two strictly necessary technical cookies may be set when you use the site: (a) NEXT_LOCALE: stores your chosen display language (French or English) via a SameSite=Lax cookie; (b) Authentication session cookie (Better Auth, set only when you actively sign in on /sign-in): an HTTP-only security cookie required to maintain your authenticated session."
+      },
+      {
+        "title": "3. Legal basis and browser controls",
+        "body": "Because these cookies are strictly necessary to deliver the service explicitly requested by the user (language selection and secure login), no advertising consent wall is required. Should any non-essential analytics ever be introduced in the future, explicit prior consent will be collected before setting any tracker. You can clear cookies at any time in your browser settings."
+      },
+      {
+        "title": "4. Outbound links (WhatsApp and Telegram)",
+        "body": "When you actively click an external link to WhatsApp (wa.me) or our Telegram group (t.me), you leave AfricaFoundersFactory.com and navigate to that external service under its own cookie policy. No background tracking widget from those platforms is embedded on our pages."
+      }
+    ]
   }
 }

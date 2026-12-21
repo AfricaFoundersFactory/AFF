@@ -23,12 +23,12 @@ export async function Header() {
     <HeaderFrame>
       <Link
         href="/"
-        className="font-heading text-[15px] font-bold tracking-[0.06em] text-aff-text no-underline sm:text-base"
+        className="shrink-0 whitespace-nowrap font-heading text-[13px] font-bold tracking-[0.05em] text-aff-text no-underline sm:text-[15px]"
       >
         AFRICA FOUNDERS FACTORY
       </Link>
 
-      <nav className="hidden gap-9 lg:flex" aria-label="Main">
+      <nav className="hidden items-center gap-5 xl:flex 2xl:gap-8" aria-label="Main">
         {items.map((item) => (
           <NavLink key={item.href} href={item.href}>
             {item.label}
@@ -36,10 +36,10 @@ export async function Header() {
         ))}
       </nav>
 
-      <div className="hidden items-center gap-5 lg:flex">
+      <div className="hidden shrink-0 items-center gap-4 xl:flex 2xl:gap-5">
         <LanguageSwitcher />
         <NavLink href="/sign-in">{t("signIn")}</NavLink>
-        <ButtonLink href="/join" className="px-5 py-[11px] text-[14px]">
+        <ButtonLink href="/join" className="whitespace-nowrap px-4 py-2.5 text-[13.5px]">
           {tc("joinCta")}
         </ButtonLink>
       </div>

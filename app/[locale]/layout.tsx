@@ -17,13 +17,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.home" });
-  const siteUrl = "https://africafoundersfactory.com";
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://africafoundersfactory.com";
 
   return {
     metadataBase: new URL(siteUrl),
     title: {
       default: t("title"),
-      template: "%s — Africa Founders Factory",
+      template: "%s | Africa Founders Factory",
     },
     description: t("description"),
     alternates: {

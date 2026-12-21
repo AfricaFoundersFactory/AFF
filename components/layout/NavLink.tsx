@@ -18,8 +18,8 @@ export function NavLink({
       href={href}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "text-[14.5px] font-medium no-underline transition-colors",
-        isActive ? "text-aff-text" : "text-aff-muted hover:text-aff-text",
+        "whitespace-nowrap text-[14px] font-medium no-underline transition-colors",
+        isActive ? "text-aff-text font-semibold" : "text-aff-muted hover:text-aff-text",
       )}
     >
       {children}

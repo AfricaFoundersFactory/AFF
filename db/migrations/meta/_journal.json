@@ -8,6 +8,13 @@
       "when": 1797622839314,
       "tag": "0000_fresh_post",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797858174581,
+      "tag": "0001_purple_namora",
+      "breakpoints": true
     }
   ]
 }

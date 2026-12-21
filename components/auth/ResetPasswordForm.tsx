@@ -6,7 +6,15 @@ import { useRouter } from "@/i18n/navigation";
 import { authClient } from "@/lib/auth/client";
 import { Button } from "@/components/ui/Button";
 
-export function ResetPasswordForm() {
+type ResetPasswordStrings = {
+  newPasswordLabel: string;
+  submit: string;
+  submitting: string;
+  invalidToken: string;
+  genericError: string;
+};
+
+export function ResetPasswordForm({ strings }: { strings: ResetPasswordStrings }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token") ?? "";
@@ -16,7 +24,7 @@ export function ResetPasswordForm() {
   const [error, setError] = useState<string | null>(null);
 
   if (!token) {
-    return <p className="text-sm text-aff-orange-text">Lien invalide ou expiré. Redemandez un lien.</p>;
+    return <p className="text-sm leading-relaxed text-aff-orange-text">{strings.invalidToken}</p>;
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -26,7 +34,7 @@ export function ResetPasswordForm() {
     const { error: resetError } = await authClient.resetPassword({ newPassword, token });
     setSubmitting(false);
     if (resetError) {
-      setError(resetError.message ?? "Une erreur est survenue.");
+      setError(resetError.message ?? strings.genericError);
       return;
     }
     router.push("/sign-in" as never);
@@ -36,7 +44,7 @@ export function ResetPasswordForm() {
     <form className="flex flex-col gap-4" onSubmit={onSubmit}>
       <div>
         <label htmlFor="new-password" className="mb-2 block text-[13px] font-semibold text-aff-muted">
-          Nouveau mot de passe
+          {strings.newPasswordLabel}
         </label>
         <input
           id="new-password"
@@ -55,7 +63,7 @@ export function ResetPasswordForm() {
         </p>
       )}
       <Button type="submit" block disabled={submitting}>
-        {submitting ? "Mise à jour..." : "Mettre à jour le mot de passe"}
+        {submitting ? strings.submitting : strings.submit}
       </Button>
     </form>
   );

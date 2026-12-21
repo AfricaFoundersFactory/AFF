@@ -1,47 +1,46 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-
-type Door = { title: string; product: string; price: string; description: string };
+import {
+  OfferCatalogGrid,
+  type OfferCtaStrings,
+  type OfferDisplayItem,
+} from "@/components/mentor/OfferCatalogGrid";
+import type { OfferBookingLocale } from "@/lib/mentor/whatsapp";
 
 export async function CoachingDoorsSection() {
+  const locale = (await getLocale()) as OfferBookingLocale;
   const t = await getTranslations("home.coachingDoors");
-  const tc = await getTranslations("common");
-  const doors = t.raw("doors") as Door[];
+  const tm = await getTranslations("mentor");
+  const offers = tm.raw("offers") as OfferDisplayItem[];
+  const ctaStrings = tm.raw("ctas") as OfferCtaStrings;
 
   return (
     <section className="px-6 py-16 sm:px-10 sm:py-24 lg:px-[120px]">
       <Container>
-        <SectionHeading
-          eyebrow={<Eyebrow>{t("eyebrow")}</Eyebrow>}
-          body={t("body")}
-          size="md"
-        >
-          {t("headline")}
-        </SectionHeading>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {doors.map((door) => (
-            <Card key={door.title} padding="md" className="flex flex-col">
-              <h3 className="mb-2 font-heading text-lg font-semibold text-aff-text">
-                {door.title}
-              </h3>
-              <p className="mb-4 flex-1 text-sm leading-relaxed text-aff-muted">
-                {door.description}
-              </p>
-              <div className="mb-1 text-[13px] font-semibold text-aff-accent">{door.product}</div>
-              <div className="font-serif text-xl text-aff-text">
-                {door.price}
-                {/\d/.test(door.price) ? ` ${tc("fcfa")}` : ""}
-              </div>
-            </Card>
-          ))}
+        <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-7">
+            <Eyebrow>{t("eyebrow")}</Eyebrow>
+            <h2 className="max-w-2xl font-heading text-[27px] font-semibold leading-[1.24] tracking-[-0.01em] text-aff-text sm:text-[38px]">
+              {t("headline")}
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="max-w-[56ch] text-left text-[15.5px] leading-relaxed text-aff-muted sm:text-[17px] sm:leading-[1.65]">
+              {t("body")}
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 text-center">
+        <OfferCatalogGrid
+          offers={offers}
+          locale={locale === "en" ? "en" : "fr"}
+          ctaStrings={ctaStrings}
+          compact
+        />
+
+        <div className="mt-10 flex justify-center">
           <ButtonLink href="/mentor" variant="secondary">
             {t("cta")}
           </ButtonLink>
