@@ -41,12 +41,10 @@ test.describe("Founder critical path", () => {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   });
 
-  test("booking a mentor pack reaches the objective step", async ({ page }) => {
+  test("legacy mentor booking URL redirects cleanly to the 6-offer catalog", async ({ page }) => {
     await signIn(page, email, password);
     await page.goto("/fr/mentor/book/AFF_DIAGNOSTIC");
-    // Step 1 is the objective textarea — reaching it confirms the booking
-    // record was created (getOrCreateDraftBooking) and the session-gated
-    // page did not bounce to the sign-in prompt.
-    await expect(page.locator("textarea").first()).toBeVisible({ timeout: 10_000 });
+    await expect(page).toHaveURL(/\/fr\/mentor/);
+    await expect(page.getByText("AFF Diagnostic")).toBeVisible();
   });
 });

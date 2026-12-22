@@ -4,7 +4,14 @@ import { useState } from "react";
 import { authClient } from "@/lib/auth/client";
 import { Button } from "@/components/ui/Button";
 
-export function ForgotPasswordForm() {
+type ForgotPasswordStrings = {
+  emailLabel: string;
+  submit: string;
+  submitting: string;
+  sentTemplate: string;
+};
+
+export function ForgotPasswordForm({ strings }: { strings: ForgotPasswordStrings }) {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -14,15 +21,13 @@ export function ForgotPasswordForm() {
     setSubmitting(true);
     await authClient.requestPasswordReset({ email, redirectTo: "/reset-password" });
     setSubmitting(false);
-    // Always show the same confirmation regardless of whether the email
-    // exists — never reveal account existence through this form.
     setSent(true);
   }
 
   if (sent) {
     return (
-      <p className="text-sm text-aff-text">
-        Si un compte existe pour {email}, un email de réinitialisation vient d&apos;être envoyé.
+      <p className="text-sm leading-relaxed text-aff-text">
+        {strings.sentTemplate.replace("{email}", email)}
       </p>
     );
   }
@@ -31,7 +36,7 @@ export function ForgotPasswordForm() {
     <form className="flex flex-col gap-4" onSubmit={onSubmit}>
       <div>
         <label htmlFor="forgot-email" className="mb-2 block text-[13px] font-semibold text-aff-muted">
-          Email
+          {strings.emailLabel}
         </label>
         <input
           id="forgot-email"
@@ -44,7 +49,7 @@ export function ForgotPasswordForm() {
         />
       </div>
       <Button type="submit" block disabled={submitting}>
-        {submitting ? "Envoi..." : "Envoyer le lien de réinitialisation"}
+        {submitting ? strings.submitting : strings.submit}
       </Button>
     </form>
   );

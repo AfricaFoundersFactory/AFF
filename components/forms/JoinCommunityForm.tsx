@@ -77,7 +77,7 @@ export function JoinCommunityForm() {
     );
   }
 
-  const dash = "—";
+  const dash = "-";
   const reviewValues = [
     form.role,
     form.name,
@@ -167,8 +167,8 @@ export function JoinCommunityForm() {
             ))}
           </div>
           {status === "error" ? (
-            <p role="alert" className="mt-4 text-sm text-red-400">
-              Something went wrong. Please try again.
+            <p role="alert" className="mt-4 text-sm text-aff-orange-text">
+              {t("errorSubmit")}
             </p>
           ) : null}
         </div>

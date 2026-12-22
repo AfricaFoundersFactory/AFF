@@ -73,7 +73,7 @@ export function ApplyToPitchForm() {
     );
   }
 
-  const dash = "—";
+  const dash = "-";
   const reviewValues = [
     form.founder,
     form.startup,
@@ -176,8 +176,8 @@ export function ApplyToPitchForm() {
           </div>
           <p className="mt-5 text-[13px] text-aff-muted">{t("noGuarantee")}</p>
           {status === "error" ? (
-            <p role="alert" className="mt-4 text-sm text-red-400">
-              Something went wrong. Please try again.
+            <p role="alert" className="mt-4 text-sm text-aff-orange-text">
+              {t("errorSubmit")}
             </p>
           ) : null}
         </div>

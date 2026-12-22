@@ -27,7 +27,8 @@ export type EntitlementCode =
   | "DATA_ROOM_READY"
   | "FOUNDER_OS"
   | "FUNDRAISING_READY"
-  | "EXECUTIVE_ADVISORY";
+  | "EXECUTIVE_ADVISORY"
+  | "AFF_EXPERT_PACK";
 
 export type PaymentStatus = "pending" | "succeeded" | "failed" | "refunded" | "canceled";
 
