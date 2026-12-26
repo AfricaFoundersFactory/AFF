@@ -22,18 +22,12 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: { url: "/sprint/img/icone.svg", type: "image/svg+xml" } },
     title: {
       default: t("title"),
       template: "%s | Africa Founders Factory",
     },
     description: t("description"),
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fr: "/fr",
-        en: "/en",
-      },
-    },
     openGraph: {
       title: t("title"),
       description: t("description"),

@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MENTOR_PACKS } from "@/lib/mentor/catalog";
 import { SPRINT_COHORT, SPRINT_PAYMENT_METHODS } from "./config";
 import { SPRINT_COUNTRIES } from "./contact";
 
@@ -33,11 +32,6 @@ describe("Sprint page stays in line with the server rules", () => {
     for (const [code, rule] of Object.entries(SPRINT_COUNTRIES)) {
       expect(app, code).toMatch(new RegExp(`\\['${code}','[^']+','\\+${rule.dial}'`));
     }
-  });
-
-  it("quotes the individual sessions at the catalogue price", () => {
-    expect(html).toContain(`${grouped(MENTOR_PACKS.DECISION_ROOM.priceXof!)} F`);
-    expect(html).toContain(`${grouped(MENTOR_PACKS.AFF_DIAGNOSTIC.priceXof!)} F`);
   });
 
   it("never publishes a deposit number, a mock-up notice or an em dash", () => {

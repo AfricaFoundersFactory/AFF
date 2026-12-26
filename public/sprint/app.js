@@ -87,7 +87,7 @@ const svgUsine=$('#usine'),chaine=usine(svgUsine);tailler(svgUsine,chaine);chain
 document.fonts?.ready.then(()=>chaine.nommer(etat.nom));
 animer(svgUsine,t=>chaine.image(t),calme?4.6:.25);
 let motSuivant=2.6;animer($('h1'),t=>{if(!calme&&t>motSuivant){motSuivant=t+2.3;rouler()}});
-const svgPortrait=$('#portrait'),drone=portrait(svgPortrait);animer(svgPortrait,t=>drone.image(t),calme?5:0);
+const svgPortrait=$('#portrait'),bulles=portrait(svgPortrait);animer(svgPortrait,t=>bulles.image(t),calme?5:0);
 /* Le portrait entre en scène une fois, puis ses trois plans suivent la souris */
 {const cadre=$('.portrait'),soleil=$('.soleil-coach',cadre),photo=$('img',cadre);
   if(!calme){const entree=[soleil.animate([{transform:'scale(.3)'},{transform:'none'}],{duration:820,easing:ressort,fill:'backwards'}),photo.animate([{transform:'translateY(46%)'},{transform:'none'}],{duration:900,delay:120,easing:sortie,fill:'backwards'})];entree.forEach(a=>a.pause());
@@ -197,7 +197,7 @@ const blocage=()=>{const a=axes();return a.indexOf(Math.min(...a))};
 const moyen=()=>MOYENS.find(m=>m[0]===dossier?.paymentMethod)?.[1]||'';
 
 function nommer(v,source){
-  etat.nom=v.trim();$$('[data-projet]').forEach(e=>e.textContent=etat.nom||'Ton projet');chaine.nommer(etat.nom);drone.nommer(etat.nom);dessinerCoffre();
+  etat.nom=v.trim();$$('[data-projet]').forEach(e=>e.textContent=etat.nom||'Ton projet');chaine.nommer(etat.nom);dessinerCoffre();
   const place=$('#rails button .num');if(place){place.textContent=etat.nom||'Ton projet ici';$('#rails button .txt').textContent=etatPlace()}
   if(source!=='champ')$('#nom-projet').value=etat.nom;garder();
 }
@@ -272,10 +272,10 @@ const ECRANS={
   score(){
     const s=score(),b=BLOCAGES[blocage()],idee=etat.rep[0]===0,fort=etat.rep[0]===3&&Math.min(...axes())>=.65,a=axes();
     const mini=`<div class="mini">${['Client','Prix','Vente','Pitch'].map((n,i)=>`<div><span>${n}</span><span class="jauge" style="background:#fff"><i style="width:${Math.max(5,a[i]*100)}%"></i></span></div>`).join('')}</div>`;
-    const texte=fort?`<div class="bloc"><h3>Tu vends déjà</h3><p>Ton projet a passé les premières étapes. Le Sprint t’aidera surtout sur le pitch et le plan des 90 jours. Si tu n’as qu’un point à régler, une séance individuelle te suffira.</p></div>`
+    const texte=fort?`<div class="bloc"><h3>Tu vends déjà</h3><p>Ton projet a passé les premières étapes. Le Sprint t’aidera surtout sur le pitch et le plan des 90 jours. Si tu n’as qu’un point à régler, une séance individuelle à 20 000 F te suffira.</p></div>`
       :`<div class="bloc"><h3>${b.t}</h3><p>${FREINS[etat.rep[6]]}</p></div><div class="soir"><b>À faire ce soir</b>${b.s}</div><p style="margin-top:16px;font-weight:600">${idee?'C’est le meilleur moment pour commencer : une erreur corrigée maintenant ne te coûte rien. ':''}${b.w}</p>`;
     return `<h2 id="a-titre" tabindex="-1">${esc(etat.nom||'Ton projet')} part avec</h2><div class="score"><b data-compte="${s}">${calme?s:0}</b><span>points sur 100</span></div>${mini}${texte}
-      <div class="actions colle"><button class="cta" type="button" data-aller="infos">Rejoindre la Promo 01</button>${fort?'<a class="lien" href="/fr/mentor">Voir les séances individuelles</a>':'<button class="lien" type="button" data-vers="#programme">Revoir le programme</button>'}</div>`},
+      <div class="actions colle"><button class="cta" type="button" data-aller="infos">Rejoindre la Promo 01</button>${fort?'<button class="lien" type="button" data-vers=".solo">Voir la séance individuelle</button>':'<button class="lien" type="button" data-vers="#programme">Revoir le programme</button>'}</div>`},
 
   infos:()=>`<h2 id="a-titre" tabindex="-1">Où t’envoyer ton devis ?</h2><p class="aide">On vérifie ton e-mail avec un code à six chiffres. Ton numéro sert à confirmer ton dépôt.</p>
     <form id="f-infos" novalidate>${etat.nom?'':champ('projet','Nom du projet','maxlength="24"','')}
@@ -315,7 +315,7 @@ const ECRANS={
     <div class="actions"><button class="cta" type="button" data-vers="#mur">Voir ma promo</button></div>`},
 
   complet:()=>`<h2 id="a-titre" tabindex="-1">La Promo 01 est ${PROMO.payees>=PROMO.places?'complète':'lancée'}</h2><p class="aide">La suivante démarre le ${esc(PROMO.suivante)}. Écris-nous pour être prévenu à l’ouverture des inscriptions.</p>
-    <div class="actions"><a class="cta" href="mailto:${CONTACT}?subject=${encodeURIComponent('Sprint AFF, promo suivante')}">Écrire à AFF</a><a class="lien" href="/fr/mentor">Voir les séances individuelles</a></div>`
+    <div class="actions"><a class="cta" href="mailto:${CONTACT}?subject=${encodeURIComponent('Sprint AFF, promo suivante')}">Écrire à AFF</a><button class="lien" type="button" data-vers=".solo">Voir la séance individuelle</button></div>`
 };
 async function aller(e,sens=1){
   if(!PROMO.ouverte&&!confirme()&&/^(infos|code|paiement)$/.test(e))e='complet';

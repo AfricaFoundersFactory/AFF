@@ -1,16 +1,4 @@
 {
-  "nav": {
-    "mission": "Mission",
-    "founders": "Fondateurs",
-    "pitchLive": "Pitch Live",
-    "community": "Communauté",
-    "resources": "Ressources",
-    "about": "À propos",
-    "signIn": "Connexion",
-    "score": "AFF Score",
-    "mentor": "AFF Mentor",
-    "sprint": "Sprint AFF"
-  },
   "common": {
     "joinCta": "Rejoindre la communauté",
     "pitchCta": "Candidater à Pitch Live",
@@ -49,691 +37,17 @@
     "terms": "Conditions générales",
     "cookies": "Cookies"
   },
-  "home": {
-    "hero": {
-      "eyebrow": "PLATEFORME D'ACCOMPAGNEMENT ENTREPRENEURIAL",
-      "headlinePre": "L'Afrique ne manque pas d'idées.",
-      "headlineMid": "Elle a besoin de",
-      "headlineAccent": "projets solides",
-      "headlineEnd": ".",
-      "body": "Africa Founders Factory combine diagnostic entrepreneurial, ressources pratiques et accompagnement stratégique pour aider les fondateurs à valider leurs hypothèses, structurer leur modèle économique et passer à l'action.",
-      "tagline": "DIAGNOSTIC · RESSOURCES · ACCOMPAGNEMENT STRATÉGIQUE · COMMUNAUTÉ"
-    },
-    "heroJourney": {
-      "labels": [
-        "IDÉE",
-        "CONSTRUIRE",
-        "PITCHER",
-        "CHALLENGER",
-        "AMÉLIORER",
-        "CONNECTER",
-        "GRANDIR"
-      ],
-      "lit": 4
-    },
-    "problem": {
-      "eyebrow": "POURQUOI LA FACTORY",
-      "headline1": "Les bonnes idées n'échouent pas seulement",
-      "headline2": "à cause de mauvaises idées.",
-      "body": "La plupart des fondateurs ne manquent pas d'ambition. Il leur manque le test critique, le storytelling et l'accès qui transforment une idée prometteuse en un projet auquel on croit.",
-      "items": [
-        {
-          "title": "Positionnement flou",
-          "body": "Un fondateur peut comprendre son idée en profondeur alors que le marché ne saisit toujours pas pourquoi elle compte."
-        },
-        {
-          "title": "Storytelling faible",
-          "body": "Une bonne activité mal expliquée peut ressembler à une mauvaise activité."
-        },
-        {
-          "title": "Manque de challenge",
-          "body": "Sans retours extérieurs, les hypothèses deviennent facilement des certitudes."
-        },
-        {
-          "title": "Accès limité",
-          "body": "Le talent est partout. L'accès à des personnes expérimentées, non."
-        }
-      ]
-    },
-    "factory": {
-      "eyebrow": "LA FACTORY",
-      "headline1": "Les fondateurs ne naissent pas prêts.",
-      "headline2": "Ils itèrent.",
-      "labels": [
-        "IDÉE",
-        "CLARIFIER",
-        "CONSTRUIRE",
-        "PITCHER",
-        "CHALLENGER",
-        "AMÉLIORER",
-        "CONNECTER",
-        "GRANDIR"
-      ],
-      "sentences": [
-        "Chaque fondateur part d'une idée à tester sous pression.",
-        "Affiner l'histoire jusqu'à la rendre impossible à mal comprendre.",
-        "Transformer l'idée en quelque chose de réel, sur lequel réagir.",
-        "Le dire à voix haute, devant des gens prêts à challenger.",
-        "Faire face à l'examen direct et expert du projet et du discours.",
-        "Prendre les retours et reconstruire les points faibles.",
-        "Rencontrer les personnes qui peuvent ouvrir la prochaine porte.",
-        "Avancer, une itération à la fois."
-      ]
-    },
-    "scoring": {
-      "eyebrow": "SAVOIR OÙ VOUS EN ÊTES",
-      "headline1": "On ne peut pas améliorer",
-      "headline2": "ce que l'on ne comprend pas.",
-      "body": "Chaque fondateur entre dans la Factory à un stade différent. Africa Founders Factory aide les entrepreneurs à comprendre où en est réellement leur projet, à identifier leurs principales faiblesses et à concentrer leurs efforts sur les prochaines priorités.",
-      "demoScoreLabel": "SCORE DE DÉMONSTRATION",
-      "demoScoreValue": 64,
-      "demoScoreMax": 100,
-      "disclaimer": "Ce n'est pas une notation investisseur. Ni une valorisation. Ni une promesse de levée de fonds : un diagnostic structuré pour aider les fondateurs à comprendre leur niveau de préparation.",
-      "dimensions": [
-        {
-          "label": "CLARTÉ DU PROBLÈME",
-          "pct": 78
-        },
-        {
-          "label": "CLIENT & MARCHÉ",
-          "pct": 61
-        },
-        {
-          "label": "PROPOSITION DE VALEUR",
-          "pct": 55
-        },
-        {
-          "label": "MODÈLE ÉCONOMIQUE",
-          "pct": 47
-        },
-        {
-          "label": "MATURITÉ PRODUIT",
-          "pct": 70
-        },
-        {
-          "label": "TRACTION",
-          "pct": 38
-        }
-      ]
-    },
-    "scoreCycle": {
-      "headline1": "Le score n'est pas l'objectif.",
-      "headline2": "La progression l’est.",
-      "steps": [
-        "ÉVALUER",
-        "COMPRENDRE",
-        "PRIORISER",
-        "AMÉLIORER",
-        "RÉÉVALUER",
-        "MESURER LE PROGRÈS"
-      ]
-    },
-    "scoreToAction": {
-      "headline1": "Chaque faiblesse doit mener",
-      "headline2": "à une prochaine action.",
-      "gapLabel": "ÉCART IDENTIFIÉ",
-      "actionLabel": "PROCHAINE ACTION",
-      "cards": [
-        {
-          "title": "MATURITÉ DU PITCH",
-          "score": 58,
-          "status": "À travailler",
-          "gap": "Le problème est compréhensible, mais la proposition de valeur reste trop large.",
-          "action": "Réécrire la proposition de valeur en une phrase.",
-          "resource": "Guide Proposition de Valeur"
-        },
-        {
-          "title": "VALIDATION MARCHÉ",
-          "score": 42,
-          "status": "À travailler",
-          "gap": "Les hypothèses clients ne sont pas suffisamment validées.",
-          "action": "Mener 10 entretiens clients structurés.",
-          "resource": "Modèle d'entretien client"
-        }
-      ]
-    },
-    "progress": {
-      "headline1": "Ne vous comparez pas à une autre startup.",
-      "headline2": "Comparez-vous à votre dernière évaluation.",
-      "assessments": [
-        {
-          "label": "ÉVALUATION 01",
-          "value": 48
-        },
-        {
-          "label": "ÉVALUATION 02",
-          "value": 57
-        },
-        {
-          "label": "ÉVALUATION 03",
-          "value": 68
-        },
-        {
-          "label": "ÉVALUATION 04",
-          "value": 74
-        }
-      ],
-      "categories": [
-        {
-          "label": "Pitch",
-          "from": 42,
-          "to": 71
-        },
-        {
-          "label": "Marché",
-          "from": 55,
-          "to": 67
-        },
-        {
-          "label": "Produit",
-          "from": 61,
-          "to": 78
-        },
-        {
-          "label": "Finance",
-          "from": 31,
-          "to": 59
-        }
-      ]
-    },
-    "profile": {
-      "eyebrow": "VOTRE ESPACE FONDATEUR",
-      "headline1": "Votre startup.",
-      "headline2": "Structurée au même endroit.",
-      "groups": [
-        {
-          "title": "PROJET",
-          "items": [
-            "Identité",
-            "Problème",
-            "Solution",
-            "Proposition de valeur",
-            "Modèle économique",
-            "Marché"
-          ]
-        },
-        {
-          "title": "EXÉCUTION",
-          "items": [
-            "Produit",
-            "Traction",
-            "Équipe",
-            "Finances",
-            "Jalons",
-            "Documents"
-          ]
-        },
-        {
-          "title": "CROISSANCE",
-          "items": [
-            "Pitch",
-            "Retours",
-            "Sessions",
-            "Plan d'action",
-            "Founder Score",
-            "Historique de progression"
-          ]
-        }
-      ]
-    },
-    "pitchLab": {
-      "eyebrow": "PITCH LAB",
-      "headline1": "Un bon pitch",
-      "headline2": "se construit par la répétition.",
-      "steps": [
-        {
-          "label": "PRÉPARER",
-          "desc": "Structurer le message."
-        },
-        {
-          "label": "PITCHER",
-          "desc": "Expliquer le projet dans des conditions réelles."
-        },
-        {
-          "label": "CHALLENGER",
-          "desc": "Faire face à des questions difficiles."
-        },
-        {
-          "label": "FEEDBACK",
-          "desc": "Comprendre ce qui n'était pas clair."
-        },
-        {
-          "label": "AMÉLIORER",
-          "desc": "Réécrire et renforcer les points faibles."
-        },
-        {
-          "label": "RÉPÉTER",
-          "desc": "Pitcher à nouveau."
-        }
-      ],
-      "gapFounder": "CE QUE LE FONDATEUR PENSE AVOIR EXPLIQUÉ",
-      "gapAudience": "CE QUE L’AUDIENCE A RÉELLEMENT COMPRIS"
-    },
-    "pitchLive": {
-      "eyebrow": "AFF PITCH LIVE",
-      "headline1": "Ne pitchez pas pour les applaudissements.",
-      "headline2": "Pitchez pour progresser.",
-      "body": "Des fondateurs sélectionnés présentent leur projet lors de sessions live communautaires et reçoivent des questions et retours structurés de la part d’entrepreneurs, d’experts et de membres de la communauté.",
-      "applyCta": "Candidater pour pitcher",
-      "discoverCta": "Découvrir Pitch Live",
-      "format": [
-        {
-          "value": "03 MIN",
-          "label": "LE PITCH"
-        },
-        {
-          "value": "05 MIN",
-          "label": "LE CHALLENGE"
-        },
-        {
-          "value": "05 MIN",
-          "label": "QUESTIONS"
-        },
-        {
-          "value": "01",
-          "label": "PLAN D'ACTION"
-        }
-      ]
-    },
-    "readiness": {
-      "eyebrow": "STARTUP READINESS",
-      "headline1": "Chaque étape.",
-      "headline2": "Ses propres priorités.",
-      "disclaimer": "La levée de fonds est une option de croissance, pas la définition du succès entrepreneurial."
-    },
-    "roadmap": {
-      "headline": "Ne devinez plus votre prochaine priorité.",
-      "label": "VOS PROCHAINES PRIORITÉS",
-      "items": [
-        {
-          "n": "01",
-          "text": "Valider le prix avec 5 clients potentiels."
-        },
-        {
-          "n": "02",
-          "text": "Réécrire l’énoncé du problème."
-        },
-        {
-          "n": "03",
-          "text": "Compléter les hypothèses financières sur 12 mois."
-        },
-        {
-          "n": "04",
-          "text": "Enregistrer le Pitch V2."
-        },
-        {
-          "n": "05",
-          "text": "Demander une relecture mentor."
-        }
-      ]
-    },
-    "feedback": {
-      "headline1": "Un score donne une direction.",
-      "headline2": "L’expérience apporte de la perspective.",
-      "formulaA": "DIAGNOSTIC STRUCTURÉ",
-      "formulaB": "RETOURS HUMAINS",
-      "formulaC": "ACTION DU FONDATEUR",
-      "mentorLabel": "RETOUR MENTOR",
-      "mentorQuote": "« Votre client est clair, mais l’acheteur économique ne l’est pas encore. »",
-      "actions": [
-        "Consulter",
-        "Répondre",
-        "Créer une action",
-        "Marquer comme traité",
-        "Demander un suivi"
-      ]
-    },
-    "community": {
-      "headline1": "Avancez avec ceux",
-      "headline2": "qui comprennent le parcours.",
-      "line": "C’est l’écosystème que nous construisons."
-    },
-    "resources": {
-      "headline": "Apprendre. Appliquer. Progresser.",
-      "comingSoon": "BIENTÔT DISPONIBLE"
-    },
-    "diaspora": {
-      "headline1": "Des fondateurs africains.",
-      "headline2": "Une expérience sans frontières.",
-      "body": "Africa Founders Factory vise à connecter les talents entrepreneuriaux des marchés africains à des professionnels expérimentés, des opérateurs et des membres de la diaspora africaine."
-    },
-    "finalCta": {
-      "headline": "Faites le point sur votre projet et passez à l'étape suivante.",
-      "accent": "Commencez gratuitement avec AFF Score ou réservez un accompagnement ciblé.",
-      "scoreCta": "Faire mon AFF Score",
-      "mentorCta": "Voir les offres AFF Mentor"
-    },
-    "howItWorks": {
-      "eyebrow": "COMMENT ÇA MARCHE",
-      "headline": "Trois étapes pour faire avancer votre startup",
-      "steps": [
-        {
-          "title": "Diagnostiquer",
-          "body": "Évaluez objectivement la maturité de votre projet sur le problème client, le produit, le modèle économique et la traction réelle."
-        },
-        {
-          "title": "Prioriser",
-          "body": "Identifiez vos trois priorités immédiates pour concentrer votre temps et vos ressources sur les leviers à plus fort impact."
-        },
-        {
-          "title": "Agir",
-          "body": "Avancez avec une feuille de route concrète à 30 jours et sollicitez un accompagnement ciblé pour sécuriser vos décisions clés."
-        }
-      ]
-    },
-    "scoreTeaser": {
-      "eyebrow": "AFF SCORE · GRATUIT",
-      "headline": "Un diagnostic structuré pour éclairer vos décisions",
-      "body": "AFF Score analyse la solidité actuelle de votre projet sur quatre piliers essentiels (problème et marché, produit, modèle économique, traction) en distinguant clairement les faits vérifiés des hypothèses restant à démontrer.",
-      "disclaimer": "Outil pédagogique d'auto-diagnostic. Il ne constitue ni une valorisation financière, ni une promesse de financement.",
-      "cta": "Faire mon AFF Score gratuitement",
-      "confidenceLabel": "Indice de preuves",
-      "sampleDimensions": [
-        {
-          "label": "Problème & marché",
-          "value": 82
-        },
-        {
-          "label": "Produit",
-          "value": 71
-        },
-        {
-          "label": "Modèle économique",
-          "value": 54
-        },
-        {
-          "label": "Traction",
-          "value": 61
-        }
-      ]
-    },
-    "coachingDoors": {
-      "eyebrow": "NOS OFFRES D'ACCOMPAGNEMENT",
-      "headline": "Un accompagnement adapté à votre stade de développement",
-      "body": "Présentez-nous votre projet et identifions ensemble la formule la plus pertinente pour vos objectifs.",
-      "cta": "Comparer le détail des six offres"
-    },
-    "whyAff": {
-      "eyebrow": "NOTRE MÉTHODE",
-      "headline": "Une approche structurée au service de l'exécution",
-      "body": "Chaque accompagnement s'appuie sur un diagnostic clair, des hypothèses explicites et des livrables opérationnels pour vous faire gagner un temps précieux.",
-      "points": [
-        "Diagnostic initial gratuit (AFF Score) pour situer vos priorités réelles",
-        "Ressources éditoriales pratiques adaptées aux réalités des marchés africains",
-        "Séances individuelles cadrées avec objectifs et livrables définis à l'avance",
-        "Accompagnement spécialisé sur mesure regroupé dans l'AFF Expert Pack",
-        "Recommandations concrètes directement exploitables sur 30 jours"
-      ]
-    },
-    "marouane": {
-      "eyebrow": "INTERVENANT PRINCIPAL",
-      "name": "Marouane Jebbar",
-      "role": "Fondateur d'Africa Founders Factory & Dirigeant de CI Drone & Robotics",
-      "bio": "Entrepreneur technologique et auteur de l'ouvrage « Bâtir une Startup Tech en Afrique », avec un parcours en Business Intelligence à Genève, en développement de partenariats B2B et institutionnels, en programmes internationaux (lauréat Top 10 Africa4Future Airbus/GIZ, récipiendaire Solana Foundation) et en innovation en Côte d'Ivoire. Il accompagne les fondateurs sur la stratégie produit, le modèle économique, la structuration et la préparation aux partenaires."
-    },
-    "sprint": {
-      "title": "Sprint AFF : dix projets, quatre semaines",
-      "body": "Du 1er au 28 février 2027, dix fondateurs avancent avec Marouane Jebbar, en direct sur Google Meet : trouver ses clients, fixer son prix, vendre et défendre son projet. 50 000 FCFA, en une fois.",
-      "cta": "Découvrir le Sprint",
-      "photoAlt": "Marouane Jebbar"
-    }
-  },
-  "readinessStages": [
-    {
-      "label": "IDÉE",
-      "items": [
-        "Compréhension du problème",
-        "Découverte client",
-        "Engagement du fondateur"
-      ]
-    },
-    {
-      "label": "VALIDATION",
-      "items": [
-        "Entretiens clients",
-        "Proposition de valeur",
-        "Premières expérimentations"
-      ]
-    },
-    {
-      "label": "CONSTRUCTION",
-      "items": [
-        "Produit",
-        "Modèle économique",
-        "Métriques initiales"
-      ]
-    },
-    {
-      "label": "TRACTION",
-      "items": [
-        "Usage",
-        "Revenus",
-        "Rétention"
-      ]
-    },
-    {
-      "label": "PRÊT À LEVER",
-      "items": [
-        "Discours",
-        "Métriques",
-        "Documents"
-      ]
-    },
-    {
-      "label": "ÉCHELLE",
-      "items": [
-        "Processus",
-        "Équipe",
-        "Gouvernance"
-      ]
-    }
-  ],
-  "communityChips": [
-    {
-      "label": "FONDATEURS"
-    },
-    {
-      "label": "ASPIRANTS FONDATEURS"
-    },
-    {
-      "label": "EXPERTS"
-    },
-    {
-      "label": "MENTORS"
-    },
-    {
-      "label": "OPÉRATEURS"
-    },
-    {
-      "label": "DIASPORA AFRICAINE"
-    },
-    {
-      "label": "PARTENAIRES ÉCOSYSTÈME"
-    },
-    {
-      "label": "INVESTISSEURS (À VENIR)",
-      "future": true
-    }
-  ],
-  "resourceCategories": [
-    "PITCH",
-    "MODÈLE ÉCONOMIQUE",
-    "DÉCOUVERTE CLIENT",
-    "MARCHÉ",
-    "PRODUIT",
-    "TRACTION",
-    "FINANCE",
-    "LEVÉE DE FONDS",
-    "LEADERSHIP",
-    "IA & TECHNOLOGIE",
-    "BASES JURIDIQUES",
-    "CROISSANCE"
-  ],
-  "resourceTypes": [
-    "Guides",
-    "Modèles",
-    "Checklists",
-    "Vidéos",
-    "Replays Live",
-    "Frameworks",
-    "Cas de fondateurs"
-  ],
-  "diasporaCities": [
-    "Abidjan",
-    "Dakar",
-    "Lagos",
-    "Accra",
-    "Douala",
-    "Brazzaville",
-    "Nairobi",
-    "Kigali",
-    "Casablanca",
-    "Paris",
-    "London",
-    "Montreal",
-    "New York"
-  ],
-  "mission": {
-    "eyebrow": "NOTRE MISSION",
-    "headline1": "L'Afrique ne manque pas d'idées.",
-    "headline2": "Elle a besoin de",
-    "headlineAccent": "fondateurs structurés",
-    "headlineEnd": ".",
-    "body1": "Africa Founders Factory accompagne les entrepreneurs africains et de la diaspora autour d'une exigence simple : remplacer l'improvisation par des preuves terrain, des priorités claires et une exécution rigoureuse.",
-    "body2": "En combinant ressources pédagogiques accessibles, diagnostic entrepreneurial gratuit (AFF Score) et accompagnement stratégique ciblé (AFF Mentor), nous aidons les porteurs de projets à bâtir des entreprises crédibles, utiles et durables."
-  },
-  "about": {
-    "eyebrow": "À PROPOS",
-    "headline": "Une plateforme pour transformer les ambitions entrepreneuriales en projets solides.",
-    "body1": "Africa Founders Factory réunit entrepreneurs, futurs fondateurs, experts, mentors et partenaires autour d'une ambition commune : aider les porteurs de projets à prendre de meilleures décisions, à valider leurs idées et à développer des entreprises durables.",
-    "body2": "Notre approche combine ressources pédagogiques, diagnostic entrepreneurial et accompagnement stratégique. Les fondateurs peuvent accéder gratuitement aux premiers outils, puis choisir un accompagnement ciblé selon leurs besoins, leur maturité et leurs objectifs.",
-    "body3": "AFF est une plateforme portée par CI Drone & Robotics. Elle s'appuie sur une expérience concrète de l'entrepreneuriat technologique, des projets industriels, de l'innovation et des partenariats en Afrique.",
-    "contact": {
-      "heading": "Nous contacter",
-      "body": "Pour toute question, demande d'accompagnement ou proposition de partenariat, utilisez le formulaire ci-dessous ou écrivez-nous directement.",
-      "emailLabel": "Contact direct :",
-      "prefillNotice": "Votre demande concernant l'offre sélectionnée a été préremplie. Complétez vos coordonnées puis validez l'envoi.",
-      "fullName": "Nom complet",
-      "email": "Adresse email",
-      "organization": "Startup ou organisation (optionnel)",
-      "subject": "Objet",
-      "message": "Votre message",
-      "consent": "J'accepte qu'Africa Founders Factory traite ces informations afin de répondre à ma demande, conformément à la Politique de confidentialité.",
-      "send": "Envoyer ma demande",
-      "sending": "Envoi en cours...",
-      "errorValidation": "Merci de renseigner tous les champs obligatoires, une adresse email valide et la case de consentement.",
-      "errorRateLimited": "Trop de tentatives rapprochées. Merci de patienter quelques minutes avant de réessayer.",
-      "errorSendFailed": "Une erreur technique est survenue. Vous pouvez réessayer ou nous écrire directement par email.",
-      "successTitle": "Demande bien enregistrée.",
-      "successBody": "Merci pour votre message. Notre équipe prend connaissance de votre demande et revient vers vous dans les meilleurs délais."
-    }
-  },
-  "founders": {
-    "eyebrow": "POUR LES FONDATEURS",
-    "headline1": "Chaque étape.",
-    "headline2": "Ses propres priorités.",
-    "body": "Quel que soit le stade actuel de votre projet, Africa Founders Factory vous aide à clarifier vos priorités grâce à un diagnostic structuré, des ressources pratiques et un accompagnement ciblé.",
-    "disclaimer": "La levée de fonds est une option de croissance, pas la définition du succès entrepreneurial."
-  },
-  "community": {
-    "headline1": "Avancez avec ceux",
-    "headline2": "qui comprennent le parcours.",
-    "line": "C'est l'écosystème que nous construisons.",
-    "startCta": "Commencer",
-    "pathways": [
-      {
-        "title": "J’AI UNE IDÉE",
-        "desc": "Transformez votre intuition en projet entrepreneurial structuré."
-      },
-      {
-        "title": "JE CONSTRUIS",
-        "desc": "Challengez ce que vous avez construit et identifiez vos prochaines priorités."
-      },
-      {
-        "title": "J’AI DE L’EXPÉRIENCE",
-        "desc": "Partagez votre expérience avec la prochaine génération de fondateurs africains."
-      },
-      {
-        "title": "J'ACCOMPAGNE DES ENTREPRENEURS",
-        "desc": "Connectez votre organisation à un écosystème entrepreneurial en construction."
-      }
-    ]
-  },
-  "pitchLive": {
-    "eyebrow": "AFF PITCH LIVE",
-    "headline1": "Présentez votre startup face à des retours exigeants.",
-    "headline2": "Progressez à chaque session.",
-    "body": "Des fondateurs sélectionnés présentent leur projet lors de sessions live communautaires et reçoivent des questions et retours structurés de la part d'entrepreneurs, d'experts et de membres de la communauté. Candidater ne garantit pas d'être sélectionné.",
-    "applyCta": "Candidater pour pitcher",
-    "afterHeadline1": "Le Live se termine.",
-    "afterHeadline2": "Le travail commence.",
-    "format": [
-      {
-        "value": "03 MIN",
-        "label": "LE PITCH"
-      },
-      {
-        "value": "05 MIN",
-        "label": "LE CHALLENGE"
-      },
-      {
-        "value": "05 MIN",
-        "label": "QUESTIONS"
-      },
-      {
-        "value": "01",
-        "label": "PLAN D'ACTION"
-      }
-    ],
-    "afterLoop": [
-      "PITCH LIVE",
-      "RETOURS CAPTURÉS",
-      "PROFIL MIS À JOUR",
-      "PLAN D'ACTION CRÉÉ",
-      "LE FONDATEUR PROGRESSE",
-      "NOUVELLE ÉVALUATION",
-      "PROGRÈS SUIVI"
-    ]
-  },
-  "resources": {
-    "eyebrow": "BIBLIOTHÈQUE ÉDITORIALE AFF",
-    "headline": "Des repères concrets pour structurer et faire grandir votre startup",
-    "body": "Consultez gratuitement nos fiches d'introduction, découvrez l'ouvrage de référence d'Africa Founders Factory et explorez les aperçus de nos cadres méthodologiques.",
-    "ebookBadge": "OUVRAGE DE RÉFÉRENCE",
-    "ebookBy": "Par",
-    "ebookChaptersTitle": "Thématiques structurantes de l'ouvrage",
-    "ebookBuyCta": "Commander l'ebook",
-    "ebookNotifyCta": "Être informé de la sortie et commander",
-    "ebookNewsletterCta": "Recevoir un extrait via la newsletter",
-    "searchPlaceholder": "Rechercher par thème, mot-clé ou question...",
-    "filterAllCategories": "Toutes les catégories",
-    "filterAccessAll": "Toutes les ressources",
-    "filterAccessFree": "Guides gratuits",
-    "filterAccessPreview": "Aperçus méthodes",
-    "badgeFree": "Accès gratuit",
-    "badgePreview": "Aperçu méthode AFF",
-    "readingTime": "{minutes} min de lecture",
-    "readGuide": "Consulter la fiche",
-    "hideGuide": "Masquer le détail",
-    "keyPointsTitle": "Points clés à retenir",
-    "relatedOfferPrefix": "Pour approfondir sur votre projet :",
-    "resultsCount": "{count} ressources affichées",
-    "emptySearch": "Aucune ressource ne correspond à votre filtre actuel.",
-    "resetFilters": "Réinitialiser les filtres",
-    "offersBridgeEyebrow": "PASSER À L'APPLICATION SUR VOTRE PROJET",
-    "offersBridgeHeadline": "Besoin d'appliquer ces méthodes à votre propre entreprise ?",
-    "offersBridgeBody": "Nos formats d'accompagnement vous permettent de travailler directement sur vos chiffres, votre modèle économique ou vos dossiers stratégiques."
-  },
   "signIn": {
     "title": "Connexion",
-    "subtitle": "Connectez-vous à votre espace AFF.",
+    "subtitle": "Connecte-toi à ton espace AFF.",
     "email": "Email",
     "password": "Mot de passe",
     "forgot": "Mot de passe oublié ?",
     "submit": "Se connecter",
-    "noAccount": "Pas encore de compte ?",
+    "noAccount": "Pas encore inscrit ?",
     "submitting": "Connexion...",
-    "genericError": "Email ou mot de passe incorrect."
+    "genericError": "Email ou mot de passe incorrect.",
+    "joinSprint": "Rejoindre le Sprint AFF"
   },
   "privacy": {
     "title": "Politique de confidentialité et de protection des données personnelles",
@@ -749,22 +63,21 @@
       {
         "anchor": "data-collected",
         "title": "2. Catégories de données collectées",
-        "body": "Selon votre utilisation du site, nous collectons uniquement les données strictement nécessaires : (a) données d'identification et de contact (nom, prénom, adresse email, organisation, pays) via les formulaires de contact, de candidature communautaire ou Pitch Live ; (b) données d'abonnement à la Newsletter AFF (adresse email, langue préférée, preuve d'horodatage du consentement, statut d'abonnement) ; (c) données de compte et de diagnostic dans l'espace fondateur (profil projet, réponses AFF Score, feuille de route) ; (d) informations transmises volontairement lors d'une demande de réservation d'accompagnement et, pour le Sprint AFF, nom, prénom, numéro de téléphone, adresse email vérifiée, nom du projet, réponses au score, moyen de paiement choisi et code de paiement ; (e) journaux techniques minimaux de sécurité (empreinte hachée d'adresse IP pour la limitation d'abus, horodatage et statut technique)."
+        "body": "Selon votre utilisation du site, nous collectons uniquement les données strictement nécessaires : (a) pour le Sprint AFF : nom, prénom, numéro de téléphone, pays, adresse email vérifiée, nom du projet, réponses au score, moyen de paiement choisi et code de paiement ; (b) messages que vous nous adressez par email ou sur WhatsApp ; (c) données de compte et de travail dans l'espace en ligne (profil projet, réponses, feuille de route) ; (d) journaux techniques minimaux de sécurité (empreinte hachée d'adresse IP pour la limitation d'abus, horodatage et statut technique)."
       },
       {
         "anchor": "purposes-legal-bases",
         "title": "3. Finalités et fondements juridiques du traitement",
-        "body": "Conformément à la loi n° 2013-450 du 19 juin 2013, chaque traitement repose sur une base légitime déterminée : (a) l'exécution de mesures précontractuelles ou contractuelles lorsque vous créez un compte, utilisez AFF Score ou demandez la réservation d'une offre AFF Mentor ; (b) votre consentement préalable, libre, spécifique et éclairé pour l'envoi de la Newsletter AFF et des communications éditoriales ; (c) l'intérêt légitime de l'exploitant pour assurer la sécurité informatique du site, prévenir le spam et améliorer la qualité pédagogique des contenus ; (d) le respect des obligations légales, comptables et fiscales applicables en République de Côte d'Ivoire."
+        "body": "Conformément à la loi n° 2013-450 du 19 juin 2013, chaque traitement repose sur une base légitime déterminée : (a) l'exécution de mesures précontractuelles ou contractuelles lorsque vous vous inscrivez au Sprint AFF, demandez une séance ou utilisez votre compte ; (b) l'intérêt légitime de l'exploitant pour assurer la sécurité informatique du site et prévenir les abus ; (c) le respect des obligations légales, comptables et fiscales applicables en République de Côte d'Ivoire."
       },
       {
-        "anchor": "newsletter",
-        "title": "4. Newsletter AFF et prospection électronique",
-        "body": "En application des dispositions relatives à la prospection directe par voie électronique (loi n° 2013-546 et loi n° 2013-450), aucun envoi de newsletter n'est effectué sans case de consentement explicite cochée par l'utilisateur. Un mécanisme de confirmation par email (double opt-in) permet de vérifier que vous êtes bien le titulaire de l'adresse saisie. Vous pouvez retirer votre consentement à tout moment et sans frais via le lien de désinscription présent dans chaque email ou directement sur la page /newsletter/unsubscribe."
+        "title": "4. Emails envoyés",
+        "body": "Nous envoyons uniquement les emails nécessaires à votre inscription : code de validation, devis, confirmation de la place et informations pratiques sur les séances. Aucune newsletter ni email publicitaire n'est envoyé sans votre consentement préalable."
       },
       {
         "anchor": "whatsapp-bookings",
-        "title": "5. Demandes de réservation via WhatsApp ou email",
-        "body": "Pour réserver une offre commerciale (AFF Diagnostic, AFF Decision Room, AFF Business Model Sprint, AFF Executive Advisor, AFF Expert Pack ou Sprint AFF), vous pouvez initier une conversation sur WhatsApp ou utiliser notre formulaire de contact par email. Lorsque vous choisissez WhatsApp, l'ouverture de l'application repose sur une action volontaire de votre part et l'échange transite par l'infrastructure de WhatsApp LLC (groupe Meta), soumise à ses propres conditions et règles de confidentialité. Les informations échangées sont utilisées par AFF exclusivement pour qualifier votre besoin, convenir d'un créneau, coordonner le règlement et préparer votre séance. Si vous ne souhaitez pas utiliser WhatsApp, le formulaire de contact et l'adresse email officielle constituent une voie alternative complète."
+        "title": "5. Échanges sur WhatsApp",
+        "body": "Pour payer le Sprint AFF, vous envoyez votre code de paiement au numéro WhatsApp officiel d'AFF. L'ouverture de l'application repose sur une action volontaire de votre part et l'échange transite par l'infrastructure de WhatsApp LLC (groupe Meta), soumise à ses propres conditions et règles de confidentialité. Les informations échangées servent exclusivement à vérifier votre paiement et à organiser vos séances. Si vous ne souhaitez pas utiliser WhatsApp, écrivez à contact@africafoundersfactory.com."
       },
       {
         "anchor": "subprocessors-transfers",
@@ -774,7 +87,7 @@
       {
         "anchor": "retention",
         "title": "7. Durées de conservation",
-        "body": "Les données sont conservées pendant une durée proportionnée à la finalité poursuivie : (a) demandes de contact, candidatures publiques et inscriptions au Sprint AFF non finalisées : jusqu'à 24 mois après le dernier échange ; (b) abonnement Newsletter AFF : tant que l'inscription est active, puis suppression ou anonymisation de l'adresse active dès la désinscription (seule la trace technique d'opposition pouvant être conservée pour éviter tout nouvel envoi) ; (c) données de compte fondateur : pendant la durée d'utilisation active du compte, puis suppression sur demande ou après 36 mois d'inactivité après notification ; (d) pièces relatives aux prestations facturées : selon les délais légaux de conservation comptable et fiscale en vigueur en Côte d'Ivoire (10 ans pour les pièces comptables)."
+        "body": "Les données sont conservées pendant une durée proportionnée à la finalité poursuivie : (a) messages reçus et inscriptions au Sprint AFF non finalisées : jusqu'à 24 mois après le dernier échange ; (b) données de compte : pendant la durée d'utilisation active du compte, puis suppression sur demande ou après 36 mois d'inactivité après notification ; (c) pièces relatives aux prestations facturées : selon les délais légaux de conservation comptable et fiscale en vigueur en Côte d'Ivoire (10 ans pour les pièces comptables)."
       },
       {
         "anchor": "rights",
@@ -784,19 +97,19 @@
       {
         "anchor": "security",
         "title": "9. Mesures de sécurité",
-        "body": "AFF met en œuvre des mesures techniques et organisationnelles adaptées : chiffrement des communications HTTPS/TLS, hachage cryptographique des mots de passe et des jetons de confirmation ou de désinscription, contrôle d'accès par rôle, limitation du débit sur les formulaires publics et journalisation des actions d'administration sensibles."
+        "body": "AFF met en œuvre des mesures techniques et organisationnelles adaptées : chiffrement des communications HTTPS/TLS, hachage cryptographique des mots de passe et des codes de validation, contrôle d'accès par rôle, limitation du débit sur les formulaires publics et journalisation des actions d'administration sensibles."
       },
       {
         "anchor": "cookies",
         "title": "10. Cookies et traceurs",
-        "body": "AFF n'utilise aucun cookie publicitaire, aucun pixel de reciblage et aucun traceur d'analyse comportementale tiers. Seuls des cookies techniques strictement nécessaires au fonctionnement du site (préférence linguistique FR/EN et maintien de session authentifiée) sont déposés. Le détail figure dans notre Politique relative aux cookies accessible à l'adresse /cookies."
+        "body": "AFF n'utilise aucun cookie publicitaire, aucun pixel de reciblage et aucun traceur d'analyse comportementale tiers. Seuls des cookies techniques strictement nécessaires au fonctionnement du site (langue, session de connexion et reprise d'une inscription) sont déposés. Le détail figure dans notre Politique relative aux cookies accessible à l'adresse /cookies."
       }
     ]
   },
   "terms": {
     "title": "Conditions Générales d'Utilisation et de Prestations (CGU / CGV)",
     "lastUpdated": "Version pré-production (décembre 2026)",
-    "intro": "Les présentes conditions régissent l'accès au site AfricaFoundersFactory.com ainsi que la réservation et l'exécution des prestations d'accompagnement proposées par Africa Founders Factory, conformément au droit en vigueur en République de Côte d'Ivoire, notamment la loi n° 2013-546 du 30 juillet 2013 relative aux transactions électroniques.",
+    "intro": "Les présentes conditions régissent l'accès au site AfricaFoundersFactory.com ainsi que l'inscription et l'exécution des prestations de coaching proposées par Africa Founders Factory, conformément au droit en vigueur en République de Côte d'Ivoire, notamment la loi n° 2013-546 du 30 juillet 2013 relative aux transactions électroniques.",
     "placeholderNotice": "Prérequis de validation administrative et juridique : les mentions [À compléter par l'exploitant] (forme sociale exacte, RCCM, siège social, identifiant fiscal/NCC, téléphone légal, régime fiscal TVA et lien contractuel entre CI Drone & Robotics et Wakama Edge Ventures US) doivent être complétées par le propriétaire avant validation juridique finale.",
     "sections": [
       {
@@ -804,20 +117,20 @@
         "body": "Le site AfricaFoundersFactory.com et les offres Africa Founders Factory (AFF) sont exploités par CI Drone & Robotics [forme juridique à compléter par l'exploitant], immatriculée au RCCM sous le numéro [À compléter par l'exploitant], identifiant fiscal / NCC [À compléter par l'exploitant], dont le siège social est situé à [Adresse complète à compléter par l'exploitant]. Email de contact : contact@africafoundersfactory.com. Téléphone : [À compléter par l'exploitant]. La mention « By Wakama Edge Ventures US » figure au titre de signature de conception/partenariat [relation juridique exacte avec l'exploitant à confirmer par le propriétaire]."
       },
       {
-        "title": "2. Périmètre des services et catalogue officiel",
-        "body": "AFF met à disposition : (a) une bibliothèque éditoriale de ressources introductives et d'aperçus méthodologiques ; (b) un outil gratuit d'auto-diagnostic dénommé AFF Score ; (c) cinq offres d'accompagnement commerciales : AFF Diagnostic (30 000 FCFA, 1 séance de 45 min et plan d'action écrit à 30 jours), AFF Decision Room (45 000 FCFA, 1 séance de 60 min et note d'arbitrage écrite), AFF Business Model Sprint (59 000 FCFA, 1 atelier individuel de 90 min et synthèse des hypothèses commerciales), AFF Executive Advisor (accompagnement stratégique de dirigeants sur devis) et AFF Expert Pack (programme sur mesure regroupant nos prestations spécialisées : pitch, partenariats B2B, subventions/grants, préparation investisseurs, Data Room, revue produit/architecture et accompagnement approfondi) ; (d) le Sprint AFF (50 000 FCFA par participant), programme de coaching en groupe de dix participants au maximum, de quatre semaines et huit séances en direct sur Google Meet."
+        "title": "2. Services proposés",
+        "body": "AFF met à disposition : (a) l'AFF Score, un questionnaire gratuit de sept questions ; (b) le Sprint AFF (50 000 FCFA par participant), un programme de coaching en groupe de dix participants au maximum, de quatre semaines et huit séances en direct sur Google Meet ; (c) des séances individuelles d'une heure, sur demande (20 000 FCFA la séance)."
       },
       {
-        "title": "3. Nature pédagogique d'AFF Score et absence de garantie de résultat ou de financement",
-        "body": "AFF est tenue à une obligation de moyens dans le cadre de ses outils et prestations de conseil. AFF Score est un indicateur pédagogique d'auto-évaluation : il ne constitue ni une expertise comptable, ni une valorisation financière, ni une notation de solvabilité. Aucune prestation AFF (y compris au sein de l'AFF Expert Pack) ne comporte de garantie de réussite commerciale, de chiffre d'affaires, d'introduction à des investisseurs, de levée de fonds, de valorisation ou d'obtention d'une subvention (grant). Les prestations d'AFF ne se substituent pas aux professions réglementées (avocat, notaire, expert-comptable, commissaire aux comptes ou conseil fiscal)."
+        "title": "3. Nature de l'AFF Score et absence de garantie de résultat",
+        "body": "AFF est tenue à une obligation de moyens dans le cadre de ses outils et prestations de conseil. AFF Score est un indicateur pédagogique d'auto-évaluation : il ne constitue ni une expertise comptable, ni une valorisation financière, ni une notation de solvabilité. Aucune prestation AFF ne comporte de garantie de réussite commerciale, de chiffre d'affaires, d'introduction à des investisseurs, de levée de fonds, de valorisation ou d'obtention d'une subvention (grant). Les prestations d'AFF ne se substituent pas aux professions réglementées (avocat, notaire, expert-comptable, commissaire aux comptes ou conseil fiscal)."
       },
       {
-        "title": "4. Processus de réservation (WhatsApp ou email) et formation du contrat",
-        "body": "Les demandes de réservation des offres payantes ou sur devis s'effectuent en cliquant sur le bouton WhatsApp dédié à l'offre (ou, à défaut, via le formulaire de contact par email). L'envoi d'un message WhatsApp ou d'un formulaire constitue une demande de réservation et non une commande automatiquement payée ou confirmée. La réservation devient ferme uniquement après : (1) confirmation écrite par l'équipe AFF de l'adéquation de la formule et d'un créneau disponible (ou acceptation écrite du devis pour AFF Executive Advisor et AFF Expert Pack) et (2) réception effective du règlement selon les modalités communiquées. Pour le Sprint AFF, l'inscription se fait sur la page /fr/sprint : l'adresse email est vérifiée par un code, puis un devis et un code de paiement unique, valables 48 heures, sont adressés au participant. La place est confirmée par email à réception effective du paiement, dans la limite de dix places par promotion."
+        "title": "4. Inscription et formation du contrat",
+        "body": "L'inscription au Sprint AFF se fait sur le site : l'adresse email est vérifiée par un code, puis un devis et un code de paiement unique, valables 48 heures, sont adressés au participant. Le participant envoie ce code sur le numéro WhatsApp officiel d'AFF et reçoit le numéro de dépôt. L'envoi du code ne vaut pas confirmation : la place est confirmée par email à réception effective du paiement, dans la limite de dix places par promotion. Les séances individuelles sont confirmées par écrit par AFF, après accord sur la date et réception du paiement."
       },
       {
         "title": "5. Prix et modalités de paiement",
-        "body": "Les prix des forfaits publiés sur le site sont indiqués en Francs CFA (FCFA / XOF) : 30 000 FCFA pour AFF Diagnostic, 45 000 FCFA pour AFF Decision Room, 59 000 FCFA pour AFF Business Model Sprint et 50 000 FCFA par participant pour le Sprint AFF [préciser HT ou TTC selon le régime fiscal exact de l'exploitant, à confirmer]. Les offres AFF Executive Advisor et AFF Expert Pack font l'objet d'une proposition tarifaire personnalisée avant tout engagement. À ce stade, le règlement est coordonné manuellement après prise de contact (virement, Mobile Money ou moyen de paiement officiel indiqué par écrit par AFF lors de la confirmation). Une preuve ou confirmation écrite d'encaissement est adressée au client. Le Sprint AFF se règle en une seule fois, par Wave, Orange Money ou Moov Money, au numéro de dépôt communiqué par AFF depuis son numéro WhatsApp officiel. AFF ne demande jamais le code secret d'un compte Mobile Money."
+        "body": "Les prix sont indiqués en Francs CFA (FCFA / XOF) : 50 000 FCFA par participant pour le Sprint AFF et 20 000 FCFA pour une séance individuelle d'une heure [préciser HT ou TTC selon le régime fiscal exact de l'exploitant, à confirmer]. Le paiement se fait en une seule fois, par Wave, Orange Money ou Moov Money, au numéro de dépôt communiqué par AFF depuis son numéro WhatsApp officiel. Une confirmation écrite d'encaissement est adressée au client. AFF ne demande jamais le code secret d'un compte Mobile Money."
       },
       {
         "title": "6. Déroulement des séances et obligations du client",
@@ -825,11 +138,11 @@
       },
       {
         "title": "7. Report, retard, annulation et remboursement",
-        "body": "Toute demande de report d'une séance confirmée doit être notifiée par écrit (email ou WhatsApp officiel) au moins 24 heures ouvrées avant l'horaire convenu ; un nouveau créneau est alors proposé sans frais. En cas de retard du client, la séance se termine à l'heure initialement prévue afin de préserver l'organisation des rendez-vous suivants. En cas d'absence non signalée au moins 24 heures à l'avance, la séance peut être décomptée comme réalisée, sauf cas de force majeure justifié. Si AFF doit reporter une séance pour indisponibilité de l'intervenant, un nouveau créneau prioritaire est proposé au client, ou un remboursement intégral si aucun créneau ne convient sous 30 jours. Toute séance déjà réalisée et tout livrable déjà remis ne donnent pas lieu à remboursement, sans préjudice des dispositions légales impératives applicables. Pour le Sprint AFF, si une promotion compte moins de six inscrits, la date de départ est décalée et le participant peut demander le remboursement intégral de son inscription."
+        "body": "Sprint AFF : si une promotion compte moins de six inscrits, la date de départ est décalée et le participant peut demander le remboursement intégral de son inscription. Une fois la promotion commencée, l'inscription n'est pas remboursable. Un participant absent à une séance peut en retrouver le résumé et l'exercice. Si AFF doit déplacer une séance, une nouvelle date est proposée au groupe. Séances individuelles : toute demande de report doit être notifiée par écrit (email ou WhatsApp officiel) au moins 24 heures avant l'horaire convenu ; une séance réalisée n'est pas remboursable. Ces règles s'appliquent sans préjudice des dispositions légales impératives."
       },
       {
         "title": "8. Propriété intellectuelle et confidentialité",
-        "body": "L'ensemble des textes, guides, structures méthodologiques, marques, signes distinctifs et extraits de l'ouvrage « Bâtir une Startup Tech en Afrique » présents sur le site demeurent la propriété intellectuelle exclusive de leurs titulaires respectifs. Toute reproduction ou rediffusion commerciale non autorisée est interdite. Les documents propres au projet du client ainsi que les comptes-rendus personnalisés remis à l'issue d'une séance peuvent être librement utilisés par le client pour les besoins de son entreprise. Les informations confidentielles partagées par le client lors d'une séance sont traitées avec stricte confidentialité."
+        "body": "L'ensemble des textes, guides, structures méthodologiques, marques et signes distinctifs présents sur le site demeurent la propriété intellectuelle exclusive de leurs titulaires respectifs. Toute reproduction ou rediffusion commerciale non autorisée est interdite. Les documents propres au projet du client ainsi que les comptes-rendus personnalisés remis à l'issue d'une séance peuvent être librement utilisés par le client pour les besoins de son entreprise. Les informations confidentielles partagées par le client lors d'une séance sont traitées avec stricte confidentialité. Pour le Sprint AFF, l'intervenant et les participants signent un engagement de confidentialité avant la première séance. Aucun projet n'est montré, cité ou publié sans l'accord écrit de son auteur."
       },
       {
         "title": "9. Responsabilité et disponibilité du site",
@@ -842,120 +155,14 @@
     ]
   },
   "notFound": {
-    "title": "Cette page n'existe pas encore.",
-    "subtitle": "Retournons à la Factory.",
-    "cta": "Retour à l'accueil"
-  },
-  "joinCommunity": {
-    "stepLabel": "ÉTAPE",
-    "step1Title": "Qui êtes-vous ?",
-    "step2Title": "À propos de vous.",
-    "step3Title": "Dites-nous en plus.",
-    "step4Title": "Pourquoi voulez-vous rejoindre ?",
-    "step5Title": "Vérifier et envoyer.",
-    "fullName": "Nom complet",
-    "email": "Email",
-    "country": "Pays",
-    "startupName": "Nom de la startup",
-    "sector": "Secteur",
-    "stage": "Stade",
-    "description": "Description courte",
-    "challenge": "Principal défi actuel",
-    "successTitle": "Bienvenue dans la Factory.",
-    "successBody": "Nous reviendrons vers vous dès que la communauté ouvrira vos prochaines étapes.",
-    "roleHintFounder": "Quelques mots sur votre projet.",
-    "roleHintOther": "Quelques mots sur votre parcours.",
-    "roles": [
-      "Fondateur",
-      "Aspirant fondateur",
-      "Expert / Mentor",
-      "Partenaire écosystème",
-      "Investisseur",
-      "Autre"
-    ],
-    "reviewLabels": [
-      "Rôle",
-      "Nom",
-      "Email",
-      "Pays",
-      "Description",
-      "Pourquoi rejoindre"
-    ],
-    "errorSubmit": "Une erreur est survenue lors de l'envoi. Merci de réessayer dans un instant."
-  },
-  "applyToPitch": {
-    "stepLabel": "ÉTAPE",
-    "step1Title": "Votre startup, en bref.",
-    "step2Title": "Le pitch.",
-    "step3Title": "Documents.",
-    "step3Sub": "Ces éléments sont facultatifs : partagez les supports déjà disponibles.",
-    "step4Title": "La question signature.",
-    "step4Sub": "Quelle est LA question sur laquelle vous souhaitez être challengé par nos experts ?",
-    "step5Title": "Vérifier et envoyer.",
-    "founder": "Nom du fondateur",
-    "startup": "Nom de la startup",
-    "country": "Pays",
-    "sector": "Secteur",
-    "stage": "Stade",
-    "website": "Site web (optionnel)",
-    "oneLiner": "Description en une phrase",
-    "problem": "Problème",
-    "solution": "Solution",
-    "traction": "Traction actuelle",
-    "challenge": "Principal défi actuel",
-    "deck": "Pitch deck",
-    "deckHint": "Déposez un fichier ou ajoutez un lien plus tard.",
-    "video": "URL de la vidéo pitch",
-    "linkedin": "LinkedIn",
-    "noGuarantee": "Candidater ne garantit pas une sélection.",
-    "successTitle": "Votre candidature est envoyée.",
-    "successBody": "Candidater ne garantit pas une sélection. Nous vous contacterons si votre pitch est retenu pour une prochaine session.",
-    "reviewLabels": [
-      "Fondateur",
-      "Startup",
-      "Pays / Secteur",
-      "Phrase clé",
-      "Vidéo pitch",
-      "Question signature"
-    ],
-    "errorSubmit": "Une erreur est survenue lors de l'envoi. Merci de réessayer dans un instant."
+    "title": "Cette page n'existe pas.",
+    "subtitle": "Le site a changé. Tout est maintenant sur la page d'accueil.",
+    "cta": "Aller à l'accueil"
   },
   "metadata": {
     "home": {
-      "title": "Africa Founders Factory | Diagnostic, ressources et accompagnement startup en Afrique",
-      "description": "Validez vos idées, structurez votre modèle économique et accélérez votre startup avec AFF Score, nos ressources pratiques et l'accompagnement stratégique AFF Mentor."
-    },
-    "mission": {
-      "title": "Notre mission",
-      "description": "Accompagner les entrepreneurs africains et de la diaspora avec des ressources pratiques, un diagnostic objectif et un conseil stratégique exigeant."
-    },
-    "about": {
-      "title": "À propos",
-      "description": "Africa Founders Factory est une plateforme portée par CI Drone & Robotics combinant ressources pédagogiques, diagnostic entrepreneurial et accompagnement stratégique."
-    },
-    "founders": {
-      "title": "Pour les fondateurs",
-      "description": "Un parcours structuré à chaque stade de maturité : validation du besoin, construction du MVP, premiers revenus et croissance."
-    },
-    "pitchLive": {
-      "title": "Pitch Live",
-      "description": "Présentez votre startup lors des sessions Pitch Live Africa Founders Factory et recevez des retours constructifs pour progresser."
-    },
-    "community": {
-      "title": "Communauté",
-      "description": "Rejoignez les fondateurs, mentors, experts et partenaires de la communauté Africa Founders Factory."
-    },
-    "resources": {
-      "title": "Ressources & Ebook",
-      "description": "Bibliothèque éditoriale AFF : fiches pratiques gratuites, aperçus méthodologiques et présentation de l'ebook Bâtir une Startup Tech en Afrique par Marouane Jebbar."
-    },
-    "join": {
-      "title": "Rejoindre la communauté",
-      "description": "Candidatez pour rejoindre le réseau Africa Founders Factory en tant que fondateur, expert, mentor ou partenaire."
-    },
-    "applyToPitch": {
-      "title": "Candidater à Pitch Live",
-      "description": "Soumettez votre projet pour participer à une prochaine session Pitch Live d'Africa Founders Factory."
+      "title": "Africa Founders Factory : quatre semaines de coaching pour ton projet",
+      "description": "Quatre semaines avec Marouane Jebbar pour trouver tes clients, fixer ton prix, vendre et défendre ton projet, en direct sur Google Meet."
     },
     "signIn": {
       "title": "Connexion",
@@ -975,27 +182,11 @@
     },
     "terms": {
       "title": "Conditions générales",
-      "description": "Conditions générales d'utilisation, catalogue des six offres, modalités de réservation WhatsApp et limites de responsabilité d'Africa Founders Factory."
+      "description": "Conditions du site et du Sprint AFF : inscription, paiement, séances, remboursement et confidentialité."
     },
     "cookies": {
       "title": "Politique relative aux cookies",
       "description": "Liste transparente des cookies techniques strictement nécessaires utilisés sur AfricaFoundersFactory.com."
-    },
-    "newsletterConfirm": {
-      "title": "Confirmation d'inscription Newsletter",
-      "description": "Confirmation de votre abonnement à la Newsletter Africa Founders Factory."
-    },
-    "newsletterUnsubscribe": {
-      "title": "Désinscription Newsletter",
-      "description": "Gérez ou annulez votre abonnement à la Newsletter Africa Founders Factory."
-    },
-    "score": {
-      "title": "AFF Score (Diagnostic gratuit)",
-      "description": "Évaluez gratuitement la maturité de votre startup et identifiez vos trois priorités immédiates."
-    },
-    "mentor": {
-      "title": "AFF Mentor (Offres & Tarifs)",
-      "description": "Découvrez nos six offres : AFF Score (Gratuit), AFF Diagnostic (30 000 FCFA), AFF Decision Room (45 000 FCFA), AFF Business Model Sprint (59 000 FCFA), AFF Executive Advisor et AFF Expert Pack."
     }
   },
   "dashboard": {
@@ -3932,231 +3123,9 @@
       "viewScoreCta": "Voir mon AFF Score"
     }
   },
-  "score": {
-    "hero": {
-      "eyebrow": "AFF SCORE · GRATUIT",
-      "headline": "Évaluez objectivement la maturité de votre startup",
-      "body": "Un diagnostic structuré pour faire le point sur vos fondamentaux, mesurer votre niveau de preuves terrain et dégager vos trois priorités d'exécution.",
-      "cta": "Demander mon accès AFF Score"
-    },
-    "whatYouGet": {
-      "headline": "Ce que comprend votre diagnostic",
-      "items": [
-        "Une lecture claire sur 4 dimensions clés : problème et marché, produit, modèle économique, traction",
-        "Un indice de confiance distinguant les hypothèses déclaratives des preuves vérifiées",
-        "Vos 3 priorités immédiates classées par impact opérationnel",
-        "Une base structurée pour enchaîner, si besoin, sur une séance AFF Diagnostic"
-      ]
-    },
-    "disclaimer": "AFF Score est un outil pédagogique d'auto-diagnostic. Il ne constitue ni une notation financière, ni une notation de crédit, ni une prédiction de réussite, ni une garantie de financement.",
-    "cta": "Accéder gratuitement",
-    "nextStepTitle": "Besoin d'aller plus loin avec un mentor ?",
-    "nextStepBody": "Complétez votre auto-diagnostic par une séance individuelle AFF Diagnostic (30 000 FCFA) pour repartir avec un plan d'action écrit sur 30 jours.",
-    "nextStepCta": "Voir l'offre AFF Diagnostic"
-  },
-  "mentor": {
-    "hero": {
-      "eyebrow": "AFF MENTOR · CATALOGUE OFFICIEL",
-      "headline": "Six formules claires pour débloquer et structurer votre startup",
-      "body": "Accédez gratuitement au diagnostic initial, choisissez une séance ciblée à périmètre défini ou sollicitez un programme sur mesure selon la maturité de votre entreprise."
-    },
-    "bookingNotice": {
-      "title": "Réservation simple et coordination directe",
-      "body": "Les demandes de réservation s'effectuent directement par WhatsApp (ou via notre formulaire email). Notre équipe confirme les créneaux disponibles avec vous et coordonne les modalités de règlement avant la séance. Aucune transaction automatique en ligne n'est débitée sans validation préalable."
-    },
-    "catalogHeadline": "Nos six offres publiques",
-    "catalogSubheadline": "Chaque formule indique clairement son positionnement, son format d'intervention et ses livrables.",
-    "offers": [
-      {
-        "code": "AFF_SCORE_FREE",
-        "badge": "Accès libre",
-        "name": "AFF Score",
-        "price": "Gratuit",
-        "positioning": "Diagnostic initial et priorités",
-        "duration": "Auto-diagnostic en ligne (5 à 10 min)",
-        "deliverables": [
-          "Évaluation structurée sur les 4 piliers fondamentaux du projet",
-          "Indice de confiance basé sur vos preuves terrain actuelles",
-          "Identification de vos 3 priorités immédiates"
-        ],
-        "note": "Indicateur pédagogique d'orientation, sans garantie de financement.",
-        "featured": false
-      },
-      {
-        "code": "AFF_DIAGNOSTIC",
-        "badge": "Premier pas recommandé",
-        "name": "AFF Diagnostic",
-        "price": "30 000 FCFA",
-        "positioning": "Identifier les blocages et construire un plan d'action",
-        "duration": "1 séance individuelle en visio (45 minutes)",
-        "deliverables": [
-          "Revue complète de votre situation actuelle et du blocage principal",
-          "Hiérarchisation de 3 priorités opérationnelles réalistes",
-          "Fiche de synthèse écrite avec plan d'action à 30 jours"
-        ],
-        "note": "Idéal pour clarifier rapidement votre cap avant d'engager des dépenses.",
-        "featured": true
-      },
-      {
-        "code": "DECISION_ROOM",
-        "badge": "Arbitrage ciblé",
-        "name": "AFF Decision Room",
-        "price": "45 000 FCFA",
-        "positioning": "Éclairer une décision stratégique importante",
-        "duration": "1 séance de travail dédiée (60 minutes)",
-        "deliverables": [
-          "Analyse structurée d'une décision précise (prix, pivot, offre, partenariat, recrutement)",
-          "Comparaison des options envisageables, hypothèses et risques associés",
-          "Note de synthèse écrite résumant la recommandation et les conditions de réussite"
-        ],
-        "note": "Concentré sur un seul arbitrage prioritaire pour maximiser la qualité de décision.",
-        "featured": false
-      },
-      {
-        "code": "BUSINESS_MODEL_SPRINT",
-        "badge": "Structuration commerciale",
-        "name": "AFF Business Model Sprint",
-        "price": "59 000 FCFA",
-        "positioning": "Structurer le modèle économique et les hypothèses commerciales",
-        "duration": "1 atelier intensif individuel (90 minutes)",
-        "deliverables": [
-          "Cadrage du segment client prioritaire et de la proposition de valeur",
-          "Revue de la mécanique de revenus, de la tarification et des coûts directs",
-          "Synthèse écrite des hypothèses commerciales critiques à tester sur 30 jours"
-        ],
-        "note": "Conçu pour fiabiliser la rentabilité unitaire et l'offre commerciale.",
-        "featured": false
-      },
-      {
-        "code": "EXECUTIVE_ADVISORY",
-        "badge": "Dirigeants",
-        "name": "AFF Executive Advisor",
-        "price": "Nous contacter",
-        "positioning": "Accompagnement stratégique de dirigeants",
-        "duration": "Format mensuel sur devis selon vos enjeux",
-        "deliverables": [
-          "Sessions régulières de pilotage stratégique avec le dirigeant",
-          "Préparation des arbitrages majeurs, gouvernance et priorités d'exécution",
-          "Comptes-rendus décisionnels et suivi des jalons dans la durée"
-        ],
-        "note": "Destiné aux fondateurs et dirigeants souhaitant un sparring-partner régulier.",
-        "featured": false
-      },
-      {
-        "code": "AFF_EXPERT_PACK",
-        "badge": "Programme sur mesure",
-        "name": "AFF Expert Pack",
-        "price": "Nous contacter",
-        "positioning": "Prestations spécialisées regroupées dans un seul programme sur mesure",
-        "duration": "Périmètre, calendrier et livrables définis sur devis",
-        "deliverables": [
-          "Cadrage initial du besoin et sélection des modules d'intervention pertinents",
-          "Travail approfondi sur vos livrables clés (présentation, dossier, architecture ou structuration)",
-          "Feuille de route opérationnelle adaptée à votre échéance commerciale ou financière"
-        ],
-        "note": "Regroupe l'ensemble de nos interventions spécialisées sans garantie de levée ou de subvention.",
-        "featured": false
-      }
-    ],
-    "expertPackDomains": {
-      "eyebrow": "ZOOM SUR L'OFFRE AFF EXPERT PACK",
-      "headline": "Domaines d'intervention inclus sur mesure dans l'AFF Expert Pack",
-      "body": "Pour éviter la multiplication des formules, nos prestations spécialisées sont désormais réunies au sein d'un programme unique composé selon vos besoins réels :",
-      "domains": [
-        {
-          "title": "Pitch & narration stratégique",
-          "description": "Structure narrative, revue critique de pitch deck, script de présentation et préparation aux questions exigeantes."
-        },
-        {
-          "title": "Partenariats B2B & grands comptes",
-          "description": "Proposition de valeur B2B, identification des interlocuteurs clés, cadrage d'un projet pilote (POC) et indicateurs de retour sur investissement."
-        },
-        {
-          "title": "Subventions & financements non dilutifs",
-          "description": "Analyse d'éligibilité aux programmes (grants), structuration du dossier, cohérence budgétaire et relecture critique."
-        },
-        {
-          "title": "Préparation investisseurs & financement",
-          "description": "Évaluation de maturité avant levée, clarification du besoin financier, stratégie d'approche et plan de préparation."
-        },
-        {
-          "title": "Architecture de Data Room",
-          "description": "Organisation documentaire, liste de contrôle des pièces attendues et détection préventive des incohérences (hors conseil juridique ou comptable réglementé)."
-        },
-        {
-          "title": "Produit, données & architecture technique",
-          "description": "Revue de feuille de route produit, choix d'architecture, usage pragmatique de l'IA et maîtrise des risques techniques."
-        },
-        {
-          "title": "Programmes d'accompagnement approfondis",
-          "description": "Structuration opérationnelle du fondateur et de l'organisation sur 30 à 90 jours avec suivi d'exécution."
-        }
-      ]
-    },
-    "ctas": {
-      "freeScore": "Commencer gratuitement",
-      "whatsappFixed": "Réserver sur WhatsApp",
-      "whatsappCustom": "Demander un devis sur WhatsApp",
-      "emailFixed": "Réserver par email",
-      "emailCustom": "Nous contacter pour un devis"
-    }
-  },
-  "admin": {
-    "title": "Console Super Admin",
-    "todayHeadline": "À traiter aujourd'hui",
-    "todayEmpty": "Rien à traiter pour le moment : cet espace listera les séances à préparer, comptes-rendus à envoyer, paiements à vérifier et comptes à activer dès que les tables de réservation et de paiement auront des données réelles.",
-    "kpiHeadline": "Indicateurs",
-    "kpiEmpty": "Les KPIs, le funnel et le flux d'activité arrivent avec les Phases 6/7 (catalogue commercial, paiement, réservation)."
-  },
-  "newsletterBand": {
-    "newsletterEyebrow": "NEWSLETTER AFF",
-    "newsletterTitle": "Newsletter AFF",
-    "newsletterBody": "Recevez nos analyses, ressources et conseils pratiques pour faire progresser votre startup.",
-    "emailPlaceholder": "votre@email.com",
-    "emailLabel": "Adresse email pour la newsletter",
-    "consentLabel": "J'accepte de recevoir la newsletter d'Africa Founders Factory. Désinscription possible à tout moment.",
-    "privacyLinkLabel": "Politique de confidentialité",
-    "unsubscribeLinkLabel": "Se désinscrire",
-    "submitCta": "S'inscrire",
-    "submitting": "Inscription...",
-    "successEmailSent": "Merci. Un email de confirmation vient de vous être envoyé afin de valider votre inscription.",
-    "successRecorded": "Merci. Votre inscription avec consentement est bien enregistrée.",
-    "successAlreadyConfirmed": "Cette adresse est déjà inscrite à la Newsletter AFF.",
-    "errorInvalidEmail": "Merci d'indiquer une adresse email valide.",
-    "errorConsentRequired": "Merci de cocher la case de consentement explicite pour vous inscrire.",
-    "errorRateLimited": "Trop de tentatives récentes. Merci de réessayer dans quelques minutes.",
-    "errorServer": "Une erreur temporaire est survenue. Merci de réessayer ultérieurement.",
-    "telegramEyebrow": "COMMUNAUTÉ FONDATEURS",
-    "telegramTitle": "Communauté Telegram",
-    "telegramBody": "Rejoignez les fondateurs et échangez avec la communauté Africa Founders Factory.",
-    "telegramCta": "Rejoindre la communauté Telegram"
-  },
-  "newsletterPages": {
-    "confirm": {
-      "eyebrow": "NEWSLETTER AFF",
-      "successTitle": "Votre inscription est confirmée",
-      "successBody": "Merci d'avoir confirmé votre adresse email. Vous recevrez nos prochaines analyses et ressources pratiques.",
-      "invalidTitle": "Lien de confirmation invalide ou déjà utilisé",
-      "invalidBody": "Ce lien n'est plus actif. Si besoin, vous pouvez renouveler votre inscription depuis le bas de page.",
-      "backCta": "Découvrir les ressources AFF"
-    },
-    "unsubscribe": {
-      "eyebrow": "GESTION D'ABONNEMENT",
-      "title": "Se désinscrire de la Newsletter AFF",
-      "body": "Confirmez votre adresse email ci-dessous pour ne plus recevoir nos envois éditoriaux.",
-      "doneTitle": "Désinscription prise en compte",
-      "doneBody": "Votre demande de désinscription a bien été enregistrée. Vous ne recevrez plus la Newsletter AFF.",
-      "emailLabel": "Adresse email à désinscrire",
-      "submitCta": "Confirmer la désinscription",
-      "submitting": "Traitement...",
-      "errorInvalidEmail": "Merci de saisir une adresse email valide.",
-      "errorRateLimited": "Trop de tentatives. Merci de patienter quelques minutes.",
-      "backHome": "Retour à l'accueil"
-    }
-  },
   "authPages": {
     "forgotTitle": "Mot de passe oublié",
-    "forgotSubtitle": "Indiquez votre adresse email pour recevoir un lien de réinitialisation.",
+    "forgotSubtitle": "Donne ton adresse email pour recevoir un lien de réinitialisation.",
     "forgotEmailLabel": "Adresse email",
     "forgotSubmit": "Envoyer le lien de réinitialisation",
     "forgotSubmitting": "Envoi en cours...",
@@ -4165,7 +3134,7 @@
     "resetNewPassword": "Nouveau mot de passe",
     "resetSubmit": "Mettre à jour le mot de passe",
     "resetSubmitting": "Mise à jour...",
-    "resetInvalidToken": "Ce lien de réinitialisation est invalide ou expiré. Merci d'effectuer une nouvelle demande.",
+    "resetInvalidToken": "Ce lien de réinitialisation n'est pas valide ou a expiré. Fais une nouvelle demande.",
     "resetGenericError": "Une erreur est survenue lors de la mise à jour."
   },
   "cookies": {
@@ -4186,9 +3155,22 @@
         "body": "Ces cookies étant exclusivement techniques et strictement nécessaires à la fourniture du service expressément demandé (choix de langue et connexion sécurisée), ils ne requièrent pas de bandeau d'acceptation publicitaire. Si des outils de mesure d'audience non essentiels devaient être ajoutés ultérieurement, votre consentement préalable explicite serait recueilli avant tout dépôt. Vous pouvez à tout moment supprimer ces cookies dans les paramètres de votre navigateur."
       },
       {
-        "title": "4. Liens externes (WhatsApp et Telegram)",
-        "body": "Lorsque vous cliquez volontairement sur un bouton ouvrant WhatsApp (wa.me) ou la communauté Telegram (t.me), vous quittez le domaine AfricaFoundersFactory.com pour rejoindre le service tiers choisi, lequel applique alors sa propre politique de cookies. Aucun widget espion de ces plateformes n'est chargé automatiquement sur nos pages."
+        "title": "4. Liens externes",
+        "body": "Lorsque vous cliquez sur un lien vers WhatsApp (wa.me), un article de presse ou le site d'une organisation partenaire, vous quittez AfricaFoundersFactory.com pour rejoindre un service tiers, qui applique alors sa propre politique de cookies. Aucun contenu de ces services n'est chargé automatiquement sur nos pages."
       }
     ]
+  },
+  "site": {
+    "sections": "Sections",
+    "programme": "Programme",
+    "coach": "Coach",
+    "secret": "Confidentialité",
+    "prix": "Prix",
+    "questions": "Questions",
+    "score": "Faire mon score",
+    "privacy": "Données personnelles",
+    "terms": "Conditions",
+    "cookies": "Cookies",
+    "signIn": "Connexion"
   }
 }

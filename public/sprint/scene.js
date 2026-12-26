@@ -169,15 +169,20 @@ const FILMS=(()=>{
   ];
 })();
 
-// Le drone qui apporte la fiche du visiteur à côté de la photo. Cadre 460 x 560.
+// À côté de la photo : le fondateur pose sa question, Marouane réfléchit, puis répond. Cadre 460 x 560.
+// Volontairement sans texte et sans nom de projet : les projets sont confidentiels.
 function portrait(svg){
-  const N='#3A0620',M='#BFEBD0',MO='#8FD0AB',G='#FFC53D',R='#F4B6C8',A=(e,k,v)=>e.setAttribute(k,v),F='M-52,56a9,9 0 0 1 9,-9H34L52,65V166a9,9 0 0 1 -9,9H-43a9,9 0 0 1 -9,-9Z';
-  svg.innerHTML=`<g data-drone><g data-corde><path d="M0,12V47" stroke="${R}" stroke-width="3"/><path d="${F}" fill="${G}" stroke="${N}" stroke-width="3.5"/><path d="M34,47V58a7,7 0 0 0 7,7H52Z" fill="${N}" opacity=".25"/><text data-nom x="-40" y="88" style="font:800 16.5px var(--texte);fill:${N}">Ton projet</text>${[66,50,72].map((w,i)=>`<rect x="-40" y="${103+i*16}" width="${w}" height="8" rx="4" fill="${N}" opacity=".8"/>`).join('')}</g>
-      <path d="M-54,-6H54" stroke="${M}" stroke-width="7" stroke-linecap="round"/><rect x="-32" y="-13" width="64" height="25" rx="11" fill="${M}"/><path d="M8,-13H21a11,11 0 0 1 11,11V1a11,11 0 0 1 -11,11H8Z" fill="${MO}"/><circle cy="3" r="7" fill="${N}"/><circle cy="3" r="2.6" fill="${G}"/><path d="M-24,12l-7,12M24,12l7,12" stroke="${MO}" stroke-width="4" stroke-linecap="round"/>
-      ${[-54,54].map(x=>`<rect x="${x-5}" y="-20" width="10" height="17" rx="4" fill="${MO}"/><g transform="translate(${x},-22)"><ellipse data-helice rx="33" ry="3.6" fill="#fff"/></g>`).join('')}</g>`;
-  const drone=svg.querySelector('[data-drone]'),corde=svg.querySelector('[data-corde]'),helices=[...svg.querySelectorAll('[data-helice]')],nom=svg.querySelector('[data-nom]');
-  return {nommer(v){nom.textContent=v||'Ton projet';nom.style.fontSize='';const l=nom.getComputedTextLength();if(l>80)nom.style.fontSize=Math.max(9,16.5*80/l)+'px'},
-    // il arrive par la droite, freine, puis reste en vol stationnaire ; la fiche balance avec un temps de retard
-    image(t){const r=(1-Math.min(1,t/1.7))**3,b=t<1.1?0:13*Math.exp(-1.5*(t-1.1))*Math.sin(5.2*(t-1.1)),a=t*.8,x=374+11*Math.sin(a)+150*r,y=72+6*Math.sin(t*1.7)-120*r,p=4*Math.cos(a)-15*r;
-      A(drone,'opacity',Math.min(1,t*4).toFixed(2));A(drone,'transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${p.toFixed(2)})`);A(corde,'transform',`rotate(${(-p*.5-4*Math.cos(a-.55)+1.2*Math.sin(t*2.6)+16*r-b).toFixed(2)})`);helices.forEach((h,i)=>A(h,'transform',`scale(${(.25+.75*Math.abs(Math.sin(t*23+i))).toFixed(2)},1)`))}};
+  const N='#3A0620',M='#BFEBD0',R='#8E0F3F',C=6.6,A=(e,k,v)=>e.setAttribute(k,v);
+  svg.innerHTML=`<g data-q><path d="M-40,-36H40a20,20 0 0 1 20,20V16a20,20 0 0 1 -20,20H36L52,56L10,36H-40a20,20 0 0 1 -20,-20V-16a20,20 0 0 1 20,-20Z" fill="${M}" stroke="${N}" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M-13,-10a13,13 0 1 1 20,11c-5,3.500 -7,5.500 -7,10" fill="none" stroke="${N}" stroke-width="7" stroke-linecap="round"/><circle cy="22" r="4.600" fill="${N}"/></g>
+    <g data-r><path d="M-44,-36H44a20,20 0 0 1 20,20V16a20,20 0 0 1 -20,20H-12L-58,58L-44,36a20,20 0 0 1 -20,-20V-16a20,20 0 0 1 20,-20Z" fill="#fff" stroke="${N}" stroke-width="3.5" stroke-linejoin="round"/>
+      ${[-24,0,24].map(x=>`<circle data-point cx="${x}" r="7" fill="${R}"/>`).join('')}<path data-ok d="M-24,1L-7,18L25,-16" fill="none" stroke="${R}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100 200"/></g>`;
+  const q=svg.querySelector('[data-q]'),r=svg.querySelector('[data-r]'),ok=svg.querySelector('[data-ok]'),points=[...svg.querySelectorAll('[data-point]')];
+  const b01=x=>Math.max(0,Math.min(1,x)),sort=u=>1-b01((u-C+.45)/.3)**2;
+  const surgir=x=>x<=0?0:x>=.55?1:1-Math.exp(-7*x)*Math.cos(9.500*x); // dépasse un peu, puis se pose
+  const poser=(g,x,y,k)=>{A(g,'transform',`translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${Math.max(0,k).toFixed(3)})`);A(g,'visibility',k>.01?'visible':'hidden')};
+  return {image(t){const u=t%C,rep=b01((u-3.1)/.4);
+    poser(q,376,64+3*Math.sin(t*1.5),surgir(u-.3)*sort(u));poser(r,374,176+3*Math.sin(t*1.5+1.3),surgir(u-1.4)*sort(u)*(1+.07*Math.sin(Math.PI*b01((u-3.1)/.35))));
+    points.forEach((p,i)=>{A(p,'cy',(-9*Math.max(0,Math.sin((u-1.8)*6.200-i*.8))).toFixed(1));A(p,'r',(7*(1-b01((u-2.900)/.2))).toFixed(1))});
+    A(ok,'stroke-dashoffset',(100*(1-rep)).toFixed(1));A(ok,'visibility',rep>0?'visible':'hidden')}};
 }

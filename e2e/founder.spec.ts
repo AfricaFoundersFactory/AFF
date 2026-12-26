@@ -2,8 +2,7 @@ import { test, expect } from "@playwright/test";
 import { createTestAccount, signIn } from "./helpers";
 
 /**
- * Founder critical path (mission §30): login -> onboarding/AFF Score ->
- * next step -> save -> Mentor -> booking.
+ * Founder critical path (mission §30): login -> onboarding/AFF Score.
  *
  * "Signup" here means account creation via the API (see helpers.ts) since
  * there is no public self-serve signup form in this phase — a real,
@@ -17,7 +16,7 @@ test.describe("Founder critical path", () => {
     await createTestAccount(baseURL!, email, password);
   });
 
-  test("login, dashboard, AFF Score, roadmap and Mentor are all reachable", async ({ page }) => {
+  test("login, dashboard and AFF Score are reachable", async ({ page }) => {
     await signIn(page, email, password);
 
     // On mobile the sidebar nav is collapsed behind a hamburger (mission
@@ -33,18 +32,5 @@ test.describe("Founder critical path", () => {
     // AFF Score detail / assessment flow
     await page.goto("/fr/dashboard/readiness");
     await expect(page.locator("body")).toBeVisible();
-
-    // AFF Mentor is reachable from the dashboard — mission's "accès discret
-    // à tout moment" requirement. The page's own h1/catalog content (not
-    // the site nav, which is collapsed behind a hamburger on mobile).
-    await page.goto("/fr/mentor");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  });
-
-  test("legacy mentor booking URL redirects cleanly to the 6-offer catalog", async ({ page }) => {
-    await signIn(page, email, password);
-    await page.goto("/fr/mentor/book/AFF_DIAGNOSTIC");
-    await expect(page).toHaveURL(/\/fr\/mentor/);
-    await expect(page.getByText("AFF Diagnostic")).toBeVisible();
   });
 });

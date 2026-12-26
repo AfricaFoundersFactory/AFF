@@ -7,8 +7,8 @@ import type { SprintPaymentMethod } from "@/db/schema";
  * public/sprint/index.html. Registrations of past cohorts stay in the database.
  */
 
-/** Public address of the page. Served from public/sprint by a rewrite in next.config.ts. */
-export const SPRINT_PAGE_PATH = "/fr/sprint";
+/** The Sprint page is the home page. Served from public/sprint by a rewrite in next.config.ts. */
+export const SPRINT_PAGE_PATH = "/fr";
 
 export const SPRINT_COHORT = {
   code: "01",

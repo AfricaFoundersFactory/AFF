@@ -1,6 +1,6 @@
 # Sprint AFF : inscription et paiement
 
-Coaching en groupe, vendu sur `/fr/sprint` : quatre semaines, dix projets au maximum, une promo
+Coaching en groupe, vendu sur la page d'accueil (`/fr`) : quatre semaines, dix projets au maximum, une promo
 par mois, 50 000 F CFA par personne, en direct sur Google Meet.
 Promo 01 : du lundi 1er au dimanche 28 février 2027, séances à 21 h GMT.
 
@@ -22,6 +22,12 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 
 ## 2. Décisions du propriétaire, à respecter
 
+- Le Sprint est le site (26 décembre 2026). L'ancien site public est retiré, ses adresses renvoient à l'accueil.
+  Seuls restent le dashboard, l'admin, la connexion et les pages légales, dans le nouveau design.
+- L'accueil reprend l'artefact validé au pixel près, prix compris. Toute modification visible se valide avec lui.
+- Une page pour les autres services et leurs prix viendra ensuite. L'accueil compare avec 275 000 F et cite une
+  séance individuelle à 20 000 F : cette page devra dire la même chose. L'ancien catalogue de `lib/mentor/catalog.ts`
+  n'est plus affiché et ne fait plus foi.
 - Trois moyens de paiement seulement : Wave, Orange Money, Moov Money. Ni carte, ni MTN, ni agrégateur.
 - Le paiement se fait en une fois, avant le départ. Pas d'acompte, pas de séance d'essai remboursée.
 - Moins de six inscrits : la date est décalée et le remboursement est possible.
@@ -29,8 +35,10 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - Pas de pitch public, pas de jury. Tout se passe sur Google Meet, avec le groupe.
 - Les projets sont confidentiels. Aucun nom de projet inscrit n'apparaît sur le site sans accord écrit.
 - Ton ferme et simple, tutoiement. On ne supplie pas, on n'invente ni témoignage, ni chiffre, ni urgence.
+- À côté de la photo du coach : ni drone, ni nom de projet. L'animation montre une question et sa réponse.
 - Les personnages dessinés sont toujours mélangés, dans chaque scène et chaque rôle.
-- Pas de logo TikTok, Airbus, GIZ ou média redessiné : un lien vers la source suffit.
+- Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
+- Pas de logo TikTok, Airbus, GIZ, Solana ou média redessiné : un lien vers la source suffit.
 - Pas de tiret cadratin dans les textes affichés (`lib/no-em-dash.test.ts`).
 
 ## 3. À ne jamais mettre dans ce dépôt
@@ -52,15 +60,16 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 | API de la page | `app/api/sprint/` |
 | E-mails : code, devis, place confirmée | `lib/email/sprint-templates.ts` |
 | Page du propriétaire | `app/[locale]/admin/sprint/`, `lib/actions/sprint-admin.ts` |
-| Entrées depuis le site | `components/home/SprintBand.tsx`, `components/layout/Header.tsx` |
+| Connexion, pages légales, 404 dans le même design | `components/site/` |
+| Anciennes adresses | `redirects` dans `next.config.ts` |
 
-La page est en français seulement : `/en/sprint` y renvoie. `lib/sprint/page.test.ts` vérifie que la page
+La page est en français seulement : `/en` y renvoie. `lib/sprint/page.test.ts` vérifie que la page
 affiche les mêmes prix, dates et moyens de paiement que le serveur.
 
 ## 5. Mise en ligne
 
-Cette branche part de `feat/aff-r04-public-preprod`. La mettre en ligne met aussi r04 en ligne
-(catalogue à six offres, WhatsApp, newsletter, textes légaux).
+Cette branche remplace tout l'ancien site public. L'ancienne version reste sur `feat/aff-r03-commercial-redesign`
+et `feat/aff-r04-public-preprod` : ne pas les supprimer, elles servent de retour arrière.
 
 1. Sauvegarder la base (voir `AFF_R03_DB_OPERATIONS.md`).
 2. Variables dans Coolify :
@@ -124,8 +133,7 @@ En production, elle ne le renvoie jamais.
 1. Changer `SPRINT_COHORT` dans `lib/sprint/config.ts` (code `02`, dates, prochain départ).
 2. Changer les dates et le nom de la promo dans `public/sprint/index.html` et `public/sprint/app.js`.
 3. Changer `AFF-01` en `AFF-02` dans le message d'accueil WhatsApp.
-4. Changer les dates de `home.sprint` dans `messages/fr.json` et `messages/en.json`.
-5. `pnpm test` : les écarts entre la page et le serveur font échouer `lib/sprint/page.test.ts`.
+4. `pnpm test` : les écarts entre la page et le serveur font échouer `lib/sprint/page.test.ts`.
 
 Les inscriptions des promos passées restent en base.
 

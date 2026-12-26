@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { Link } from "@/i18n/navigation";
 import { SignInForm } from "@/components/auth/SignInForm";
+import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 
 export async function generateMetadata({
   params,
@@ -23,7 +23,6 @@ export default async function SignInPage({
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("signIn");
-  const tc = await getTranslations("common");
 
   return (
     <div className="flex flex-1 items-center justify-center px-6 py-16 sm:py-24">
@@ -48,9 +47,10 @@ export default async function SignInPage({
 
         <p className="mt-7 text-center text-sm text-aff-muted">
           {t("noAccount")}{" "}
-          <Link href="/join" className="no-underline">
-            {tc("joinCta")}
-          </Link>
+          {/* Plain <a>: the home page is served outside the app router. */}
+          <a href={`${SPRINT_PAGE_PATH}#prix`} className="font-bold text-aff-accent">
+            {t("joinSprint")}
+          </a>
         </p>
       </div>
     </div>

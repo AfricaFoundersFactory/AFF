@@ -135,7 +135,7 @@ Overall average: **60-90% token reduction** on common development operations.
 - `rtk` is only installed on the owner's machine. In a cloud session, run the same commands without the prefix.
 - The site is live and deployed by Coolify. Work on a branch, never directly on `main`.
 - This repository is public: no phone number, deposit number, key, or participant data in it.
-- Sprint AFF (group coaching, `/fr/sprint`, payment vouchers, `/admin/sprint`): read `AFF_SPRINT.md` first. It holds the owner's decisions, the wording rules, and the plan to adapt the existing founder dashboard. The dashboard is adapted, not rebuilt.
+- The public site is one page, `/fr` (Sprint AFF, group coaching), served from `public/sprint`, plus payment vouchers and `/admin/sprint`: read `AFF_SPRINT.md` first. It holds the owner's decisions, the wording rules, and the plan to adapt the existing founder dashboard. The dashboard is adapted, not rebuilt.
 
 ## Next.js agent rules
 

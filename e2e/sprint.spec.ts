@@ -38,7 +38,7 @@ test("a visitor scores a project, validates an e-mail and gets a WhatsApp vouche
   page.on("pageerror", (error) => errors.push(error.message));
   const email = uniqueEmail();
 
-  await page.goto("/fr/sprint");
+  await page.goto("/fr");
   await page.locator("#nom-projet").fill("Djassa");
   await page.locator("#f-depart button").click();
   for (let question = 0; question < 7; question += 1) {
@@ -83,27 +83,35 @@ test("a visitor scores a project, validates an e-mail and gets a WhatsApp vouche
   expect(errors).toEqual([]);
 });
 
-test("the home page and the menu lead to the Sprint, even once the page is scrolled", async ({ page }) => {
-  await page.goto("/fr");
-  await page.getByRole("link", { name: "Découvrir le Sprint" }).click();
-  await expect(page).toHaveURL(/\/fr\/sprint$/);
+test("the old site is gone: every former address leads to the new home page", async ({ page }) => {
+  for (const path of ["/en", "/fr/sprint", "/fr/about", "/en/score", "/fr/resources", "/fr/join", "/fr/newsletter/confirm"]) {
+    await page.goto(path);
+    expect(new URL(page.url()).pathname, path).toBe("/fr");
+  }
+  await page.goto("/fr/mentor/book/AFF_DIAGNOSTIC");
+  await expect(page).toHaveURL(/\/fr#prix$/);
+  await expect(page.locator("#prix h2")).toBeInViewport();
+});
 
-  await page.goto("/fr");
-  await page.evaluate(() => window.scrollTo(0, 900));
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(12);
-  const menu = page.getByRole("button", { name: "Open menu" });
-  if (await menu.isVisible()) await menu.click();
-  await page.getByRole("navigation").getByRole("link", { name: "Sprint AFF", exact: true }).first().click();
-  await expect(page).toHaveURL(/\/fr\/sprint$/);
-  await expect(page.locator("h1")).toBeVisible();
+test("sign-in, legal pages and 404 share the look of the home page", async ({ page }) => {
+  for (const path of ["/fr/sign-in", "/fr/forgot-password", "/fr/terms", "/fr/privacy", "/fr/cookies", "/en/terms", "/fr/nimporte"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(path.endsWith("nimporte") ? 404 : 200);
+    await expect(page.locator(".site .barre")).toHaveCSS("background-color", "rgb(142, 15, 63)");
+    expect(await page.locator("body").innerText(), path).not.toMatch(/Decision Room|Expert Pack|Pitch Live|Newsletter AFF|\u2014/);
+    await noOverflow(page);
+  }
+  await page.goto("/fr/terms");
+  await page.locator(".pied .logo").click();
+  await expect(page.locator("#nom-projet")).toBeVisible();
 });
 
 test("the page only offers Wave, Orange Money and Moov Money, and never shows a deposit number", async ({ page }) => {
-  await page.goto("/fr/sprint");
+  await page.goto("/fr");
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/MTN|carte bancaire|maquette|\u2014/i);
   const sources = await Promise.all(
-    ["/sprint/app.js", "/sprint/scene.js", "/fr/sprint"].map(async (path) => (await page.request.get(path)).text()),
+    ["/sprint/app.js", "/sprint/scene.js", "/fr"].map(async (path) => (await page.request.get(path)).text()),
   );
   for (const source of sources) expect(source).not.toMatch(/\+?225[\s.]*0[157][\s.]*\d{2}[\s.]*[1-9]/);
   await noOverflow(page);

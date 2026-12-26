@@ -6,15 +6,22 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Sprint AFF: hand-built page in public/sprint, French only. See AFF_SPRINT.md.
+  // The home page is the hand-built Sprint page in public/sprint, French only. See AFF_SPRINT.md.
   async rewrites() {
-    return [{ source: "/fr/sprint", destination: "/sprint/index.html" }];
+    return [{ source: "/fr", destination: "/sprint/index.html" }];
   },
+  // Not permanent: some of these addresses may come back (a page for the other services is planned).
   async redirects() {
+    const home = (source: string, destination = "/fr") => ({ source, destination, permanent: false });
     return [
-      { source: "/en/sprint", destination: "/fr/sprint", permanent: false },
-      { source: "/sprint", destination: "/fr/sprint", permanent: false },
-      { source: "/sprint/index.html", destination: "/fr/sprint", permanent: false },
+      home("/en"),
+      home("/sprint"),
+      home("/sprint/index.html"),
+      home("/:locale(fr|en)/sprint"),
+      home("/:locale(fr|en)/mentor/:path*", "/fr#prix"),
+      home(
+        "/:locale(fr|en)/:page(about|apply-to-pitch|community|founders|join|mission|newsletter|pitch-live|resources|score)/:path*",
+      ),
     ];
   },
   async headers() {
