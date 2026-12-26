@@ -14,6 +14,8 @@ import {
   type TodayQueueItem,
 } from "@/lib/services/admin";
 import { Link } from "@/i18n/navigation";
+import { SPRINT_COHORT } from "@/lib/sprint/config";
+import { getSprintOverview } from "@/lib/sprint/service";
 
 /**
  * Real console content (mission §20/§5): opens on "À traiter aujourd'hui",
@@ -42,7 +44,9 @@ export default async function AdminHomePage({
     notFound();
   }
 
-  const [queue, kpis, funnel, activity, candidates] = await Promise.all([
+  const [sprint, queue, kpis, funnel, activity, candidates] = await Promise.all([
+    // Null when the Sprint table is missing (migration 0002 not applied yet): the rest of the console must still open.
+    getSprintOverview().catch(() => null),
     getTodayQueue(),
     getAdminKpis(),
     getFunnel(),
@@ -54,12 +58,41 @@ export default async function AdminHomePage({
     <div className="mx-auto max-w-5xl px-6 py-12 sm:px-10">
       <h1 className="mb-8 font-heading text-2xl font-semibold text-aff-text">Console Super Admin</h1>
 
+      <SprintSection sprint={sprint} />
       <TodaySection queue={queue} />
-      <KpiSection kpis={kpis} />
+      <KpiSection
+        // Sprint deposits are confirmed by hand and live outside the payment table.
+        kpis={{ ...kpis, totalRevenueXof: kpis.totalRevenueXof + (sprint?.revenueXof ?? 0) }}
+      />
       <FunnelSection funnel={funnel} />
       <ActivitySection activity={activity} />
       <CandidatesSection candidates={candidates} />
     </div>
+  );
+}
+
+function SprintSection({ sprint }: { sprint: Awaited<ReturnType<typeof getSprintOverview>> | null }) {
+  const { awaiting, paid } = sprint ?? { awaiting: 0, paid: 0 };
+  return (
+    <section className="mb-10">
+      <Link href="/admin/sprint" className="block no-underline">
+        <Card padding="sm" className="flex flex-wrap items-center justify-between gap-4 transition hover:border-aff-accent/40">
+          <div>
+            <p className="font-semibold text-aff-text">Sprint AFF, {SPRINT_COHORT.name}</p>
+            <p className="text-sm text-aff-muted">
+              {sprint
+                ? `${paid} ${paid > 1 ? "places payées" : "place payée"} sur ${SPRINT_COHORT.places}`
+                : "Les inscriptions ne sont pas lisibles. Ouvre cette page pour voir quoi faire."}
+            </p>
+          </div>
+          {sprint && (
+            <StatusPill tone={awaiting ? "highlight" : "neutral"}>
+              {awaiting ? `${awaiting} ${awaiting > 1 ? "paiements" : "paiement"} à vérifier` : "Aucun paiement à vérifier"}
+            </StatusPill>
+          )}
+        </Card>
+      </Link>
+    </section>
   );
 }
 

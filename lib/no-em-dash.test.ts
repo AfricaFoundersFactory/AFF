@@ -11,7 +11,9 @@ const GUARDED_PATHS = [
   "app/[locale]/not-found.tsx",
   "app/not-found.tsx",
   "app/[locale]/(public)",
+  "app/[locale]/admin/sprint",
   "app/api",
+  "components/admin",
   "components/auth",
   "components/community",
   "components/forms",
@@ -25,8 +27,11 @@ const GUARDED_PATHS = [
   "lib/mentor",
   "lib/resources/public-library.ts",
   "lib/email/templates.ts",
+  "lib/email/sprint-templates.ts",
+  "lib/sprint",
   "lib/actions/contact.ts",
   "lib/actions/newsletter.ts",
+  "lib/actions/sprint-admin.ts",
 ];
 
 const FORBIDDEN_PATTERNS = [
