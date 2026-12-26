@@ -3,6 +3,8 @@ export interface SendEmailArgs {
   subject: string;
   html: string;
   text: string;
+  /** Where a human answer should go when the sender is a no-reply address. */
+  replyTo?: string;
 }
 
 export interface EmailGateway {

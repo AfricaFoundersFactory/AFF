@@ -22,6 +22,7 @@ const EXPECTED_TABLES = [
   "payment",
   "public_submission",
   "session",
+  "sprint_registration",
   "startup",
   "startup_membership",
   "user",

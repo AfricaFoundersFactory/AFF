@@ -28,6 +28,7 @@ export const resendGateway: EmailGateway = {
           subject: args.subject,
           html: args.html,
           text: args.text,
+          ...(args.replyTo ? { reply_to: args.replyTo } : {}),
         }),
       });
 

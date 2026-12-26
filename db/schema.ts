@@ -4,7 +4,9 @@ import {
   timestamp,
   boolean,
   numeric,
+  integer,
   jsonb,
+  index,
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
@@ -282,3 +284,68 @@ export const publicSubmission = pgTable("public_submission", {
   emailDelivered: boolean("email_delivered").notNull().default(false),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
+
+/**
+ * Sprint AFF registrations: group coaching, one cohort of ten per month.
+ *
+ * email_pending -> email_verified -> awaiting_payment -> paid (or canceled)
+ *
+ * There is no payment aggregator: the visitor gets a unique voucher, sends it
+ * on WhatsApp, makes a Mobile Money deposit, and a super_admin confirms the
+ * deposit from /admin/sprint. Deposit numbers are never stored in this table
+ * nor in the repository: they only live in the owner's WhatsApp messages.
+ */
+export const sprintStatusEnum = [
+  "email_pending",
+  "email_verified",
+  "awaiting_payment",
+  "paid",
+  "canceled",
+] as const;
+export type SprintStatus = (typeof sprintStatusEnum)[number];
+
+export const sprintPaymentMethodEnum = ["wave", "orange_money", "moov_money"] as const;
+export type SprintPaymentMethod = (typeof sprintPaymentMethodEnum)[number];
+
+export const sprintRegistration = pgTable(
+  "sprint_registration",
+  {
+    id: text("id").primaryKey(),
+    /** sha256 of the httpOnly cookie that lets this browser resume its own registration. */
+    accessTokenHash: text("access_token_hash").notNull(),
+    cohort: text("cohort").notNull(),
+    status: text("status", { enum: sprintStatusEnum }).notNull().default("email_pending"),
+    firstName: text("first_name").notNull(),
+    lastName: text("last_name").notNull(),
+    country: text("country").notNull(),
+    phone: text("phone").notNull(), // E.164, e.g. +2250700000000
+    email: text("email").notNull(),
+    projectName: text("project_name"),
+    scoreAnswers: jsonb("score_answers"),
+    emailCodeHash: text("email_code_hash"),
+    emailCodeExpiresAt: timestamp("email_code_expires_at"),
+    emailCodeAttempts: integer("email_code_attempts").notNull().default(0),
+    emailCodeSends: integer("email_code_sends").notNull().default(0),
+    emailCodeSentAt: timestamp("email_code_sent_at"),
+    emailVerifiedAt: timestamp("email_verified_at"),
+    amountXof: integer("amount_xof").notNull(),
+    paymentMethod: text("payment_method", { enum: sprintPaymentMethodEnum }),
+    voucherCode: text("voucher_code"),
+    voucherIssuedAt: timestamp("voucher_issued_at"),
+    voucherExpiresAt: timestamp("voucher_expires_at"),
+    quoteEmailSent: boolean("quote_email_sent").notNull().default(false),
+    ownerNotified: boolean("owner_notified").notNull().default(false),
+    paidAt: timestamp("paid_at"),
+    paidConfirmedBy: text("paid_confirmed_by"),
+    confirmationEmailSent: boolean("confirmation_email_sent").notNull().default(false),
+    canceledAt: timestamp("canceled_at"),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("sprint_registration_token_unique").on(table.accessTokenHash),
+    uniqueIndex("sprint_registration_voucher_unique").on(table.voucherCode),
+    index("sprint_registration_cohort_status").on(table.cohort, table.status),
+    index("sprint_registration_email").on(table.email),
+  ],
+);

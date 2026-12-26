@@ -1,11 +1,17 @@
 import { getEmailGateway, isEmailConfigured } from "./gateway";
 import * as templates from "./templates";
+import * as sprintTemplates from "./sprint-templates";
+import { getPublicContactEmail } from "@/lib/mentor/whatsapp";
 
 type Locale = "fr" | "en";
 
-async function dispatch(to: string, rendered: { subject: string; html: string; text: string }) {
+async function dispatch(
+  to: string,
+  rendered: { subject: string; html: string; text: string },
+  replyTo?: string,
+) {
   const gateway = await getEmailGateway();
-  return gateway.send({ to, ...rendered });
+  return gateway.send({ to, ...rendered, ...(replyTo ? { replyTo } : {}) });
 }
 
 export async function sendSignupConfirmationEmail(to: string, locale: Locale, firstName: string) {
@@ -59,9 +65,9 @@ export async function sendNewsletterConfirmationEmail(
 export async function sendAdminAlertEmail(
   to: string,
   locale: Locale,
-  args: { title: string; detail: string },
+  args: { title: string; detail: string; replyTo?: string },
 ) {
-  return dispatch(to, templates.adminAlertTemplate(locale, args));
+  return dispatch(to, templates.adminAlertTemplate(locale, args), args.replyTo);
 }
 
 /**
@@ -77,6 +83,7 @@ export function getAdminNotificationEmail(): string | null {
 export async function sendAdminNotificationEmail(args: {
   title: string;
   detail: string;
+  replyTo?: string;
 }) {
   const to = getAdminNotificationEmail();
 
@@ -91,4 +98,17 @@ export async function sendAdminNotificationEmail(args: {
   }
 
   return sendAdminAlertEmail(to, "fr", args);
+}
+
+/** Sprint AFF e-mails: French only, answers go to the public contact address. */
+export async function sendSprintEmailCode(to: string, args: sprintTemplates.SprintEmailCodeArgs) {
+  return dispatch(to, sprintTemplates.sprintEmailCodeTemplate(args), getPublicContactEmail());
+}
+
+export async function sendSprintQuote(to: string, args: sprintTemplates.SprintQuoteArgs) {
+  return dispatch(to, sprintTemplates.sprintQuoteTemplate(args), getPublicContactEmail());
+}
+
+export async function sendSprintPlaceConfirmed(to: string, args: sprintTemplates.SprintPlaceConfirmedArgs) {
+  return dispatch(to, sprintTemplates.sprintPlaceConfirmedTemplate(args), getPublicContactEmail());
 }
