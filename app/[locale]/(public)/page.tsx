@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { HeroSection } from "@/components/home/HeroSection";
+import { SprintBand } from "@/components/home/SprintBand";
 import { HowItWorksSection } from "@/components/home/HowItWorksSection";
 import { ScoreTeaserSection } from "@/components/home/ScoreTeaserSection";
 import { CoachingDoorsSection } from "@/components/home/CoachingDoorsSection";
@@ -45,6 +46,7 @@ export default async function HomePage({
   return (
     <>
       <HeroSection />
+      <SprintBand />
       <HowItWorksSection />
       <ScoreTeaserSection />
       <CoachingDoorsSection />

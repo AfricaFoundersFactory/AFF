@@ -8,7 +8,8 @@
     "about": "À propos",
     "signIn": "Connexion",
     "score": "AFF Score",
-    "mentor": "AFF Mentor"
+    "mentor": "AFF Mentor",
+    "sprint": "Sprint AFF"
   },
   "common": {
     "joinCta": "Rejoindre la communauté",
@@ -469,6 +470,12 @@
       "name": "Marouane Jebbar",
       "role": "Fondateur d'Africa Founders Factory & Dirigeant de CI Drone & Robotics",
       "bio": "Entrepreneur technologique et auteur de l'ouvrage « Bâtir une Startup Tech en Afrique », avec un parcours en Business Intelligence à Genève, en développement de partenariats B2B et institutionnels, en programmes internationaux (lauréat Top 10 Africa4Future Airbus/GIZ, récipiendaire Solana Foundation) et en innovation en Côte d'Ivoire. Il accompagne les fondateurs sur la stratégie produit, le modèle économique, la structuration et la préparation aux partenaires."
+    },
+    "sprint": {
+      "title": "Sprint AFF : dix projets, quatre semaines",
+      "body": "Du 1er au 28 février 2027, dix fondateurs avancent avec Marouane Jebbar, en direct sur Google Meet : trouver ses clients, fixer son prix, vendre et défendre son projet. 50 000 FCFA, en une fois.",
+      "cta": "Découvrir le Sprint",
+      "photoAlt": "Marouane Jebbar"
     }
   },
   "readinessStages": [
@@ -742,7 +749,7 @@
       {
         "anchor": "data-collected",
         "title": "2. Catégories de données collectées",
-        "body": "Selon votre utilisation du site, nous collectons uniquement les données strictement nécessaires : (a) données d'identification et de contact (nom, prénom, adresse email, organisation, pays) via les formulaires de contact, de candidature communautaire ou Pitch Live ; (b) données d'abonnement à la Newsletter AFF (adresse email, langue préférée, preuve d'horodatage du consentement, statut d'abonnement) ; (c) données de compte et de diagnostic dans l'espace fondateur (profil projet, réponses AFF Score, feuille de route) ; (d) informations transmises volontairement lors d'une demande de réservation d'accompagnement ; (e) journaux techniques minimaux de sécurité (empreinte hachée d'adresse IP pour la limitation d'abus, horodatage et statut technique)."
+        "body": "Selon votre utilisation du site, nous collectons uniquement les données strictement nécessaires : (a) données d'identification et de contact (nom, prénom, adresse email, organisation, pays) via les formulaires de contact, de candidature communautaire ou Pitch Live ; (b) données d'abonnement à la Newsletter AFF (adresse email, langue préférée, preuve d'horodatage du consentement, statut d'abonnement) ; (c) données de compte et de diagnostic dans l'espace fondateur (profil projet, réponses AFF Score, feuille de route) ; (d) informations transmises volontairement lors d'une demande de réservation d'accompagnement et, pour le Sprint AFF, nom, prénom, numéro de téléphone, adresse email vérifiée, nom du projet, réponses au score, moyen de paiement choisi et code de paiement ; (e) journaux techniques minimaux de sécurité (empreinte hachée d'adresse IP pour la limitation d'abus, horodatage et statut technique)."
       },
       {
         "anchor": "purposes-legal-bases",
@@ -757,7 +764,7 @@
       {
         "anchor": "whatsapp-bookings",
         "title": "5. Demandes de réservation via WhatsApp ou email",
-        "body": "Pour réserver une offre commerciale (AFF Diagnostic, AFF Decision Room, AFF Business Model Sprint, AFF Executive Advisor ou AFF Expert Pack), vous pouvez initier une conversation sur WhatsApp ou utiliser notre formulaire de contact par email. Lorsque vous choisissez WhatsApp, l'ouverture de l'application repose sur une action volontaire de votre part et l'échange transite par l'infrastructure de WhatsApp LLC (groupe Meta), soumise à ses propres conditions et règles de confidentialité. Les informations échangées sont utilisées par AFF exclusivement pour qualifier votre besoin, convenir d'un créneau, coordonner le règlement et préparer votre séance. Si vous ne souhaitez pas utiliser WhatsApp, le formulaire de contact et l'adresse email officielle constituent une voie alternative complète."
+        "body": "Pour réserver une offre commerciale (AFF Diagnostic, AFF Decision Room, AFF Business Model Sprint, AFF Executive Advisor, AFF Expert Pack ou Sprint AFF), vous pouvez initier une conversation sur WhatsApp ou utiliser notre formulaire de contact par email. Lorsque vous choisissez WhatsApp, l'ouverture de l'application repose sur une action volontaire de votre part et l'échange transite par l'infrastructure de WhatsApp LLC (groupe Meta), soumise à ses propres conditions et règles de confidentialité. Les informations échangées sont utilisées par AFF exclusivement pour qualifier votre besoin, convenir d'un créneau, coordonner le règlement et préparer votre séance. Si vous ne souhaitez pas utiliser WhatsApp, le formulaire de contact et l'adresse email officielle constituent une voie alternative complète."
       },
       {
         "anchor": "subprocessors-transfers",
@@ -767,7 +774,7 @@
       {
         "anchor": "retention",
         "title": "7. Durées de conservation",
-        "body": "Les données sont conservées pendant une durée proportionnée à la finalité poursuivie : (a) demandes de contact et candidatures publiques : jusqu'à 24 mois après le dernier échange ; (b) abonnement Newsletter AFF : tant que l'inscription est active, puis suppression ou anonymisation de l'adresse active dès la désinscription (seule la trace technique d'opposition pouvant être conservée pour éviter tout nouvel envoi) ; (c) données de compte fondateur : pendant la durée d'utilisation active du compte, puis suppression sur demande ou après 36 mois d'inactivité après notification ; (d) pièces relatives aux prestations facturées : selon les délais légaux de conservation comptable et fiscale en vigueur en Côte d'Ivoire (10 ans pour les pièces comptables)."
+        "body": "Les données sont conservées pendant une durée proportionnée à la finalité poursuivie : (a) demandes de contact, candidatures publiques et inscriptions au Sprint AFF non finalisées : jusqu'à 24 mois après le dernier échange ; (b) abonnement Newsletter AFF : tant que l'inscription est active, puis suppression ou anonymisation de l'adresse active dès la désinscription (seule la trace technique d'opposition pouvant être conservée pour éviter tout nouvel envoi) ; (c) données de compte fondateur : pendant la durée d'utilisation active du compte, puis suppression sur demande ou après 36 mois d'inactivité après notification ; (d) pièces relatives aux prestations facturées : selon les délais légaux de conservation comptable et fiscale en vigueur en Côte d'Ivoire (10 ans pour les pièces comptables)."
       },
       {
         "anchor": "rights",
@@ -798,7 +805,7 @@
       },
       {
         "title": "2. Périmètre des services et catalogue officiel",
-        "body": "AFF met à disposition : (a) une bibliothèque éditoriale de ressources introductives et d'aperçus méthodologiques ; (b) un outil gratuit d'auto-diagnostic dénommé AFF Score ; (c) cinq offres d'accompagnement commerciales : AFF Diagnostic (30 000 FCFA, 1 séance de 45 min et plan d'action écrit à 30 jours), AFF Decision Room (45 000 FCFA, 1 séance de 60 min et note d'arbitrage écrite), AFF Business Model Sprint (59 000 FCFA, 1 atelier individuel de 90 min et synthèse des hypothèses commerciales), AFF Executive Advisor (accompagnement stratégique de dirigeants sur devis) et AFF Expert Pack (programme sur mesure regroupant nos prestations spécialisées : pitch, partenariats B2B, subventions/grants, préparation investisseurs, Data Room, revue produit/architecture et accompagnement approfondi)."
+        "body": "AFF met à disposition : (a) une bibliothèque éditoriale de ressources introductives et d'aperçus méthodologiques ; (b) un outil gratuit d'auto-diagnostic dénommé AFF Score ; (c) cinq offres d'accompagnement commerciales : AFF Diagnostic (30 000 FCFA, 1 séance de 45 min et plan d'action écrit à 30 jours), AFF Decision Room (45 000 FCFA, 1 séance de 60 min et note d'arbitrage écrite), AFF Business Model Sprint (59 000 FCFA, 1 atelier individuel de 90 min et synthèse des hypothèses commerciales), AFF Executive Advisor (accompagnement stratégique de dirigeants sur devis) et AFF Expert Pack (programme sur mesure regroupant nos prestations spécialisées : pitch, partenariats B2B, subventions/grants, préparation investisseurs, Data Room, revue produit/architecture et accompagnement approfondi) ; (d) le Sprint AFF (50 000 FCFA par participant), programme de coaching en groupe de dix participants au maximum, de quatre semaines et huit séances en direct sur Google Meet."
       },
       {
         "title": "3. Nature pédagogique d'AFF Score et absence de garantie de résultat ou de financement",
@@ -806,11 +813,11 @@
       },
       {
         "title": "4. Processus de réservation (WhatsApp ou email) et formation du contrat",
-        "body": "Les demandes de réservation des offres payantes ou sur devis s'effectuent en cliquant sur le bouton WhatsApp dédié à l'offre (ou, à défaut, via le formulaire de contact par email). L'envoi d'un message WhatsApp ou d'un formulaire constitue une demande de réservation et non une commande automatiquement payée ou confirmée. La réservation devient ferme uniquement après : (1) confirmation écrite par l'équipe AFF de l'adéquation de la formule et d'un créneau disponible (ou acceptation écrite du devis pour AFF Executive Advisor et AFF Expert Pack) et (2) réception effective du règlement selon les modalités communiquées."
+        "body": "Les demandes de réservation des offres payantes ou sur devis s'effectuent en cliquant sur le bouton WhatsApp dédié à l'offre (ou, à défaut, via le formulaire de contact par email). L'envoi d'un message WhatsApp ou d'un formulaire constitue une demande de réservation et non une commande automatiquement payée ou confirmée. La réservation devient ferme uniquement après : (1) confirmation écrite par l'équipe AFF de l'adéquation de la formule et d'un créneau disponible (ou acceptation écrite du devis pour AFF Executive Advisor et AFF Expert Pack) et (2) réception effective du règlement selon les modalités communiquées. Pour le Sprint AFF, l'inscription se fait sur la page /fr/sprint : l'adresse email est vérifiée par un code, puis un devis et un code de paiement unique, valables 48 heures, sont adressés au participant. La place est confirmée par email à réception effective du paiement, dans la limite de dix places par promotion."
       },
       {
         "title": "5. Prix et modalités de paiement",
-        "body": "Les prix des forfaits publiés sur le site sont indiqués en Francs CFA (FCFA / XOF) : 30 000 FCFA pour AFF Diagnostic, 45 000 FCFA pour AFF Decision Room et 59 000 FCFA pour AFF Business Model Sprint [préciser HT ou TTC selon le régime fiscal exact de l'exploitant, à confirmer]. Les offres AFF Executive Advisor et AFF Expert Pack font l'objet d'une proposition tarifaire personnalisée avant tout engagement. À ce stade, le règlement est coordonné manuellement après prise de contact (virement, Mobile Money ou moyen de paiement officiel indiqué par écrit par AFF lors de la confirmation). Une preuve ou confirmation écrite d'encaissement est adressée au client."
+        "body": "Les prix des forfaits publiés sur le site sont indiqués en Francs CFA (FCFA / XOF) : 30 000 FCFA pour AFF Diagnostic, 45 000 FCFA pour AFF Decision Room, 59 000 FCFA pour AFF Business Model Sprint et 50 000 FCFA par participant pour le Sprint AFF [préciser HT ou TTC selon le régime fiscal exact de l'exploitant, à confirmer]. Les offres AFF Executive Advisor et AFF Expert Pack font l'objet d'une proposition tarifaire personnalisée avant tout engagement. À ce stade, le règlement est coordonné manuellement après prise de contact (virement, Mobile Money ou moyen de paiement officiel indiqué par écrit par AFF lors de la confirmation). Une preuve ou confirmation écrite d'encaissement est adressée au client. Le Sprint AFF se règle en une seule fois, par Wave, Orange Money ou Moov Money, au numéro de dépôt communiqué par AFF depuis son numéro WhatsApp officiel. AFF ne demande jamais le code secret d'un compte Mobile Money."
       },
       {
         "title": "6. Déroulement des séances et obligations du client",
@@ -818,7 +825,7 @@
       },
       {
         "title": "7. Report, retard, annulation et remboursement",
-        "body": "Toute demande de report d'une séance confirmée doit être notifiée par écrit (email ou WhatsApp officiel) au moins 24 heures ouvrées avant l'horaire convenu ; un nouveau créneau est alors proposé sans frais. En cas de retard du client, la séance se termine à l'heure initialement prévue afin de préserver l'organisation des rendez-vous suivants. En cas d'absence non signalée au moins 24 heures à l'avance, la séance peut être décomptée comme réalisée, sauf cas de force majeure justifié. Si AFF doit reporter une séance pour indisponibilité de l'intervenant, un nouveau créneau prioritaire est proposé au client, ou un remboursement intégral si aucun créneau ne convient sous 30 jours. Toute séance déjà réalisée et tout livrable déjà remis ne donnent pas lieu à remboursement, sans préjudice des dispositions légales impératives applicables."
+        "body": "Toute demande de report d'une séance confirmée doit être notifiée par écrit (email ou WhatsApp officiel) au moins 24 heures ouvrées avant l'horaire convenu ; un nouveau créneau est alors proposé sans frais. En cas de retard du client, la séance se termine à l'heure initialement prévue afin de préserver l'organisation des rendez-vous suivants. En cas d'absence non signalée au moins 24 heures à l'avance, la séance peut être décomptée comme réalisée, sauf cas de force majeure justifié. Si AFF doit reporter une séance pour indisponibilité de l'intervenant, un nouveau créneau prioritaire est proposé au client, ou un remboursement intégral si aucun créneau ne convient sous 30 jours. Toute séance déjà réalisée et tout livrable déjà remis ne donnent pas lieu à remboursement, sans préjudice des dispositions légales impératives applicables. Pour le Sprint AFF, si une promotion compte moins de six inscrits, la date de départ est décalée et le participant peut demander le remboursement intégral de son inscription."
       },
       {
         "title": "8. Propriété intellectuelle et confidentialité",
@@ -4172,7 +4179,7 @@
       },
       {
         "title": "2. Inventaire exact des cookies techniques strictement nécessaires",
-        "body": "Seuls deux types de cookies techniques indispensables au fonctionnement du service demandé par l'utilisateur peuvent être enregistrés par votre navigateur : (a) NEXT_LOCALE : mémorise votre choix de langue d'affichage (français ou anglais), cookie HTTP SameSite=Lax ; (b) Cookie de session d'authentification (Better Auth, uniquement lorsque vous vous connectez volontairement à un compte sur /sign-in) : cookie sécurisé HTTP-only permettant de maintenir votre session authentifiée et de protéger vos requêtes."
+        "body": "Seuls trois types de cookies techniques indispensables au fonctionnement du service demandé par l'utilisateur peuvent être enregistrés par votre navigateur : (a) NEXT_LOCALE : mémorise votre choix de langue d'affichage (français ou anglais), cookie HTTP SameSite=Lax ; (b) Cookie de session d'authentification (Better Auth, uniquement lorsque vous vous connectez volontairement à un compte sur /sign-in) : cookie sécurisé HTTP-only permettant de maintenir votre session authentifiée et de protéger vos requêtes ; (c) aff_sprint : cookie sécurisé HTTP-only de 60 jours, déposé uniquement si vous commencez une inscription au Sprint AFF, qui permet de retrouver cette inscription. Le nom de votre projet et vos réponses au score du Sprint restent par ailleurs dans le stockage local de votre navigateur."
       },
       {
         "title": "3. Fondement légal et gestion depuis votre navigateur",

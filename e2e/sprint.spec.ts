@@ -1,0 +1,110 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Sprint AFF: from the project name to the WhatsApp voucher.
+ *
+ * Needs a development server (the API then returns the e-mail code, which it
+ * never does in production) with DATABASE_URL and AFF_WHATSAPP_NUMBER set.
+ */
+test.use({
+  // One address per run, so repeated runs do not hit the rate limit.
+  extraHTTPHeaders: { "x-forwarded-for": `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.7` },
+});
+
+const uniqueEmail = () => `sprint-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+
+async function noOverflow(page: Page) {
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+  ).toBeLessThanOrEqual(1);
+}
+
+async function fillContact(page: Page, email: string) {
+  await page.locator("#i-prenom").fill("Awa");
+  await page.locator("#i-nom").fill("Koné");
+  await page.locator("#i-tel").fill("07 00 00 00 00");
+  await page.locator("#i-mail").fill(email);
+  const [response] = await Promise.all([
+    page.waitForResponse("**/api/sprint/registrations"),
+    page.getByRole("button", { name: "Recevoir mon code" }).click(),
+  ]);
+  const body = (await response.json()) as { debugCode?: string };
+  test.skip(!body.debugCode, "This server does not expose the e-mail code (production mode).");
+  return body.debugCode!;
+}
+
+test("a visitor scores a project, validates an e-mail and gets a WhatsApp voucher", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const email = uniqueEmail();
+
+  await page.goto("/fr/sprint");
+  await page.locator("#nom-projet").fill("Djassa");
+  await page.locator("#f-depart button").click();
+  for (let question = 0; question < 7; question += 1) {
+    await page.locator(`[data-rep="${question % 3}"]`).click();
+    await page.waitForTimeout(700);
+  }
+  await expect(page.getByRole("heading", { name: "Djassa part avec" })).toBeVisible();
+  await page.getByRole("button", { name: "Rejoindre la Promo 01" }).last().click();
+
+  // Nothing leaves the page while a field is empty, and each field says what is missing.
+  await page.getByRole("button", { name: "Recevoir mon code" }).click();
+  await expect(page.locator("#e-prenom")).toHaveText("Écris ton prénom.");
+  await expect(page.locator("#e-tel")).not.toBeEmpty();
+
+  const code = await fillContact(page, email);
+  await expect(page.getByRole("heading", { name: "Entre ton code" })).toBeVisible();
+  await page.locator("#i-code").fill(code === "000000" ? "111111" : "000000");
+  await expect(page.locator("#e-code")).toContainText("ne correspond pas");
+  await page.locator("#i-code").fill(code);
+
+  await expect(page.getByRole("heading", { name: "Comment tu paies" })).toBeVisible();
+  await expect(page.locator("[name=moyen]")).toHaveCount(3);
+  await page.getByRole("button", { name: "Obtenir mon code de paiement" }).click();
+  await expect(page.locator("#e-moyen")).toHaveText("Choisis ton moyen de paiement.");
+  await page.getByText("Moov Money", { exact: true }).last().click();
+  await page.locator("#i-engage").check();
+  await page.getByRole("button", { name: "Obtenir mon code de paiement" }).click();
+
+  const voucher = page.locator("#billet b");
+  await expect(voucher).toHaveText(/^AFF-01-[2-9A-HJKMNP-Z]{6}$/);
+  const link = await page.getByRole("link", { name: "Envoyer mon code sur WhatsApp" }).getAttribute("href");
+  const message = new URL(link!).searchParams.get("text")!;
+  expect(message).toContain(await voucher.innerText());
+  expect(message).toContain("Moov Money");
+  await noOverflow(page);
+
+  // The registration survives a reload, and the same voucher comes back.
+  const before = await voucher.innerText();
+  await page.reload();
+  await page.locator("[data-cta-score]").first().click();
+  await expect(voucher).toHaveText(before);
+  expect(errors).toEqual([]);
+});
+
+test("the home page and the menu lead to the Sprint, even once the page is scrolled", async ({ page }) => {
+  await page.goto("/fr");
+  await page.getByRole("link", { name: "Découvrir le Sprint" }).click();
+  await expect(page).toHaveURL(/\/fr\/sprint$/);
+
+  await page.goto("/fr");
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(12);
+  const menu = page.getByRole("button", { name: "Open menu" });
+  if (await menu.isVisible()) await menu.click();
+  await page.getByRole("navigation").getByRole("link", { name: "Sprint AFF", exact: true }).first().click();
+  await expect(page).toHaveURL(/\/fr\/sprint$/);
+  await expect(page.locator("h1")).toBeVisible();
+});
+
+test("the page only offers Wave, Orange Money and Moov Money, and never shows a deposit number", async ({ page }) => {
+  await page.goto("/fr/sprint");
+  const text = await page.locator("body").innerText();
+  expect(text).not.toMatch(/MTN|carte bancaire|maquette|\u2014/i);
+  const sources = await Promise.all(
+    ["/sprint/app.js", "/sprint/scene.js", "/fr/sprint"].map(async (path) => (await page.request.get(path)).text()),
+  );
+  for (const source of sources) expect(source).not.toMatch(/\+?225[\s.]*0[157][\s.]*\d{2}[\s.]*[1-9]/);
+  await noOverflow(page);
+});

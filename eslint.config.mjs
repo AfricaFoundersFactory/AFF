@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Reference-only Claude Design export, not part of the application.
     "claude-design/**",
+    // Served as is to the browser, no build step. See AFF_SPRINT.md.
+    "public/sprint/**",
   ]),
 ]);
 

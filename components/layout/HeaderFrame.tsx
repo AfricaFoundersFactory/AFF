@@ -55,13 +55,13 @@ export function HeaderFrame({ children }: { children: React.ReactNode }) {
       <header
         ref={headerRef}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b px-5 transition-colors duration-300 ease-out sm:px-10 xl:px-14 2xl:px-[120px]",
+          "fixed inset-x-0 top-0 z-50 border-b px-5 transition-colors duration-300 ease-out sm:px-10 xl:px-8 2xl:px-[120px]",
           scrolled
             ? "border-aff-line bg-aff-bg/90 shadow-[var(--shadow-aff-card)] backdrop-blur-md"
             : "border-transparent bg-transparent shadow-none backdrop-blur-none",
         )}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 xl:h-20 xl:gap-6">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 xl:h-20 2xl:gap-6">
           {children}
         </div>
       </header>

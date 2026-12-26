@@ -5,7 +5,10 @@ import { Link } from "@/i18n/navigation";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ButtonLink } from "@/components/ui/Button";
 
-type NavItem = { href: string; label: string };
+type NavItem = { href: string; label: string; standalone?: boolean };
+
+const itemClass =
+  "rounded-lg px-2 py-4 text-[17px] font-medium text-aff-text border-b border-aff-line";
 
 export function MobileNav({
   items,
@@ -44,21 +47,24 @@ export function MobileNav({
       </button>
 
       {open ? (
+        // Explicit height, not bottom-0: once the page is scrolled, the header's backdrop blur makes
+        // the header (64px high) the containing block of this fixed panel, which would collapse it.
         <div
           id="mobile-nav-panel"
-          className="fixed inset-x-0 top-[64px] bottom-0 z-40 flex flex-col gap-1 overflow-y-auto bg-aff-bg px-6 py-8"
+          className="fixed inset-x-0 top-[64px] h-[calc(100dvh-64px)] z-40 flex flex-col gap-1 overflow-y-auto bg-aff-bg px-6 py-8"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-4 text-[17px] font-medium text-aff-text border-b border-aff-line"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {items.map((item) =>
+              item.standalone ? (
+                <a key={item.href} href={item.href} className={itemClass}>
+                  {item.label}
+                </a>
+              ) : (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={itemClass}>
+                  {item.label}
+                </Link>
+              ),
+            )}
             <Link
               href="/sign-in"
               onClick={() => setOpen(false)}
