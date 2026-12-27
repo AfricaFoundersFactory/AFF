@@ -1,4 +1,5 @@
 import { getPublicContactEmail } from "@/lib/mentor/whatsapp";
+import { COMPANY_ISSUER, COMPANY_SIGNATURE } from "@/lib/site/company";
 import { EMAIL_CODE, SPRINT_COHORT, formatXof } from "@/lib/sprint/config";
 import { escapeHtml } from "./templates";
 
@@ -19,7 +20,7 @@ const FONT = "Lexend,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 
 function layout(preheader: string, bodyHtml: string, bodyText: string): { html: string; text: string } {
   const contact = getPublicContactEmail();
-  const signature = "Africa Founders Factory, marque portée par CI Drone & Robotics.";
+  const signature = COMPANY_SIGNATURE;
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light only"></head>
 <body style="margin:0;padding:0;background:${PAGE};color:${INK};font-family:${FONT}">
 <div style="display:none;max-height:0;overflow:hidden">${escapeHtml(preheader)}</div>
@@ -80,8 +81,6 @@ export type SprintQuoteArgs = {
 export function sprintQuoteTemplate(args: SprintQuoteArgs): Rendered {
   const amount = formatXof(args.amountXof);
   const date = new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", dateStyle: "long" }).format(args.issuedAt);
-  // RCCM, NCC and address: one optional line, filled in Coolify once the owner has validated it.
-  const legal = process.env.AFF_LEGAL_DETAILS?.trim();
   const rows: [string, string][] = [
     ["Devis", args.voucherCode],
     ["Date", date],
@@ -93,7 +92,7 @@ export function sprintQuoteTemplate(args: SprintQuoteArgs): Rendered {
     ["Total, en une fois", amount],
     ["Moyen de paiement", args.methodLabel],
     ["Valable jusqu'au", args.deadline],
-    ["Émis par", `CI Drone & Robotics, pour Africa Founders Factory${legal ? `. ${legal}` : ""}`],
+    ["Émis par", COMPANY_ISSUER],
   ];
   const steps = [
     `Envoie ton code ${args.voucherCode} sur WhatsApp.`,

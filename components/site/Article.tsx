@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 import { SPRINT_COHORT, SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 import { GUIDES, guidePath } from "@/lib/site/guides";
 import { typo } from "@/lib/site/typography";
-import type { Article, Block, Guide, Question, Table } from "@/lib/site/types";
+import type { Article, Block, Guide, Question, Section, Source, Table } from "@/lib/site/types";
 import { DRAWINGS } from "./drawings";
 import { Rich } from "./Rich";
 import "./article.css";
 
 export type Step = { name: string; path: string };
 
-const longDate = (iso: string) =>
+export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
 export function Drawing({ week }: { week: Guide["week"] }) {
@@ -178,6 +178,73 @@ export function GuideCards({ guides }: { guides: Guide[] }) {
   );
 }
 
+/** Table of contents, summary, sections, then questions and sources when there are some. */
+export function Reading({
+  summary,
+  sections,
+  questions,
+  sources,
+  sourcesTitle = "Sources",
+  children,
+}: {
+  summary: string;
+  sections: Section[];
+  questions?: Question[];
+  sources?: Source[];
+  sourcesTitle?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="lecture">
+      <nav className="sommaire" aria-label="Dans cette page">
+        <b>Dans cette page</b>
+        <ol>
+          {sections.map((section) => (
+            <li key={section.id}>
+              <a href={`#${section.id}`}>{typo(section.title)}</a>
+            </li>
+          ))}
+          {questions ? (
+            <li>
+              <a href="#questions">Questions fréquentes</a>
+            </li>
+          ) : null}
+        </ol>
+      </nav>
+      <div className="corps">
+        <div className="bref">
+          <h2>En bref</h2>
+          <p>{typo(summary)}</p>
+        </div>
+        {sections.map((section) => (
+          <section key={section.id} aria-labelledby={section.id}>
+            <h2 id={section.id}>{typo(section.title)}</h2>
+            {section.blocks.map((block, index) => (
+              <BlockView key={index} block={block} />
+            ))}
+          </section>
+        ))}
+        {questions ? <Questions items={questions} /> : null}
+        {sources ? (
+          <section className="sources" aria-labelledby="sources">
+            <h2 id="sources">{sourcesTitle}</h2>
+            <ul>
+              {sources.map((source) => (
+                <li key={source.url}>
+                  <a href={source.url} target="_blank" rel="noopener">
+                    {typo(source.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export function ArticlePage({
   article,
   steps,
@@ -203,50 +270,7 @@ export function ArticlePage({
           </div>
           {drawing}
         </header>
-        <div className="lecture">
-          <nav className="sommaire" aria-label="Dans cette page">
-            <b>Dans cette page</b>
-            <ol>
-              {article.sections.map((section) => (
-                <li key={section.id}>
-                  <a href={`#${section.id}`}>{typo(section.title)}</a>
-                </li>
-              ))}
-              <li>
-                <a href="#questions">Questions fréquentes</a>
-              </li>
-            </ol>
-          </nav>
-          <div className="corps">
-            <div className="bref">
-              <h2>En bref</h2>
-              <p>{typo(article.summary)}</p>
-            </div>
-            {article.sections.map((section) => (
-              <section key={section.id} aria-labelledby={section.id}>
-                <h2 id={section.id}>{typo(section.title)}</h2>
-                {section.blocks.map((block, index) => (
-                  <BlockView key={index} block={block} />
-                ))}
-              </section>
-            ))}
-            <Questions items={article.questions} />
-            {article.sources ? (
-              <section className="sources" aria-labelledby="sources">
-                <h2 id="sources">Sources</h2>
-                <ul>
-                  {article.sources.map((source) => (
-                    <li key={source.url}>
-                      <a href={source.url} target="_blank" rel="noopener">
-                        {typo(source.label)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-          </div>
-        </div>
+        <Reading summary={article.summary} sections={article.sections} questions={article.questions} sources={article.sources} />
       </article>
       <Next text={next} except={article.slug} />
     </>

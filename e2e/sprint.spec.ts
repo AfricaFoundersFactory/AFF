@@ -102,6 +102,10 @@ test("sign-in, legal pages and 404 share the look of the home page", async ({ pa
     expect(await page.locator("body").innerText(), path).not.toMatch(/Decision Room|Expert Pack|Pitch Live|Newsletter AFF|\u2014/);
     await noOverflow(page);
   }
+  await expect(page).toHaveURL(/nimporte$/);
+  await page.goto("/en/privacy");
+  await expect(page).toHaveURL(/\/fr\/privacy$/);
+  await expect(page.locator(".encart").first()).toContainText("Wakama Edge Ventures Inc.");
   await page.goto("/fr/terms");
   await page.locator(".pied .logo").click();
   await expect(page.locator("#nom-projet")).toBeVisible();
@@ -122,10 +126,9 @@ test("the long pages are readable by visitors and by search engines", async ({ p
   test.slow();
   const paths = [...new Set(
     [...(await (await page.request.get("/sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
-      .map(([, url]) => new URL(url).pathname)
-      .filter((path) => !/^\/fr\/(terms|privacy|cookies)$/.test(path)),
+      .map(([, url]) => new URL(url).pathname),
   )];
-  expect(paths.length).toBeGreaterThanOrEqual(8);
+  expect(paths.length).toBeGreaterThanOrEqual(11);
   for (const path of paths) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(200);

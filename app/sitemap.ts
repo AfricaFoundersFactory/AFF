@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { GUIDES, guidePath } from "@/lib/site/guides";
+import { LEGAL_PAGES, LEGAL_UPDATED, legalPath } from "@/lib/site/legal";
 import { FOUNDER, PHOTOS } from "@/lib/site/marouane";
 import { PROGRAMMES } from "@/lib/site/programmes";
-import { HOME_UPDATED, LEGAL_UPDATED, SITE_URL } from "@/lib/site/structured-data";
+import { HOME_UPDATED, SITE_URL } from "@/lib/site/structured-data";
 import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 
 /**
- * Public pages only. The site is in French; the English legal pages exist for
- * dashboard users. `lastModified` is the day the text really changed: search
- * engines stop trusting it when every deployment moves it.
+ * Public pages only, all in French. `lastModified` is the day the text really
+ * changed: search engines stop trusting it when every deployment moves it.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL?.trim() || SITE_URL).replace(/\/+$/, "");
@@ -19,9 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: `/fr/${PROGRAMMES.slug}`, updated: PROGRAMMES.updated },
     { path: "/fr/guides", updated: GUIDES.map((guide) => guide.updated).sort().at(-1)! },
     ...GUIDES.map((guide) => ({ path: guidePath(guide), updated: guide.updated })),
-    { path: "/fr/terms", updated: LEGAL_UPDATED },
-    { path: "/fr/privacy", updated: LEGAL_UPDATED },
-    { path: "/fr/cookies", updated: LEGAL_UPDATED },
+    ...LEGAL_PAGES.map((page) => ({ path: legalPath(page), updated: LEGAL_UPDATED })),
   ];
 
   return pages.map(({ path, updated, images }) => ({

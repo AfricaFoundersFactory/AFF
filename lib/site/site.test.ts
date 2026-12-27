@@ -3,12 +3,15 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { GET as llms } from "@/app/llms.txt/route";
-import { SPRINT_COHORT } from "@/lib/sprint/config";
+import { sprintEmailCodeTemplate, sprintQuoteTemplate } from "@/lib/email/sprint-templates";
+import { SPRINT_COHORT, VOUCHER_TTL_HOURS } from "@/lib/sprint/config";
+import { COMPANY, COMPANY_ADDRESS } from "./company";
 import { GUIDES, guidePath } from "./guides";
 import { readQuestions, readStructuredData, stampVersion } from "./home-html";
+import { COOKIES, LEGAL_PAGES, legalPath, PRIVACY, TERMS, type LegalPage } from "./legal";
 import { FIGURES, FOUNDER, FOUNDER_QUESTIONS, PARTNERS, PATH, PHOTOS, PRESS, ROLES } from "./marouane";
 import { PROGRAMMES } from "./programmes";
-import { articleGraph, founderGraph, homeGraph, SITE_URL, toScript } from "./structured-data";
+import { articleGraph, founderGraph, homeGraph, legalGraph, SITE_URL, toScript } from "./structured-data";
 import type { Article, Block } from "./types";
 import { plain, typo } from "./typography";
 
@@ -30,6 +33,9 @@ const allText = (article: Article) => [
   ...article.sections.flatMap((section) => [section.title, ...section.blocks.flatMap(texts)]),
   ...article.questions.flatMap(({ q, a }) => [q, a]),
 ];
+
+const legalText = (page: LegalPage) =>
+  [page.heading, page.lead, page.summary, ...page.sections.flatMap((section) => [section.title, ...section.blocks.flatMap(texts)])].join("\n");
 
 describe("home page for search engines", () => {
   it("carries structured data that matches the page and the cohort on sale", () => {
@@ -82,7 +88,7 @@ describe("home page for search engines", () => {
 
 describe("long pages", () => {
   it("have titles and descriptions that fit in a search result, all different", () => {
-    const pages = [...articles, FOUNDER];
+    const pages = [...articles, FOUNDER, ...LEGAL_PAGES];
     for (const page of pages) {
       expect(`${page.seoTitle} | AFF`.length, page.slug).toBeLessThanOrEqual(65);
       expect(page.description.length, page.slug).toBeLessThanOrEqual(155);
@@ -131,12 +137,90 @@ describe("long pages", () => {
   });
 });
 
+describe("personal data, terms and cookies", () => {
+  it("name the company behind AFF and leave nothing to fill in", () => {
+    for (const page of LEGAL_PAGES) {
+      const text = legalText(page);
+      expect(text, page.slug).not.toMatch(/compléter|confirmer par|CI Drone|\[À|TODO/i);
+      expect(new Set(page.sections.map((section) => section.id)).size, page.slug).toBe(page.sections.length);
+      expect(published, page.slug).toContain(legalPath(page));
+      for (const [, href] of text.matchAll(/\]\(([^)]+)\)/g)) {
+        if (href.startsWith("/")) expect(published, href).toContain(href.split("#")[0]);
+        else expect(href).toMatch(/^(https|mailto):/);
+      }
+    }
+    for (const page of [PRIVACY, TERMS]) {
+      for (const fact of [COMPANY.name, COMPANY.number, COMPANY_ADDRESS]) expect(legalText(page), page.slug).toContain(fact);
+    }
+    expect(home).toContain(`un produit de ${COMPANY.name}`);
+  });
+
+  it("say what Ivorian law requires at collection (loi n° 2013-450, article 28)", () => {
+    expect(PRIVACY.sections.map((section) => section.id)).toEqual(
+      expect.arrayContaining(["responsable", "donnees", "base", "destinataires", "transferts", "droits"]),
+    );
+    expect(legalText(PRIVACY)).toMatch(/Tu peux refuser de les donner/);
+  });
+
+  it("list the cookies and storage keys the code really uses", () => {
+    const text = legalText(COOKIES);
+    const server = readFileSync(join(process.cwd(), "lib/sprint/http.ts"), "utf8");
+    const browser = readFileSync(join(process.cwd(), "public/sprint/app.js"), "utf8");
+    expect(text).toContain(server.match(/const COOKIE = "(.+?)"/)![1]);
+    expect(server).toContain("60 * 60 * 24 * 60");
+    const keys = [...browser.matchAll(/const CLE\w*='([^']+)'/g)].map(([, key]) => key);
+    expect(keys.length).toBe(2);
+    for (const key of keys) expect(text).toContain(key);
+  });
+
+  it("repeat the price and the rules of the cohort on sale, and the home page's promise on repeats", () => {
+    const text = legalText(TERMS);
+    expect(text).toContain("50 000 F CFA");
+    expect(text).toContain(`${SPRINT_COHORT.places} participants au maximum`);
+    expect(text).toContain(`Moins de ${SPRINT_COHORT.minimum} inscrits`);
+    expect(text).toContain(`${VOUCHER_TTL_HOURS} heures`);
+    const page = home.replaceAll("&nbsp;", " ").replaceAll("\u00a0", " ");
+    for (const promise of ["20 000 F", "promo suivante sans payer"]) {
+      expect(page).toContain(promise);
+      expect(text).toContain(promise);
+    }
+  });
+
+  it("match the issuer of the quote and the signature of the e-mails", () => {
+    const quote = sprintQuoteTemplate({
+      firstName: "Awa",
+      lastName: "Koné",
+      phone: "+2250000000000",
+      email: "awa@example.com",
+      voucherCode: "AFF-01-TEST00",
+      amountXof: SPRINT_COHORT.priceXof,
+      methodLabel: "Wave",
+      issuedAt: new Date("2026-12-27T12:00:00Z"),
+      deadline: "mardi 29 décembre à 12 h 00 (GMT)",
+      whatsappUrl: null,
+    });
+    for (const text of [quote.text, quote.html]) {
+      expect(text).toContain(COMPANY.name);
+      expect(text).toContain(COMPANY.number);
+      expect(text).not.toContain("CI Drone");
+    }
+    expect(sprintEmailCodeTemplate({ firstName: "Awa", code: "123456" }).text).toContain(COMPANY.name);
+  });
+
+  it("never carry the tax number of the company: this repository is public", () => {
+    for (const file of ["lib/site/company.ts", "lib/site/legal.ts", "public/sprint/index.html", "messages/fr.json", "messages/en.json"]) {
+      expect(readFileSync(join(process.cwd(), file), "utf8"), file).not.toMatch(/\b\d{2}-\d{7}\b/);
+    }
+  });
+});
+
 describe("structured data", () => {
   it("only points to nodes that are on the same page", () => {
     const graphs = [
       homeGraph(readQuestions(home)),
       founderGraph(FOUNDER_QUESTIONS, []),
       ...articles.map((article) => articleGraph(article, `/fr/${article.slug}`, [])),
+      ...LEGAL_PAGES.map((page) => legalGraph(page, legalPath(page), [])),
     ];
     for (const graph of graphs) {
       const text = JSON.stringify(graph);

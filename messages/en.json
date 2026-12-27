@@ -14,28 +14,10 @@
     "mentorCta": "Explore our offers",
     "freePrice": "Free",
     "fcfa": "FCFA",
-    "placeholderNote": "Administrative information to be completed by the owner.",
     "mentorHelpCta": "Talk to a mentor",
     "contactUsPrice": "Contact us",
     "whatsappBookCta": "Book via WhatsApp",
     "emailBookFallbackCta": "Book via email"
-  },
-  "footer": {
-    "mission": "Diagnostic, editorial resources and strategic advisory platform helping founders build durable ventures across Africa.",
-    "operatorLine": "Platform operated by CI Drone & Robotics.",
-    "signature": "By Wakama Edge Ventures US",
-    "colExplore": "Offers and tools",
-    "colCommunity": "Community",
-    "colResources": "Resources",
-    "colCompany": "Company",
-    "scoring": "AFF Score (Free)",
-    "joinLink": "Join the network",
-    "whoCanJoin": "Who can join",
-    "telegramLink": "Telegram Community",
-    "library": "Library & Ebook",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "cookies": "Cookies"
   },
   "signIn": {
     "title": "Sign in",
@@ -48,111 +30,6 @@
     "submitting": "Signing in...",
     "genericError": "Incorrect email or password.",
     "joinSprint": "Join the AFF Sprint"
-  },
-  "privacy": {
-    "title": "Privacy and Personal Data Protection Policy",
-    "lastUpdated": "Pre-production version (December 2026)",
-    "intro": "This policy informs visitors and users of AfricaFoundersFactory.com about how their personal data is collected, processed and safeguarded, in accordance with Ivorian Law No. 2013-450 of June 19, 2013 on personal data protection, Law No. 2013-546 of July 30, 2013 on electronic transactions and ECOWAS Supplementary Act A/SA.1/01/10.",
-    "placeholderNotice": "Administrative validation prerequisite: bracketed items marked [To be completed by the operator] (corporate registration/RCCM, registered address, tax ID, dedicated privacy/DPO contact, ARTCI filing reference and the formal legal relationship between CI Drone & Robotics and Wakama Edge Ventures US) must be completed and signed off by the owner prior to final legal sign-off.",
-    "sections": [
-      {
-        "anchor": "controller",
-        "title": "1. Operator identity and data controller",
-        "body": "Africa Founders Factory (AFF) is operated by CI Drone & Robotics, acting as data controller for personal data collected through this site. Legal entity name and corporate form: CI Drone & Robotics [corporate form and RCCM registration number to be completed by the operator]. Registered office: [Physical and postal address in Côte d'Ivoire to be completed by the operator]. Privacy contact: contact@africafoundersfactory.com [dedicated privacy/DPO inbox to be confirmed by the operator]. The footer signature \"By Wakama Edge Ventures US\" reflects product design and venture partnership attribution; the exact corporate or contractual relationship between CI Drone & Robotics and Wakama Edge Ventures US is subject to formal owner confirmation and does not alter the identity of the data controller unless expressly updated."
-      },
-      {
-        "anchor": "data-collected",
-        "title": "2. Categories of personal data collected",
-        "body": "Depending on how you interact with AFF, we collect only strictly relevant data: (a) for the AFF Sprint: first and last name, phone number, country, verified email address, project name, score answers, chosen payment method and payment code; (b) messages you send us by email or on WhatsApp; (c) account and work data in the online workspace (project profile, answers, roadmap); (d) minimal security logs (hashed IP identifier for rate limiting, timestamps and delivery status)."
-      },
-      {
-        "anchor": "purposes-legal-bases",
-        "title": "3. Purposes and legal bases for processing",
-        "body": "Under Law No. 2013-450 of June 19, 2013, each processing activity relies on a defined legal basis: (a) performance of pre-contractual steps or a contract when you register for the AFF Sprint, request a session or use your account; (b) our legitimate interest in maintaining platform security and preventing abuse; (c) compliance with applicable legal, accounting and tax obligations in Côte d'Ivoire."
-      },
-      {
-        "title": "4. Emails we send",
-        "body": "We only send the emails needed for your registration: verification code, quote, confirmation of your place and practical information about the sessions. No newsletter or advertising email is sent without your prior consent."
-      },
-      {
-        "anchor": "whatsapp-bookings",
-        "title": "5. Exchanges on WhatsApp",
-        "body": "To pay for the AFF Sprint, you send your payment code to AFF's official WhatsApp number. Opening the application is an explicit user action and messages travel across infrastructure operated by WhatsApp LLC (Meta group) under its own terms and privacy policy. The information shared is used solely to check your payment and organise your sessions. If you prefer not to use WhatsApp, write to contact@africafoundersfactory.com."
-      },
-      {
-        "anchor": "subprocessors-transfers",
-        "title": "6. Hosting, subprocessors and international transfers",
-        "body": "Application servers and the PostgreSQL database run on secured cloud infrastructure [hosting provider and server jurisdiction to be confirmed by the operator]. When enabled, transactional and confirmation emails are delivered through Resend. Because certain technical subprocessors may operate outside Côte d'Ivoire or the ECOWAS region, cross-border transfers are governed by appropriate technical and contractual safeguards and, where required under Article 26 of Law No. 2013-450, prior regulatory formalities with ARTCI [ARTCI filing reference to be completed by the operator]."
-      },
-      {
-        "anchor": "retention",
-        "title": "7. Data retention periods",
-        "body": "Personal data is retained only as long as necessary for its purpose: (a) messages received and unfinished AFF Sprint registrations: up to 24 months after the last interaction; (b) founder workspace accounts: for the duration of active use, or deleted upon request or after 36 months of inactivity following notice; (c) billing and commercial records: retained for statutory accounting and tax periods under Ivorian law (10 years for accounting records)."
-      },
-      {
-        "anchor": "rights",
-        "title": "8. Your rights and supervisory authority (ARTCI)",
-        "body": "Under Law No. 2013-450 of June 19, 2013, you have the right to be informed, to access, rectify, erase, restrict or object on legitimate grounds to the processing of your data, and to withdraw consent at any time. To exercise these rights, write to contact@africafoundersfactory.com [or the registered postal address to be completed by the operator]. We respond within 30 days. If an issue remains unresolved, you may lodge a complaint with the Autorité de Régulation des Télécommunications/TIC de Côte d'Ivoire (ARTCI), Côte d'Ivoire's data protection authority."
-      },
-      {
-        "anchor": "security",
-        "title": "9. Security measures",
-        "body": "AFF enforces technical and organizational safeguards including HTTPS/TLS encryption in transit, cryptographic hashing of passwords and verification codes, role-based access control, rate limiting on public endpoints and audit logging of sensitive administrative actions."
-      },
-      {
-        "anchor": "cookies",
-        "title": "10. Cookies and trackers",
-        "body": "AFF deploys zero advertising cookies, zero retargeting pixels and zero third-party behavioral analytics trackers. Only strictly necessary technical cookies (language, sign-in session and resuming a registration) are used. Full details are set out in our Cookie Policy at /cookies."
-      }
-    ]
-  },
-  "terms": {
-    "title": "Terms of Use and Advisory Services (Terms & Conditions)",
-    "lastUpdated": "Pre-production version (December 2026)",
-    "intro": "These terms govern access to AfricaFoundersFactory.com as well as registration for and delivery of the coaching services offered by Africa Founders Factory, in accordance with the laws of the Republic of Côte d'Ivoire, including Law No. 2013-546 of July 30, 2013 on electronic transactions.",
-    "placeholderNotice": "Administrative and legal validation prerequisite: bracketed fields marked [To be completed by the operator] (corporate form, RCCM number, registered office, tax ID, legal phone number, tax/VAT status and formal relationship between CI Drone & Robotics and Wakama Edge Ventures US) must be completed by the owner before final legal sign-off.",
-    "sections": [
-      {
-        "title": "1. Operator identification",
-        "body": "AfricaFoundersFactory.com and Africa Founders Factory (AFF) services are operated by CI Drone & Robotics [corporate form to be completed by the operator], registered with the RCCM under number [To be completed by the operator], tax ID / NCC [To be completed by the operator], with its registered office at [Full address to be completed by the operator]. Contact email: contact@africafoundersfactory.com. Phone: [To be completed by the operator]. The footer mention \"By Wakama Edge Ventures US\" appears as a design/venture partnership attribution [exact legal relationship with the operator to be confirmed by the owner]."
-      },
-      {
-        "title": "2. Services",
-        "body": "AFF provides: (a) the AFF Score, a free seven-question questionnaire; (b) the AFF Sprint (50,000 FCFA per participant), a group coaching program of up to ten participants over four weeks, with eight live sessions on Google Meet; (c) one-hour individual sessions, on request (20,000 FCFA per session)."
-      },
-      {
-        "title": "3. Nature of the AFF Score and no guarantee of results",
-        "body": "AFF operates under a best-efforts advisory standard (obligation de moyens). AFF Score is an educational self-assessment indicator: it is not an accounting audit, financial valuation or credit rating. No AFF engagement guarantees commercial revenue, investor introductions, capital raised, valuation or grant awards. AFF services do not replace regulated legal, accounting, audit or tax professionals."
-      },
-      {
-        "title": "4. Registration and contract formation",
-        "body": "Registration for the AFF Sprint takes place on the site: the email address is verified with a code, then a quote and a unique payment code, both valid for 48 hours, are sent to the participant. The participant sends this code to AFF's official WhatsApp number and receives the deposit number. Sending the code is not a confirmation: the place is confirmed by email once payment is actually received, within the limit of ten places per cohort. Individual sessions are confirmed in writing by AFF, once a date is agreed and payment is received."
-      },
-      {
-        "title": "5. Pricing and payment coordination",
-        "body": "Prices are stated in CFA Francs (FCFA / XOF): 50,000 FCFA per participant for the AFF Sprint and 20,000 FCFA for a one-hour individual session [applicable tax/VAT status to be confirmed by the operator]. Payment is made in full, in one payment, with Wave, Orange Money or Moov Money, to the deposit number provided by AFF from its official WhatsApp number. Written payment confirmation is sent to the client. AFF never asks for the secret code of a Mobile Money account."
-      },
-      {
-        "title": "6. Session delivery and client responsibilities",
-        "body": "To make full use of the scheduled session duration, the client agrees to share accurate information and any requested preparatory notes ahead of the meeting. The client remains solely responsible for the strategic, commercial, technical and financial decisions implemented in their business."
-      },
-      {
-        "title": "7. Rescheduling, lateness, cancellation and refunds",
-        "body": "AFF Sprint: if a cohort has fewer than six participants, the start date is postponed and the participant may request a full refund of the registration. Once the cohort has started, the registration is not refundable. A participant who misses a session can catch up with its summary and exercise. If AFF must move a session, a new date is offered to the group. Individual sessions: any request to reschedule must be sent in writing (official email or WhatsApp) at least 24 hours before the agreed time; a completed session is not refundable. These rules apply subject to mandatory statutory rights."
-      },
-      {
-        "title": "8. Intellectual property and confidentiality",
-        "body": "All editorial guides, methodological frameworks and trademarks published on this site remain the exclusive intellectual property of their respective owners. Unauthorized commercial reproduction or redistribution is prohibited. Client-specific venture materials and personalized session briefs belong to the client for their internal business use. Confidential business information shared during sessions is treated in strict confidence. For the AFF Sprint, the coach and the participants sign a confidentiality agreement before the first session. No project is shown, quoted or published without the written consent of its author."
-      },
-      {
-        "title": "9. Liability and platform availability",
-        "body": "AFF strives to keep the website accessible while not guaranteeing uninterrupted uptime during maintenance or network incidents. To the fullest extent permitted by applicable law, AFF's total liability in connection with any paid service is capped at the amount actually paid by the client for that specific service."
-      },
-      {
-        "title": "10. Governing law and dispute resolution",
-        "body": "These terms are governed by the laws of the Republic of Côte d'Ivoire. In the event of any dispute regarding interpretation or performance, the parties will seek an amicable resolution within 30 days before referring the matter to the competent courts of Abidjan [exact jurisdiction clause to be confirmed by the operator]."
-      }
-    ]
   },
   "notFound": {
     "title": "This page does not exist.",
@@ -175,18 +52,6 @@
     "resetPassword": {
       "title": "Reset password",
       "description": "Set a new password for your Africa Founders Factory account."
-    },
-    "privacy": {
-      "title": "Privacy Policy",
-      "description": "Personal data protection, user rights and compliance with Ivorian Law No. 2013-450 at Africa Founders Factory."
-    },
-    "terms": {
-      "title": "Terms & Conditions",
-      "description": "Terms of the site and the AFF Sprint: registration, payment, sessions, refunds and confidentiality."
-    },
-    "cookies": {
-      "title": "Cookie Policy",
-      "description": "Transparent inventory of the strictly necessary technical cookies used on AfricaFoundersFactory.com."
     }
   },
   "dashboard": {
@@ -3137,29 +3002,6 @@
     "resetInvalidToken": "This reset link is invalid or expired. Please request a new link.",
     "resetGenericError": "An error occurred while updating your password."
   },
-  "cookies": {
-    "title": "Cookie and Tracker Policy",
-    "lastUpdated": "Pre-production version (December 2026)",
-    "intro": "This page transparently lists the only cookies and browser storage mechanisms actually used on AfricaFoundersFactory.com, in line with Ivorian Law No. 2013-450 of June 19, 2013 and international privacy standards.",
-    "sections": [
-      {
-        "title": "1. Zero advertising cookies or third-party marketing trackers",
-        "body": "Africa Founders Factory sets zero advertising cookies, zero commercial retargeting pixels and zero third-party behavioral tracking scripts."
-      },
-      {
-        "title": "2. Exact inventory of strictly necessary technical cookies",
-        "body": "Only three strictly necessary technical cookies may be set when you use the site: (a) NEXT_LOCALE: stores your chosen display language (French or English) via a SameSite=Lax cookie; (b) Authentication session cookie (Better Auth, set only when you actively sign in on /sign-in): an HTTP-only security cookie required to maintain your authenticated session; (c) aff_sprint: a 60-day HTTP-only security cookie, set only if you start an AFF Sprint registration, that lets you resume it. Your project name and Sprint score answers also stay in the local storage of your browser."
-      },
-      {
-        "title": "3. Legal basis and browser controls",
-        "body": "Because these cookies are strictly necessary to deliver the service explicitly requested by the user (language selection and secure login), no advertising consent wall is required. Should any non-essential analytics ever be introduced in the future, explicit prior consent will be collected before setting any tracker. You can clear cookies at any time in your browser settings."
-      },
-      {
-        "title": "4. Outbound links",
-        "body": "When you click a link to WhatsApp (wa.me), a press article or the site of a partner organisation, you leave AfricaFoundersFactory.com for a third-party service under its own cookie policy. Nothing from these services is loaded automatically on our pages."
-      }
-    ]
-  },
   "site": {
     "sections": "Sections",
     "programme": "Program",
@@ -3177,6 +3019,7 @@
     "guides": "Free guides (in French)",
     "programmes": "Compare programmes (in French)",
     "information": "Information",
-    "contact": "Write to us"
+    "contact": "Write to us",
+    "operator": "Africa Founders Factory is a product of {company}"
   }
 }

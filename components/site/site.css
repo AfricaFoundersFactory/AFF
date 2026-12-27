@@ -30,6 +30,7 @@
 .site .pied nav b{font-weight:500;color:var(--ging);margin-bottom:4px}
 .site .pied nav a{padding:7px 0;color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:#ffffff66}
 .site .pied nav a:hover{text-decoration-color:currentColor}
+.site .pied p{grid-column:1/-1;color:#E6BFCC}
 .site .pied :focus-visible{outline-color:var(--ging)}
 
 @media (max-width:1120px){.site .barre,.site .barre nav{gap:18px}.site .logo br{display:inline}}

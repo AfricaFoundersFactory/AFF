@@ -1,3 +1,5 @@
+import { COMPANY, COMPANY_SIGNATURE } from "@/lib/site/company";
+
 type Locale = "fr" | "en";
 
 interface Rendered {
@@ -16,22 +18,15 @@ export function escapeHtml(value: string): string {
 }
 
 function layout(bodyHtml: string, bodyText: string, locale: Locale = "fr"): { html: string; text: string } {
-  const footerLineHtml =
-    locale === "fr"
-      ? "Africa Founders Factory, plateforme portée par CI Drone &amp; Robotics."
-      : "Africa Founders Factory, a platform operated by CI Drone &amp; Robotics.";
-  const footerLineText =
-    locale === "fr"
-      ? "Africa Founders Factory, plateforme portée par CI Drone & Robotics."
-      : "Africa Founders Factory, a platform operated by CI Drone & Robotics.";
+  const footerLine = locale === "fr" ? COMPANY_SIGNATURE : `Africa Founders Factory, a product of ${COMPANY.name}`;
 
   const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,sans-serif;background:#D3EFDD;padding:32px;color:#3F1529">
 <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:32px">
 <p style="font-weight:600;color:#5B0F34;margin:0 0 24px">Africa Founders Factory</p>
 ${bodyHtml}
-<p style="margin-top:32px;font-size:14px;color:#624555">${footerLineHtml}</p>
+<p style="margin-top:32px;font-size:14px;color:#624555">${escapeHtml(footerLine)}</p>
 </div></body></html>`;
-  const text = `Africa Founders Factory\n\n${bodyText}\n\n---\n${footerLineText}`;
+  const text = `Africa Founders Factory\n\n${bodyText}\n\n---\n${footerLine}`;
   return { html, text };
 }
 

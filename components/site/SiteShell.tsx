@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { preload } from "react-dom";
 import { getLocale, getTranslations } from "next-intl/server";
+import { COMPANY } from "@/lib/site/company";
 import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 import { Logo } from "./Logo";
 import "./site.css";
@@ -50,11 +51,12 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
         <nav aria-label={t("information")}>
           <b>{t("information")}</b>
-          <a href={`/${locale}/privacy`}>{t("privacy")}</a>
-          <a href={`/${locale}/terms`}>{t("terms")}</a>
-          <a href={`/${locale}/cookies`}>{t("cookies")}</a>
+          <Link prefetch={false} href="/fr/privacy">{t("privacy")}</Link>
+          <Link prefetch={false} href="/fr/terms">{t("terms")}</Link>
+          <Link prefetch={false} href="/fr/cookies">{t("cookies")}</Link>
           <a href="mailto:contact@africafoundersfactory.com">{t("contact")}</a>
         </nav>
+        <p>{t("operator", { company: COMPANY.name })}</p>
       </footer>
     </div>
   );

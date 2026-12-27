@@ -1,5 +1,7 @@
 import { SPRINT_COHORT } from "@/lib/sprint/config";
+import { COMPANY } from "./company";
 import { CREDENTIALS, FOUNDER, ROLES } from "./marouane";
+import { LEGAL_UPDATED, type LegalPage } from "./legal";
 import { plain } from "./typography";
 import type { Article, Question } from "./types";
 
@@ -17,12 +19,12 @@ export const CONTACT_EMAIL = "contact@africafoundersfactory.com";
 
 /** Day the text of these pages last changed. Update by hand with the text, never at build time. */
 export const HOME_UPDATED = "2026-12-27";
-export const LEGAL_UPDATED = "2026-12-26";
 
 type Node = Record<string, unknown>;
 
 const ORGANISATION_ID = `${SITE_URL}/#organisation`;
 const WEBSITE_ID = `${SITE_URL}/#site`;
+const COMPANY_ID = `${SITE_URL}/#societe`;
 const FOUNDER_URL = `${SITE_URL}/fr/${FOUNDER.slug}`;
 const FOUNDER_ID = `${FOUNDER_URL}#personne`;
 const image = (file: string) => `${SITE_URL}/sprint/img/${file}`;
@@ -45,9 +47,32 @@ export function organisation(): Node {
     disambiguatingDescription:
       "Programme de coaching créé en Côte d'Ivoire par Marouane Jebbar. Sans lien avec l'investisseur Founders Factory Africa, devenu 54 Collective en 2024.",
     founder: { "@id": FOUNDER_ID },
+    parentOrganization: { "@type": "Corporation", "@id": COMPANY_ID, name: COMPANY.name, url: COMPANY.website },
     address: { "@type": "PostalAddress", addressLocality: "Abidjan", addressCountry: "CI" },
     areaServed: COUNTRIES.map((name) => ({ "@type": "Country", name })),
     knowsLanguage: "fr",
+  };
+}
+
+/** Full identity of the company, only where the page prints it. */
+export function company(): Node {
+  return {
+    "@type": "Corporation",
+    "@id": COMPANY_ID,
+    name: COMPANY.name,
+    url: COMPANY.website,
+    foundingDate: COMPANY.founded,
+    identifier: { "@type": "PropertyValue", propertyID: "Wyoming Secretary of State", value: COMPANY.number },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: COMPANY.street,
+      addressLocality: COMPANY.city,
+      addressRegion: COMPANY.state,
+      postalCode: COMPANY.postalCode,
+      addressCountry: COMPANY.countryCode,
+    },
+    email: CONTACT_EMAIL,
+    brand: { "@id": ORGANISATION_ID },
   };
 }
 
@@ -222,6 +247,27 @@ export function founderGraph(questions: Question[], steps: { name: string; path:
     organisation(),
     website(),
     faqPage(FOUNDER_URL, questions),
+    breadcrumb(steps),
+  ]);
+}
+
+export function legalGraph(page: LegalPage, path: string, steps: { name: string; path: string }[]) {
+  const url = `${SITE_URL}${path}`;
+  return graph([
+    {
+      "@type": "WebPage",
+      "@id": `${url}#page`,
+      url,
+      name: page.seoTitle,
+      description: page.description,
+      inLanguage: "fr",
+      dateModified: LEGAL_UPDATED,
+      publisher: { "@id": ORGANISATION_ID },
+      isPartOf: { "@id": WEBSITE_ID },
+    },
+    ...(page.slug === "cookies" ? [] : [company()]),
+    organisation(),
+    website(),
     breadcrumb(steps),
   ]);
 }

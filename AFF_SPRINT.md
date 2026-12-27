@@ -45,6 +45,12 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - Ton ferme et simple, tutoiement. On ne supplie pas, on n'invente ni témoignage, ni chiffre, ni urgence.
 - À côté de la photo du coach : ni drone, ni nom de projet. L'animation montre une question et sa réponse.
 - Les personnages dessinés sont toujours mélangés, dans chaque scène et chaque rôle.
+- AFF est un produit de Wakama Edge Ventures Inc., la holding américaine du propriétaire (27 décembre 2026). C'est elle qui
+  vend, qui émet le devis et qui répond des données personnelles, pas CI Drone. Son identité vient de son certificat
+  d'immatriculation : elle est dans `lib/site/company.ts`, et nulle part ailleurs.
+- Les pages `/fr/privacy`, `/fr/terms` et `/fr/cookies` sont écrites dans `lib/site/legal.ts`, en français seulement. Chaque
+  ligne doit rester vraie : un nouveau champ, cookie, prestataire ou une nouvelle durée s'y ajoute avant la mise en ligne.
+- La société suit un programme de mise en place d'ISO/IEC 27001 depuis février 2026. Ne pas écrire qu'elle est certifiée.
 - Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
 - Présentation du coach (27 décembre 2026) : ne plus jamais parler du « 1er drone made in Côte d'Ivoire ». On met en
   avant CI Drone, N°1 du drone en Côte d'Ivoire, son chiffre d'affaires de première année, Airbus et la GIZ, le PNUD, le
@@ -65,6 +71,7 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - Les numéros de dépôt. Ils existent seulement dans les messages WhatsApp du propriétaire. Ce dépôt est
   public : un numéro écrit ici circulerait et servirait à de fausses demandes de paiement.
 - Le numéro WhatsApp, les clés Resend, le secret Better Auth : variables Coolify uniquement.
+- Le numéro fiscal de la société, ses codes d'accès et l'adresse personnelle des dirigeants.
 - Les données des inscrits, même pour un test. Utiliser `Awa Koné` et `example.com`.
 
 ## 4. Où sont les choses
@@ -81,6 +88,7 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 | Page du propriétaire | `app/[locale]/admin/sprint/`, `lib/actions/sprint-admin.ts` |
 | Connexion, pages légales, 404, guides dans le même design | `components/site/` |
 | Guides, page du coach, comparaison des programmes (textes) | `lib/site/` |
+| Société, données personnelles, conditions, cookies | `lib/site/company.ts`, `lib/site/legal.ts` |
 | Données lues par les moteurs et les assistants IA | `lib/site/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/` |
 | Anciennes adresses | `redirects` dans `next.config.ts` |
 
@@ -104,7 +112,7 @@ et `feat/aff-r04-public-preprod` : ne pas les supprimer, elles servent de retour
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | sans elles, l'inscription s'arrête à l'étape e-mail et le dit |
 | `AFF_ADMIN_NOTIFICATION_EMAIL` | boîte qui reçoit les demandes de paiement |
 | `AFF_WHATSAPP_NUMBER` | numéro WhatsApp Business, chiffres seulement, indicatif compris, sans `00` |
-| `AFF_LEGAL_DETAILS` | facultatif : RCCM, NCC et adresse, imprimés sur le devis |
+| `AFF_LEGAL_PHONE` | téléphone affiché dans les conditions et sur la page des données personnelles. La loi n° 2013-546 (article 5) en demande un. Lu au build |
 
 3. `pnpm run db:migrate` applique `0002_sprint_registration` : une table en plus, rien de modifié.
 4. `pnpm admin:create` si le compte super admin n'existe pas encore.

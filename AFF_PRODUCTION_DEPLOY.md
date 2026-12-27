@@ -212,8 +212,7 @@ ajouter plus tard si Coolify/Nixpacks pose un problème réel en pratique, jamai
   communication publique élargie sur l'existence de la console admin.
 - **Paiements réels (CinetPay/Stripe) et email réel (Resend) : non configurés.** Non
   bloquants par décision explicite du propriétaire — voir §3/§4.
-- **Champs légaux (CGVU/Privacy) : placeholders.** Voir §9 — liste exacte à fournir par le
-  propriétaire, rien n'est inventé.
+- **Champs légaux (CGVU/Privacy) : remplis.** Voir §9.
 - **Repository GitHub public, protections de branche illisibles depuis cette session
   (403).** Signalé pour revue manuelle par le propriétaire — aucune action prise ici.
 - **Push GitHub bloqué pour toute la session** (deux intégrations différentes, 403). La
@@ -224,26 +223,11 @@ ajouter plus tard si Coolify/Nixpacks pose un problème réel en pratique, jamai
 
 ---
 
-## 9. Champs légaux réels restant à fournir (rien n'est inventé)
+## 9. Champs légaux : fournis le 27 décembre 2026
 
-Pour remplacer les placeholders actuels dans `/terms` (CGVU) et `/privacy` :
-- Raison sociale / forme juridique exacte de l'entité exploitant AFF (actuellement :
-  "CI Drone & Robotics", à confirmer tel quel ou à corriger).
-- Numéro RCCM (ou équivalent légal ivoirien) réel.
-- Adresse postale/siège social réel.
-- Identifiant fiscal réel.
-- Numéro de téléphone de contact légal/support réel.
-- Adresse email légale/contact CGVU réelle (distincte, si besoin, de l'email support
-  produit).
-- Juridiction et tribunal compétent exacts pour la clause de règlement des litiges, si
-  différents de ce qui est déjà indiqué par défaut (Côte d'Ivoire).
-- Confirmation finale des moyens de paiement réellement proposés au lancement (CinetPay
-  Mobile Money / cartes) pour que la clause paiement de la CGVU corresponde exactement à
-  ce qui est techniquement actif (voir §3 : à date, aucun paiement réel n'est actif).
-
-Tant que ces champs ne sont pas fournis, les placeholders actuels restent affichés tels
-quels (clairement signalés dans le code et sur la page), conformément à l'instruction de
-ne jamais inventer de données légales.
+L'exploitant est Wakama Edge Ventures Inc. Son identité est dans `lib/site/company.ts`, les textes dans `lib/site/legal.ts`.
+Il reste une seule valeur à poser dans Coolify : `AFF_LEGAL_PHONE`, le téléphone que le propriétaire accepte de rendre
+public. Règle inchangée : ne jamais inventer une donnée légale.
 
 ---
 
@@ -313,5 +297,5 @@ obligatoires (§1) posées et une base Postgres réelle persistante connectée :
 Ce qui reste à faire **après** la mise en ligne (aucun n'empêche le démarrage) :
 - TOTP sur `super_admin` (P0 post-deploy, §8).
 - Credentials CinetPay/Stripe/Resend réels, dès qu'ils sont disponibles.
-- Champs légaux réels (§9).
+- `AFF_LEGAL_PHONE` dans Coolify (§9).
 - Réparer l'accès push GitHub (hors scope applicatif).

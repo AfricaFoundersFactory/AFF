@@ -1,5 +1,7 @@
 import { formatXof, SPRINT_COHORT } from "@/lib/sprint/config";
 import { GUIDES, guidePath } from "@/lib/site/guides";
+import { COMPANY } from "@/lib/site/company";
+import { LEGAL_PAGES, legalPath } from "@/lib/site/legal";
 import { FOUNDER } from "@/lib/site/marouane";
 import { PROGRAMMES } from "@/lib/site/programmes";
 import { CONTACT_EMAIL, HOME_URL, organisation, SITE_URL } from "@/lib/site/structured-data";
@@ -22,12 +24,14 @@ ${disambiguatingDescription}
 - Prix : ${formatXof(SPRINT_COHORT.priceXof).replaceAll("\u00a0", " ")}, payés en une fois.
 - Projets acceptés : SaaS, jeu, appli, marque, boutique, service, projet agricole, même au stade de l'idée.
 - Langue : français. Contact : ${CONTACT_EMAIL}
+- Éditeur : ${COMPANY.name}, société du Wyoming (États-Unis), n° ${COMPANY.number}.
 
 ## Pages
 
 - [Sprint AFF](${HOME_URL}) : programme, coach, confidentialité, prix et questions.
 ${link(FOUNDER.seoTitle, `/fr/${FOUNDER.slug}`, FOUNDER.description)}
 ${link(PROGRAMMES.heading, `/fr/${PROGRAMMES.slug}`, PROGRAMMES.description)}
+${LEGAL_PAGES.map((page) => link(page.heading, legalPath(page), page.description)).join("\n")}
 
 ## Guides gratuits
 
