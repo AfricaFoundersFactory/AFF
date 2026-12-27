@@ -81,7 +81,7 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[12.5px] text-aff-muted">
+      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[14px] text-aff-muted">
         {t("demoNotice")}
       </div>
 
@@ -92,7 +92,7 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
             type="button"
             onClick={() => setTab(key)}
             className={
-              "rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors " +
+              "rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors " +
               (tab === key ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text")
             }
           >
@@ -109,7 +109,7 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
                 <select
                   value={postType}
                   onChange={(e) => setPostType(e.target.value as CommunityPostType)}
-                  className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[13px] text-aff-text"
+                  className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[14px] text-aff-text"
                 >
                   {COMMUNITY_POST_TYPES.map((type) => (
                     <option key={type} value={type}>
@@ -120,7 +120,7 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
                 <select
                   value={postTopic}
                   onChange={(e) => setPostTopic(e.target.value as CommunityTopicId)}
-                  className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[13px] text-aff-text"
+                  className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[14px] text-aff-text"
                 >
                   {COMMUNITY_TOPIC_IDS.map((topic) => (
                     <option key={topic} value={topic}>
@@ -128,13 +128,13 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
                     </option>
                   ))}
                 </select>
-                <label className="flex items-center gap-2 text-[13px] text-aff-muted">
+                <label className="flex items-center gap-2 text-[14px] text-aff-muted">
                   <input type="checkbox" checked={attachStartup} onChange={(e) => setAttachStartup(e.target.checked)} />
                   {t("composer.attachStartup")}
                 </label>
               </div>
               {attachStartup ? (
-                <p className="text-[11.5px] text-aff-muted">
+                <p className="text-[13px] text-aff-muted">
                   {exposure?.publicView.visible ? t("composer.startupWillShow") : t("composer.startupHiddenNotice")}
                 </p>
               ) : null}
@@ -142,14 +142,14 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
                 value={postTitle}
                 onChange={(e) => setPostTitle(e.target.value)}
                 placeholder={t("composer.titlePlaceholder")}
-                className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[13.5px] text-aff-text"
+                className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[14.5px] text-aff-text"
               />
               <textarea
                 value={postBody}
                 onChange={(e) => setPostBody(e.target.value)}
                 placeholder={t("composer.bodyPlaceholder")}
                 rows={3}
-                className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[13.5px] text-aff-text"
+                className="rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[14.5px] text-aff-text"
               />
               <div>
                 <Button onClick={submitPost} disabled={pending || !postBody.trim()}>
@@ -180,8 +180,8 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
               const joined = data.memberships.some((m) => m.circleId === circle.id);
               return (
                 <div key={circle.id} className="rounded-xl border border-aff-line bg-aff-bg p-4">
-                  <p className="text-[14px] font-semibold text-aff-text">{circle.name}</p>
-                  <p className="mt-1 text-[12.5px] text-aff-muted">{circle.description}</p>
+                  <p className="text-[15px] font-semibold text-aff-text">{circle.name}</p>
+                  <p className="mt-1 text-[14px] text-aff-muted">{circle.description}</p>
                   <div className="mt-3">
                     <Button
                       variant={joined ? "secondary" : "primary"}
@@ -215,11 +215,11 @@ export function CommunityView({ founderId, data }: { founderId: string; data: Co
                   <div key={event.id} className="rounded-xl border border-aff-line bg-aff-bg p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="text-[14px] font-semibold text-aff-text">{event.title}</p>
-                        <p className="mt-1 text-[12.5px] text-aff-muted">{event.description}</p>
-                        <p className="mt-1 text-[11.5px] text-aff-muted">{new Date(event.startsAt).toLocaleString()}</p>
+                        <p className="text-[15px] font-semibold text-aff-text">{event.title}</p>
+                        <p className="mt-1 text-[14px] text-aff-muted">{event.description}</p>
+                        <p className="mt-1 text-[13px] text-aff-muted">{new Date(event.startsAt).toLocaleString()}</p>
                         {event.linkedRoute ? (
-                          <p className="mt-1 text-[11.5px] text-aff-accent">{t("events.seeModule")}</p>
+                          <p className="mt-1 text-[13px] text-aff-accent">{t("events.seeModule")}</p>
                         ) : null}
                       </div>
                       {event.status === "UPCOMING" ? (
@@ -270,12 +270,12 @@ function PostCard({
   return (
     <div className="rounded-xl border border-aff-line bg-aff-bg p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[13px] font-semibold text-aff-text">{data.profilesByUserId[post.authorId] ?? "Community member"}</p>
-        <span className="rounded-full border border-aff-line px-2 py-0.5 text-[11px] text-aff-muted">{t(`postTypes.${post.type}`)}</span>
+        <p className="text-[14px] font-semibold text-aff-text">{data.profilesByUserId[post.authorId] ?? "Community member"}</p>
+        <span className="rounded-full border border-aff-line px-2 py-0.5 text-[13px] text-aff-muted">{t(`postTypes.${post.type}`)}</span>
       </div>
-      {post.title ? <p className="mt-1.5 text-[14.5px] font-semibold text-aff-text">{post.title}</p> : null}
-      <p className="mt-1 text-[13.5px] text-aff-text">{post.body}</p>
-      <p className="mt-2 text-[11px] text-aff-muted">{t(`topics.${post.topic}`)}</p>
+      {post.title ? <p className="mt-1.5 text-[15.5px] font-semibold text-aff-text">{post.title}</p> : null}
+      <p className="mt-1 text-[14.5px] text-aff-text">{post.body}</p>
+      <p className="mt-2 text-[13px] text-aff-muted">{t(`topics.${post.topic}`)}</p>
 
       <div className="mt-3 flex items-center gap-3">
         {COMMUNITY_REACTION_TYPES.map((reactionType) => {
@@ -297,7 +297,7 @@ function PostCard({
                 })
               }
               className={
-                "text-[12px] font-semibold transition-colors " +
+                "text-[13.5px] font-semibold transition-colors " +
                 (active ? "text-aff-accent" : "text-aff-muted hover:text-aff-accent")
               }
             >
@@ -310,7 +310,7 @@ function PostCard({
       {comments.length > 0 ? (
         <div className="mt-3 flex flex-col gap-2 border-t border-aff-line pt-3">
           {comments.map((comment) => (
-            <div key={comment.id} className={comment.parentId ? "ml-4 text-[12.5px]" : "text-[12.5px]"}>
+            <div key={comment.id} className={comment.parentId ? "ml-4 text-[14px]" : "text-[14px]"}>
               <span className="font-semibold text-aff-text">{data.profilesByUserId[comment.authorId] ?? "Community member"}: </span>
               <span className="text-aff-muted">{comment.status === "DELETED" ? t("comments.deleted") : comment.body}</span>
             </div>
@@ -323,7 +323,7 @@ function PostCard({
           value={commentDraft}
           onChange={(e) => setCommentDraft(e.target.value)}
           placeholder={t("comments.placeholder")}
-          className="flex-1 rounded-lg border border-aff-line bg-aff-bg2 px-3 py-1.5 text-[12.5px] text-aff-text"
+          className="flex-1 rounded-lg border border-aff-line bg-aff-bg2 px-3 py-1.5 text-[14px] text-aff-text"
         />
         <Button
           variant="secondary"

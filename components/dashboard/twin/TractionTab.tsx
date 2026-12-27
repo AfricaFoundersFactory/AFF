@@ -152,11 +152,11 @@ export function TractionTab({
       </SectionCard>
 
       <SectionCard title={t("detailsTitle")} editLabel={tm("edit")} onEdit={openDetails}>
-        <p className="mb-2 text-[14px] text-aff-text">{traction.narrative || "—"}</p>
-        <p className="mb-2 text-[13px] text-aff-muted">
+        <p className="mb-2 text-[15px] text-aff-text">{traction.narrative || "—"}</p>
+        <p className="mb-2 text-[14px] text-aff-muted">
           {t("field.majorCustomers")}: {traction.majorCustomers.join(", ") || "—"}
         </p>
-        <p className="text-[13px] text-aff-muted">
+        <p className="text-[14px] text-aff-muted">
           {t("field.commercialEvidence")}: {traction.commercialEvidence || "—"}
         </p>
       </SectionCard>

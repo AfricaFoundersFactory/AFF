@@ -18,7 +18,7 @@ export function ProgressCard({
           style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
         />
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[13px] text-aff-muted">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-aff-muted">
         <span>{completedLabel}</span>
         <span>{inProgressLabel}</span>
         <span>{remainingLabel}</span>

@@ -147,7 +147,7 @@ export function GoalsRisksTab({
                 editLabel={tm("edit")}
                 removeLabel={tm("remove")}
               >
-                {r.mitigation ? <p className="mt-2 text-[12.5px] text-aff-muted">{r.mitigation}</p> : null}
+                {r.mitigation ? <p className="mt-2 text-[14px] text-aff-muted">{r.mitigation}</p> : null}
               </ItemCard>
             ))}
           </div>

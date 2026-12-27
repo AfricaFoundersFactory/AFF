@@ -97,7 +97,8 @@ test("sign-in, legal pages and 404 share the look of the home page", async ({ pa
   for (const path of ["/fr/sign-in", "/fr/forgot-password", "/fr/terms", "/fr/privacy", "/fr/cookies", "/en/terms", "/fr/nimporte"]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(path.endsWith("nimporte") ? 404 : 200);
-    await expect(page.locator(".site .barre")).toHaveCSS("background-color", "rgb(142, 15, 63)");
+    await expect(page.locator(".site .barre")).toHaveCSS("background-color", "rgb(230, 240, 234)");
+    await expect(page.locator(".site h1").first()).toHaveCSS("font-family", /^Lexend/);
     expect(await page.locator("body").innerText(), path).not.toMatch(/Decision Room|Expert Pack|Pitch Live|Newsletter AFF|\u2014/);
     await noOverflow(page);
   }

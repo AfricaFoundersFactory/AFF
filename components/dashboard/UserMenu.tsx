@@ -27,7 +27,7 @@ export function UserMenu({ user }: { user: SessionUser }) {
         aria-expanded={open}
         aria-haspopup="menu"
         aria-label={t("openMenu")}
-        className="flex h-9 w-9 items-center justify-center rounded-full bg-aff-accent-soft text-[12.5px] font-semibold text-aff-accent"
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-aff-accent-soft text-[14px] font-semibold text-aff-accent"
       >
         {initials(user.name)}
       </button>
@@ -40,8 +40,8 @@ export function UserMenu({ user }: { user: SessionUser }) {
             className="absolute right-0 top-full z-30 mt-2 w-60 rounded-xl border border-aff-line bg-aff-bg2 p-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.35)]"
           >
             <div className="border-b border-aff-line px-3 py-2.5">
-              <div className="truncate text-[13.5px] font-semibold text-aff-text">{user.name}</div>
-              <div className="truncate text-[12px] text-aff-muted">{user.email}</div>
+              <div className="truncate text-[14.5px] font-semibold text-aff-text">{user.name}</div>
+              <div className="truncate text-[13.5px] text-aff-muted">{user.email}</div>
             </div>
             <div className="flex flex-col py-1.5">
               <Link
@@ -49,7 +49,7 @@ export function UserMenu({ user }: { user: SessionUser }) {
                 role="menuitem"
                 onClick={() => setOpen(false)}
                 className={cn(
-                  "rounded-lg px-3 py-2.5 text-[13.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text",
+                  "rounded-lg px-3 py-2.5 text-[14.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text",
                 )}
               >
                 {t("profile")}
@@ -58,7 +58,7 @@ export function UserMenu({ user }: { user: SessionUser }) {
                 href="/dashboard/settings"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-[13.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text"
+                className="rounded-lg px-3 py-2.5 text-[14.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text"
               >
                 {t("workspaceSettings")}
               </Link>
@@ -68,7 +68,7 @@ export function UserMenu({ user }: { user: SessionUser }) {
                 href="/sign-in"
                 role="menuitem"
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-[13.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text"
+                className="block rounded-lg px-3 py-2.5 text-[14.5px] text-aff-muted transition-colors hover:bg-aff-bg hover:text-aff-text"
               >
                 {t("signOut")}
               </Link>

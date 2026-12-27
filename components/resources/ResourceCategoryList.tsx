@@ -4,7 +4,7 @@ export function ResourceCategoryList({ categories }: { categories: string[] }) {
       {categories.map((cat) => (
         <div
           key={cat}
-          className="rounded-lg border border-aff-line px-4 py-2.5 text-[12.5px] font-semibold tracking-[0.04em] text-aff-text"
+          className="rounded-lg border border-aff-line px-4 py-2.5 text-[14px] font-semibold text-aff-text"
         >
           {cat}
         </div>

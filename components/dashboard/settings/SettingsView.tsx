@@ -48,25 +48,25 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
       <DashboardSection title={t("sections.personal")}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <p className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">{t("personal.name").toUpperCase()}</p>
-            <p className="mt-1 text-[14px] text-aff-text">{data.user.name}</p>
+            <p className="text-[13px] font-semibold text-aff-muted">{t("personal.name")}</p>
+            <p className="mt-1 text-[15px] text-aff-text">{data.user.name}</p>
           </div>
           <div>
-            <p className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">{t("personal.email").toUpperCase()}</p>
-            <p className="mt-1 text-[14px] text-aff-text">{data.user.email}</p>
+            <p className="text-[13px] font-semibold text-aff-muted">{t("personal.email")}</p>
+            <p className="mt-1 text-[15px] text-aff-text">{data.user.email}</p>
           </div>
         </div>
-        <p className="mt-3 text-[12px] text-aff-muted">{t("personal.digitalTwinHint")}</p>
+        <p className="mt-3 text-[13.5px] text-aff-muted">{t("personal.digitalTwinHint")}</p>
       </DashboardSection>
 
       <DashboardSection title={t("sections.language")}>
-        <p className="mb-3 text-[12.5px] text-aff-muted">{t("language.hint")}</p>
+        <p className="mb-3 text-[14px] text-aff-muted">{t("language.hint")}</p>
         <LanguageSwitcher />
       </DashboardSection>
 
       <DashboardSection title={t("sections.privacy")}>
         <div className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5 text-[13px]">
+          <label className="flex flex-col gap-1.5 text-[14px]">
             <span className="font-semibold text-aff-text">{t("privacy.profileVisibility")}</span>
             <select
               value={founderSettings.profileVisibility}
@@ -88,7 +88,7 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-[13px] text-aff-text">
+          <label className="flex items-center gap-2 text-[14px] text-aff-text">
             <input
               type="checkbox"
               checked={founderSettings.allowCommunityDiscovery}
@@ -104,7 +104,7 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
             {t("privacy.allowCommunityDiscovery")}
           </label>
 
-          <label className="flex items-center gap-2 text-[13px] text-aff-text">
+          <label className="flex items-center gap-2 text-[14px] text-aff-text">
             <input
               type="checkbox"
               checked={founderSettings.allowExpertDiscovery}
@@ -123,9 +123,9 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
       </DashboardSection>
 
       <DashboardSection title={t("sections.community")}>
-        <p className="mb-3 text-[12.5px] text-aff-muted">{t("community.startupScopedHint", { startup: activeStartup.twin.identity.name })}</p>
+        <p className="mb-3 text-[14px] text-aff-muted">{t("community.startupScopedHint", { startup: activeStartup.twin.identity.name })}</p>
         <div className="flex flex-col gap-4">
-          <label className="flex items-center gap-2 text-[13px] text-aff-text">
+          <label className="flex items-center gap-2 text-[14px] text-aff-text">
             <input
               type="checkbox"
               checked={startupSettings.showStartupInCommunity}
@@ -141,7 +141,7 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
             {t("community.showStartup")}
           </label>
 
-          <label className="flex flex-col gap-1.5 text-[13px]">
+          <label className="flex flex-col gap-1.5 text-[14px]">
             <span className="font-semibold text-aff-text">{t("community.startupVisibility")}</span>
             <select
               value={startupSettings.startupVisibility}
@@ -163,7 +163,7 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
             </select>
           </label>
 
-          <label className="flex items-center gap-2 text-[13px] text-aff-text">
+          <label className="flex items-center gap-2 text-[14px] text-aff-text">
             <input
               type="checkbox"
               checked={startupSettings.showEventParticipation}
@@ -182,9 +182,9 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
       </DashboardSection>
 
       <DashboardSection title={t("sections.notifications")}>
-        <p className="mb-3 text-[12.5px] text-aff-muted">{t("notifications.emailUnsupportedNotice")}</p>
+        <p className="mb-3 text-[14px] text-aff-muted">{t("notifications.emailUnsupportedNotice")}</p>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[420px] text-left text-[12.5px]">
+          <table className="w-full min-w-[420px] text-left text-[14px]">
             <thead>
               <tr className="text-aff-muted">
                 <th className="py-1.5 font-semibold">{t("notifications.family")}</th>
@@ -224,11 +224,11 @@ export function SettingsView({ data }: { data: SettingsViewData }) {
       </DashboardSection>
 
       <DashboardSection title={t("sections.security")}>
-        <p className="text-[12.5px] text-aff-muted">{t("security.notice")}</p>
+        <p className="text-[14px] text-aff-muted">{t("security.notice")}</p>
       </DashboardSection>
 
       <DashboardSection title={t("sections.account")}>
-        <div className="flex flex-col gap-2 text-[12.5px] text-aff-muted">
+        <div className="flex flex-col gap-2 text-[14px] text-aff-muted">
           <p>{t("account.exportUnavailable")}</p>
           <p>{t("account.deleteUnavailable")}</p>
           <p>{t("account.persistenceNotice")}</p>

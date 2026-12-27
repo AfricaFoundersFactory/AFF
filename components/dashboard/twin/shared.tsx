@@ -7,7 +7,7 @@ export function ProfileCompletionBar({ pct, label }: { pct: number; label: strin
   return (
     <div>
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="text-[13px] font-semibold text-aff-muted">{label}</span>
+        <span className="text-[14px] font-semibold text-aff-muted">{label}</span>
         <span className="font-heading text-lg font-semibold text-aff-text">{pct}%</span>
       </div>
       <div className="h-2 w-full overflow-hidden rounded-full bg-aff-line/50">
@@ -35,21 +35,21 @@ export function MissingInfoList({
 }) {
   return (
     <div>
-      <div className="mb-3 text-[13px] font-semibold text-aff-muted">{title}</div>
+      <div className="mb-3 text-[14px] font-semibold text-aff-muted">{title}</div>
       {items.length > 0 ? (
         <ul className="mb-4 flex flex-col gap-1.5">
           {items.map((item) => (
-            <li key={item} className="flex items-center gap-2 text-[13.5px] text-aff-text">
+            <li key={item} className="flex items-center gap-2 text-[14.5px] text-aff-text">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
               {item}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mb-4 text-[13.5px] text-aff-muted">{emptyLabel}</p>
+        <p className="mb-4 text-[14.5px] text-aff-muted">{emptyLabel}</p>
       )}
       {ctaLabel && ctaHref ? (
-        <ButtonLink href={ctaHref} variant="secondary" className="px-4 py-2.5 text-[13px]">
+        <ButtonLink href={ctaHref} variant="secondary" className="px-4 py-2.5 text-[14px]">
           {ctaLabel}
         </ButtonLink>
       ) : null}
@@ -76,7 +76,7 @@ export function SectionTabs({
           aria-selected={tab.key === active}
           onClick={() => onChange(tab.key)}
           className={cn(
-            "shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-[13.5px] font-semibold transition-colors",
+            "shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-[14.5px] font-semibold transition-colors",
             tab.key === active
               ? "border-aff-accent text-aff-text"
               : "border-transparent text-aff-muted hover:text-aff-text",
@@ -92,8 +92,8 @@ export function SectionTabs({
 export function DetailRow({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5 border-b border-aff-line py-3 last:border-0 sm:flex-row sm:items-baseline sm:justify-between">
-      <span className="text-[12.5px] font-semibold text-aff-muted">{label}</span>
-      <span className="text-[14px] text-aff-text sm:text-right">{value}</span>
+      <span className="text-[14px] font-semibold text-aff-muted">{label}</span>
+      <span className="text-[15px] text-aff-text sm:text-right">{value}</span>
     </div>
   );
 }
@@ -112,11 +112,11 @@ export function SectionCard({
   return (
     <div className="rounded-2xl border border-aff-line bg-aff-bg2 p-5 sm:p-6">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-heading text-[13px] font-semibold tracking-[0.08em] text-aff-muted">
-          {title.toUpperCase()}
+        <h2 className="font-heading text-[17px] font-semibold">
+          {title}
         </h2>
         {onEdit && editLabel ? (
-          <Button type="button" variant="ghost" onClick={onEdit} className="px-3 py-1.5 text-[12.5px]">
+          <Button type="button" variant="ghost" onClick={onEdit} className="px-3 py-1.5 text-[14px]">
             {editLabel}
           </Button>
         ) : null}
@@ -147,14 +147,14 @@ export function ItemCard({
     <div className="rounded-xl border border-aff-line bg-aff-bg p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <div className="text-[14px] font-semibold text-aff-text">{title}</div>
-          {subtitle ? <div className="text-[12.5px] text-aff-muted">{subtitle}</div> : null}
+          <div className="text-[15px] font-semibold text-aff-text">{title}</div>
+          {subtitle ? <div className="text-[14px] text-aff-muted">{subtitle}</div> : null}
         </div>
         <div className="flex shrink-0 gap-1">
-          <Button type="button" variant="ghost" onClick={onEdit} className="px-2.5 py-1.5 text-[12px]">
+          <Button type="button" variant="ghost" onClick={onEdit} className="px-2.5 py-1.5 text-[13.5px]">
             {editLabel}
           </Button>
-          <Button type="button" variant="ghost" onClick={onRemove} className="px-2.5 py-1.5 text-[12px] text-red-400">
+          <Button type="button" variant="ghost" onClick={onRemove} className="px-2.5 py-1.5 text-[13.5px] text-red-400">
             {removeLabel}
           </Button>
         </div>

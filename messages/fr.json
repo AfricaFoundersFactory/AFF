@@ -24,10 +24,10 @@
     "mission": "Plateforme de diagnostic, de ressources et d'accompagnement stratégique pour bâtir des entreprises durables en Afrique.",
     "operatorLine": "Plateforme exploitée par CI Drone & Robotics.",
     "signature": "By Wakama Edge Ventures US",
-    "colExplore": "OFFRES & OUTILS",
-    "colCommunity": "COMMUNAUTÉ",
-    "colResources": "RESSOURCES",
-    "colCompany": "À PROPOS",
+    "colExplore": "Offres et outils",
+    "colCommunity": "Communauté",
+    "colResources": "Ressources",
+    "colCompany": "À propos",
     "scoring": "AFF Score (Gratuit)",
     "joinLink": "Rejoindre le réseau",
     "whoCanJoin": "Profils de la communauté",
@@ -262,7 +262,7 @@
       "impact": "Impact"
     },
     "readiness": {
-      "eyebrow": "AFF SCORE",
+      "eyebrow": "AFF Score",
       "scoreSuffix": "/ 100",
       "sinceLastAssessment": "+{delta} depuis la dernière évaluation",
       "stageLabel": "Étape",
@@ -730,7 +730,7 @@
       "autosaveSaved": "● Sauvegardé à l'instant"
     },
     "nextBestAction": {
-      "eyebrow": "PROCHAINE ACTION PRIORITAIRE",
+      "eyebrow": "Prochaine action prioritaire",
       "effortLabel": "Effort estimé",
       "impactLabel": "Impact potentiel",
       "minutes": "{minutes} min",
@@ -864,7 +864,7 @@
       }
     },
     "profileCompletion": {
-      "eyebrow": "COMPLÉTUDE DU PROFIL",
+      "eyebrow": "Complétude du profil",
       "label": "Complétude du profil",
       "disclaimer": "Mesure si votre profil startup est renseigné, distinct de votre AFF Score.",
       "cta": "Compléter le profil",
@@ -1924,7 +1924,7 @@
         "stop": "Arrêter",
         "structureTitle": "Structure recommandée",
         "scriptTitle": "Script du pitch",
-        "selfAssessmentTitle": "AUTO-ÉVALUATION",
+        "selfAssessmentTitle": "Auto-évaluation",
         "selfAssessmentDisclaimer": "Il s'agit de votre propre évaluation, pas d'une évaluation AFF : elle n'affecte jamais votre score de Pitch Readiness.",
         "ratings": {
           "clarity": "Clarté",
@@ -2029,7 +2029,7 @@
         "noPitchBody": "Créez votre pitch dans le Pitch Lab avant de préparer Pitch Live."
       },
       "commandCenter": {
-        "title": "PRÉPARATION DU PITCH",
+        "title": "Préparation du pitch",
         "sectionsNeedAttention": "{count} sections à retravailler",
         "continueCta": "Continuer le pitch",
         "startCta": "Démarrer le Pitch Lab",

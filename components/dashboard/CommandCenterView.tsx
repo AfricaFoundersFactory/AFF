@@ -96,7 +96,7 @@ export function CommandCenterView({
 
   return (
     <div className="mx-auto flex max-w-[1100px] flex-col gap-6">
-      <p className="text-[12px] text-aff-muted">{t("demoDataNotice")}</p>
+      <p className="text-[13.5px] text-aff-muted">{t("demoDataNotice")}</p>
 
       {/* Header — name, startup context, discreet Mentor access */}
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -104,12 +104,12 @@ export function CommandCenterView({
           <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">
             {t(`greeting.${greetingKey(new Date().getHours())}`, { name: user.name.split(" ")[0] })}
           </h1>
-          <p className="mt-1.5 text-[14.5px] text-aff-muted">
+          <p className="mt-1.5 text-[15.5px] text-aff-muted">
             {startup.twin.identity.name} · {tStage(startup.twin.identity.stage)} · {startup.twin.identity.industry} ·{" "}
             {startup.twin.identity.country}
           </p>
         </div>
-        <ButtonLink href="/mentor" variant="secondary" className="px-4 py-2.5 text-[13px]">
+        <ButtonLink href="/mentor" variant="secondary" className="px-4 py-2.5 text-[14px]">
           {tMentor("cta")}
         </ButtonLink>
       </div>
@@ -119,19 +119,19 @@ export function CommandCenterView({
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-[560px]">
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-aff-accent">
+              <span className="text-[13px] font-bold text-aff-accent">
                 {tNextStep("eyebrow")}
               </span>
-              <span className="rounded-[var(--radius-aff-pill)] bg-aff-accent-soft px-3 py-1 text-[12px] font-semibold text-aff-accent-ink">
+              <span className="rounded-[var(--radius-aff-pill)] bg-aff-accent-soft px-3 py-1 text-[13.5px] font-semibold text-aff-accent-ink">
                 {tNextStep("minutesPill", { minutes: nextBestAction.estimatedEffortMinutes })}
               </span>
             </div>
             <h2 className="mb-1.5 font-heading text-[20px] font-semibold text-aff-text sm:text-[22px]">
               {nextBestAction.title}
             </h2>
-            <p className="text-[14px] text-aff-muted">{nextBestAction.description}</p>
+            <p className="text-[15px] text-aff-muted">{nextBestAction.description}</p>
           </div>
-          <ButtonLink href={`/dashboard/${nextBestAction.linkedModule}`} className="shrink-0 px-6 py-3.5 text-[14px]">
+          <ButtonLink href={`/dashboard/${nextBestAction.linkedModule}`} className="shrink-0 px-6 py-3.5 text-[15px]">
             {tNextStep("cta")} →
           </ButtonLink>
         </div>
@@ -140,19 +140,19 @@ export function CommandCenterView({
       {/* 4 essential KPIs — Momentum is NEVER a /100 score */}
       <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
         <Card padding="sm">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-aff-muted">
+          <div className="text-[13px] font-semibold text-aff-muted">
             {tMomentum("eyebrow")}
           </div>
           <div className="mt-2">
             <MomentumPill level={momentum.level}>{momentumLabel}</MomentumPill>
           </div>
-          <div className="mt-2 text-[12px] text-aff-muted">
+          <div className="mt-2 text-[13.5px] text-aff-muted">
             {tMomentum("actionsCount", { count: momentum.actionsThisWeekCount })}
           </div>
         </Card>
 
         <Card padding="sm">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-aff-muted">
+          <div className="text-[13px] font-semibold text-aff-muted">
             {t("readiness.eyebrow")}
           </div>
           <Stat value={readiness?.overallScore ?? "—"} suffix={t("readiness.scoreSuffix")} size="sm" className="mt-1" />
@@ -162,16 +162,16 @@ export function CommandCenterView({
         </Card>
 
         <Card padding="sm">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-aff-muted">
+          <div className="text-[13px] font-semibold text-aff-muted">
             {tLab("eyebrow")}
           </div>
           <Stat value={lab.answeredCount} suffix={`/ ${lab.totalCount} ex.`} size="sm" className="mt-1" />
           <ProgressMeter value={lab.totalCount === 0 ? 0 : (lab.answeredCount / lab.totalCount) * 100} className="mt-2" />
-          <div className="mt-2 text-[12px] text-aff-muted">{tLab("autosaveNotice")}</div>
+          <div className="mt-2 text-[13.5px] text-aff-muted">{tLab("autosaveNotice")}</div>
         </Card>
 
         <Card padding="sm">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-aff-muted">
+          <div className="text-[13px] font-semibold text-aff-muted">
             {t("roadmapProgress.title")}
           </div>
           <Stat value={roadmap ? `${Math.round(roadmap.progressPct)}` : "—"} suffix="%" size="sm" className="mt-1" />
@@ -182,7 +182,7 @@ export function CommandCenterView({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Mes 3 priorités */}
         <DashboardSection title={t("thisWeek.title")} action={
-          <Link href="/dashboard/roadmap" className="text-[12.5px] font-semibold text-aff-accent hover:text-aff-accent-hover">
+          <Link href="/dashboard/roadmap" className="text-[14px] font-semibold text-aff-accent hover:text-aff-accent-hover">
             {t("thisWeek.cta")}
           </Link>
         }>
@@ -195,7 +195,7 @@ export function CommandCenterView({
                 >
                   <div
                     className={cn(
-                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold",
+                      "flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13.5px] font-bold",
                       task.status === "done" ? "bg-aff-violet text-white" : "bg-aff-accent-soft text-aff-accent-ink",
                     )}
                   >
@@ -204,13 +204,13 @@ export function CommandCenterView({
                   <div className="min-w-0 flex-1">
                     <div
                       className={cn(
-                        "truncate text-[14px] font-semibold",
+                        "truncate text-[15px] font-semibold",
                         task.status === "done" ? "text-aff-muted line-through" : "text-aff-text",
                       )}
                     >
                       {task.title}
                     </div>
-                    <div className="text-[12.5px] text-aff-muted">
+                    <div className="text-[14px] text-aff-muted">
                       {statusLabel(task.status)}
                       {task.dueDate ? ` · ${formatDate(task.dueDate)}` : ""}
                     </div>
@@ -229,19 +229,19 @@ export function CommandCenterView({
             AFF_R03_DESIGN_SYSTEM.md, "cascade pitfalls"). */}
         <div className="flex flex-col justify-between rounded-[var(--radius-aff-lg)] border border-aff-periwinkle/40 bg-aff-accent-soft p-6 shadow-[var(--shadow-aff-card)] sm:p-8">
           <div>
-            <span className="text-[11.5px] font-bold uppercase tracking-[0.08em] text-aff-accent">
+            <span className="text-[13px] font-bold text-aff-accent">
               {tRecentProgress("eyebrow")}
             </span>
             <h3 className="mt-2 font-heading text-[17px] font-semibold text-aff-text">
               {tRecentProgress("title", { count: momentum.actionsThisWeekCount })}
             </h3>
-            <p className="mt-2 text-[13.5px] text-aff-accent-ink">{tRecentProgress("body")}</p>
+            <p className="mt-2 text-[14.5px] text-aff-accent-ink">{tRecentProgress("body")}</p>
           </div>
           <div className="mt-4 flex flex-wrap gap-2.5">
-            <ButtonLink href="/dashboard/readiness" variant="secondary" className="px-4 py-2 text-[13px]">
+            <ButtonLink href="/dashboard/readiness" variant="secondary" className="px-4 py-2 text-[14px]">
               {tRecentProgress("viewScoreCta")}
             </ButtonLink>
-            <ButtonLink href="/mentor" variant="secondary" className="px-4 py-2 text-[13px]">
+            <ButtonLink href="/mentor" variant="secondary" className="px-4 py-2 text-[14px]">
               {tMentor("helpCta")} →
             </ButtonLink>
           </div>
@@ -254,7 +254,7 @@ export function CommandCenterView({
           <div className="flex items-center gap-2">
             {journeySteps.map((step, i) => (
               <div key={step.key} className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5 whitespace-nowrap text-[12.5px] font-semibold">
+                <div className="flex items-center gap-1.5 whitespace-nowrap text-[14px] font-semibold">
                   <span
                     className={cn(
                       "h-2.5 w-2.5 rounded-full",
@@ -272,7 +272,7 @@ export function CommandCenterView({
           {/* Wrapper carries the responsive visibility, not the Button
               itself — see DashboardTopbar.tsx comment for why. */}
           <div className="hidden shrink-0 sm:block">
-            <ButtonLink href="/mentor" variant="secondary" className="px-3.5 py-2 text-[12.5px]">
+            <ButtonLink href="/mentor" variant="secondary" className="px-3.5 py-2 text-[14px]">
               {tMentor("helpCta")}
             </ButtonLink>
           </div>
@@ -286,7 +286,7 @@ export function CommandCenterView({
           type="button"
           onClick={() => setAdvancedOpen((v) => !v)}
           aria-expanded={advancedOpen}
-          className="flex w-full items-center justify-between rounded-[var(--radius-aff-sm)] border border-aff-line bg-aff-bg2 px-5 py-3.5 text-left text-[14px] font-semibold text-aff-text hover:bg-aff-bg"
+          className="flex w-full items-center justify-between rounded-[var(--radius-aff-sm)] border border-aff-line bg-aff-bg2 px-5 py-3.5 text-left text-[15px] font-semibold text-aff-text hover:bg-aff-bg"
         >
           <span>{tAdvanced("title")}</span>
           <ChevronDownIcon className={cn("h-4 w-4 transition-transform duration-200", advancedOpen ? "rotate-180" : "")} />
@@ -313,8 +313,8 @@ export function CommandCenterView({
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <DashboardSection title={t("profileCompletion.eyebrow")}>
                 <ProfileCompletionBar pct={profileCompletion.overallPct} label={t("profileCompletion.label")} />
-                <p className="mt-3 text-[12.5px] text-aff-muted">{t("profileCompletion.disclaimer")}</p>
-                <ButtonLink href="/dashboard/startup" variant="secondary" className="mt-5 px-4 py-2.5 text-[13.5px]">
+                <p className="mt-3 text-[14px] text-aff-muted">{t("profileCompletion.disclaimer")}</p>
+                <ButtonLink href="/dashboard/startup" variant="secondary" className="mt-5 px-4 py-2.5 text-[14.5px]">
                   {t("profileCompletion.cta")}
                 </ButtonLink>
               </DashboardSection>
@@ -333,7 +333,7 @@ export function CommandCenterView({
             <DashboardSection
               title={t("roadmapProgress.title")}
               action={
-                <Link href="/dashboard/roadmap" className="text-[12.5px] font-semibold text-aff-accent hover:text-aff-accent-hover">
+                <Link href="/dashboard/roadmap" className="text-[14px] font-semibold text-aff-accent hover:text-aff-accent-hover">
                   {t("roadmapProgress.cta")}
                 </Link>
               }
@@ -372,10 +372,10 @@ export function CommandCenterView({
                         className="flex items-start justify-between gap-3 border-b border-aff-line py-3.5 last:border-0 last:pb-0"
                       >
                         <div>
-                          <div className="text-[13.5px] font-semibold text-aff-text">{event.title}</div>
-                          <div className="text-[12.5px] text-aff-muted">{t(`upcoming.kinds.${event.kind}`)}</div>
+                          <div className="text-[14.5px] font-semibold text-aff-text">{event.title}</div>
+                          <div className="text-[14px] text-aff-muted">{t(`upcoming.kinds.${event.kind}`)}</div>
                         </div>
-                        <div className="shrink-0 text-[12.5px] text-aff-muted">{formatDate(event.date)}</div>
+                        <div className="shrink-0 text-[14px] text-aff-muted">{formatDate(event.date)}</div>
                       </div>
                     ))}
                   </div>
@@ -389,20 +389,20 @@ export function CommandCenterView({
               {pitch ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-[14px] font-semibold text-aff-text">{pitch.title}</div>
-                    <div className="mt-1 text-[13px] text-aff-muted">
+                    <div className="text-[15px] font-semibold text-aff-text">{pitch.title}</div>
+                    <div className="mt-1 text-[14px] text-aff-muted">
                       {tPitch("overview.readinessLabel")}: {pitch.readinessScore !== undefined ? `${pitch.readinessScore}/100` : "—"} ·{" "}
                       {tPitch("commandCenter.sectionsNeedAttention", { count: pitch.sectionsNeedingAttention })}
                     </div>
                   </div>
-                  <ButtonLink href="/dashboard/pitch" variant="secondary" className="px-4 py-2.5 text-[13px]">
+                  <ButtonLink href="/dashboard/pitch" variant="secondary" className="px-4 py-2.5 text-[14px]">
                     {tPitch("commandCenter.continueCta")}
                   </ButtonLink>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[13.5px] text-aff-muted">{tPitch("commandCenter.noPitchBody")}</p>
-                  <ButtonLink href="/dashboard/pitch" className="px-4 py-2.5 text-[13px]">
+                  <p className="text-[14.5px] text-aff-muted">{tPitch("commandCenter.noPitchBody")}</p>
+                  <ButtonLink href="/dashboard/pitch" className="px-4 py-2.5 text-[14px]">
                     {tPitch("commandCenter.startCta")}
                   </ButtonLink>
                 </div>
@@ -414,10 +414,10 @@ export function CommandCenterView({
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tFinancials("commandCenter.runwayLabel").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tFinancials("commandCenter.runwayLabel")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">
                         {financials.runway.status === "calculated"
                           ? tFinancials("metrics.runwayMonths", { months: Math.round(financials.runway.months * 10) / 10 })
                           : financials.runway.status === "sustainable"
@@ -426,30 +426,30 @@ export function CommandCenterView({
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tFinancials("commandCenter.lastUpdatedLabel").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tFinancials("commandCenter.lastUpdatedLabel")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">
                         {financials.lastUpdatedAt ? formatDate(financials.lastUpdatedAt) : "—"}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tFinancials("commandCenter.dataRoomLabel").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tFinancials("commandCenter.dataRoomLabel")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">
                         {Math.round(financials.dataRoomCompletionPct * financials.dataRoomRequiredTotal)}/{financials.dataRoomRequiredTotal}
                       </div>
                     </div>
                   </div>
-                  <ButtonLink href="/dashboard/financials" variant="secondary" className="px-4 py-2.5 text-[13px]">
+                  <ButtonLink href="/dashboard/financials" variant="secondary" className="px-4 py-2.5 text-[14px]">
                     {tFinancials("commandCenter.viewCta")}
                   </ButtonLink>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[13.5px] text-aff-muted">{tFinancials("commandCenter.noDataBody")}</p>
-                  <ButtonLink href="/dashboard/financials" className="px-4 py-2.5 text-[13px]">
+                  <p className="text-[14.5px] text-aff-muted">{tFinancials("commandCenter.noDataBody")}</p>
+                  <ButtonLink href="/dashboard/financials" className="px-4 py-2.5 text-[14px]">
                     {tFinancials("commandCenter.startCta")}
                   </ButtonLink>
                 </div>
@@ -460,25 +460,25 @@ export function CommandCenterView({
               {expertSupport.openNeedsCount > 0 ? (
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-[13.5px] text-aff-text">
+                    <p className="text-[14.5px] text-aff-text">
                       {tExperts("commandCenter.needsBody", { count: expertSupport.openNeedsCount })}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {expertSupport.topCategories.map((category) => (
-                        <span key={category} className="rounded-full border border-aff-line px-2.5 py-1 text-[11.5px] text-aff-text">
+                        <span key={category} className="rounded-full border border-aff-line px-2.5 py-1 text-[13px] text-aff-text">
                           {tExperts(`expertise.${category}`)}
                         </span>
                       ))}
                     </div>
                   </div>
-                  <ButtonLink href="/dashboard/experts" className="px-4 py-2.5 text-[13px]">
+                  <ButtonLink href="/dashboard/experts" className="px-4 py-2.5 text-[14px]">
                     {tExperts("commandCenter.findCta")}
                   </ButtonLink>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[13.5px] text-aff-muted">{tExperts("commandCenter.noNeedsBody")}</p>
-                  <ButtonLink href="/dashboard/experts" variant="secondary" className="px-4 py-2.5 text-[13px]">
+                  <p className="text-[14.5px] text-aff-muted">{tExperts("commandCenter.noNeedsBody")}</p>
+                  <ButtonLink href="/dashboard/experts" variant="secondary" className="px-4 py-2.5 text-[14px]">
                     {tExperts("commandCenter.exploreCta")}
                   </ButtonLink>
                 </div>
@@ -490,42 +490,42 @@ export function CommandCenterView({
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tInvestors("commandCenter.activeRelationships").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tInvestors("commandCenter.activeRelationships")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">{fundraisingPipeline.activeRelationshipsCount}</div>
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">{fundraisingPipeline.activeRelationshipsCount}</div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tInvestors("commandCenter.nextFollowUp").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tInvestors("commandCenter.nextFollowUp")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">
                         {fundraisingPipeline.nextFollowUpAt ? formatDate(fundraisingPipeline.nextFollowUpAt) : tInvestors("commandCenter.none")}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tInvestors("commandCenter.introRequests").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tInvestors("commandCenter.introRequests")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">{fundraisingPipeline.pendingIntroductionRequestsCount}</div>
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">{fundraisingPipeline.pendingIntroductionRequestsCount}</div>
                     </div>
                     <div>
-                      <div className="text-[11.5px] font-semibold tracking-[0.06em] text-aff-muted">
-                        {tInvestors("commandCenter.currentRound").toUpperCase()}
+                      <div className="text-[13px] font-semibold text-aff-muted">
+                        {tInvestors("commandCenter.currentRound")}
                       </div>
-                      <div className="mt-1 text-[14.5px] font-semibold text-aff-text">
+                      <div className="mt-1 text-[15.5px] font-semibold text-aff-text">
                         {fundraisingPipeline.currentRoundName ?? tInvestors("commandCenter.none")}
                       </div>
                     </div>
                   </div>
-                  <ButtonLink href="/dashboard/investors" variant="secondary" className="px-4 py-2.5 text-[13px]">
+                  <ButtonLink href="/dashboard/investors" variant="secondary" className="px-4 py-2.5 text-[14px]">
                     {tInvestors("commandCenter.viewAll")}
                   </ButtonLink>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[13.5px] text-aff-muted">{tInvestors("commandCenter.empty")}</p>
-                  <ButtonLink href="/dashboard/investors" className="px-4 py-2.5 text-[13px]">
+                  <p className="text-[14.5px] text-aff-muted">{tInvestors("commandCenter.empty")}</p>
+                  <ButtonLink href="/dashboard/investors" className="px-4 py-2.5 text-[14px]">
                     {tInvestors("commandCenter.viewAll")}
                   </ButtonLink>
                 </div>
@@ -550,19 +550,19 @@ export function CommandCenterView({
 
               <DashboardSection title={t("quickActions.title")}>
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <ButtonLink href="/dashboard/startup" variant="secondary" className="justify-center px-4 py-3 text-[13px]">
+                  <ButtonLink href="/dashboard/startup" variant="secondary" className="justify-center px-4 py-3 text-[14px]">
                     {t("quickActions.updateStartup")}
                   </ButtonLink>
-                  <ButtonLink href="/dashboard/data-room" variant="secondary" className="justify-center px-4 py-3 text-[13px]">
+                  <ButtonLink href="/dashboard/data-room" variant="secondary" className="justify-center px-4 py-3 text-[14px]">
                     {t("quickActions.uploadDocument")}
                   </ButtonLink>
-                  <ButtonLink href="/dashboard/readiness" variant="secondary" className="justify-center px-4 py-3 text-[13px]">
+                  <ButtonLink href="/dashboard/readiness" variant="secondary" className="justify-center px-4 py-3 text-[14px]">
                     {t("quickActions.addMetric")}
                   </ButtonLink>
-                  <ButtonLink href="/dashboard/experts" variant="secondary" className="justify-center px-4 py-3 text-[13px]">
+                  <ButtonLink href="/dashboard/experts" variant="secondary" className="justify-center px-4 py-3 text-[14px]">
                     {t("quickActions.askExpertReview")}
                   </ButtonLink>
-                  <ButtonLink href="/dashboard/pitch" variant="secondary" className="col-span-2 justify-center px-4 py-3 text-[13px]">
+                  <ButtonLink href="/dashboard/pitch" variant="secondary" className="col-span-2 justify-center px-4 py-3 text-[14px]">
                     {t("quickActions.preparePitch")}
                   </ButtonLink>
                 </div>

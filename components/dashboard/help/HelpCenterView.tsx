@@ -43,7 +43,7 @@ export function HelpCenterView({ articles, contextualHelpMap }: { articles: Help
     <div className="mx-auto flex max-w-[1000px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       {contextualArticle && (
@@ -58,12 +58,12 @@ export function HelpCenterView({ articles, contextualHelpMap }: { articles: Help
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3 text-[14px] text-aff-text focus:border-aff-accent"
+            className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3 text-[15px] text-aff-text focus:border-aff-accent"
           />
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value as HelpCategory | "")}
-            className="rounded-lg border border-aff-line bg-aff-bg2 px-3 py-3 text-[13.5px] text-aff-text"
+            className="rounded-lg border border-aff-line bg-aff-bg2 px-3 py-3 text-[14.5px] text-aff-text"
           >
             <option value="">{t("allCategories")}</option>
             {CATEGORIES.map((c) => (
@@ -95,8 +95,8 @@ export function HelpCenterView({ articles, contextualHelpMap }: { articles: Help
       </DashboardSection>
 
       <DashboardSection title={t("contactTitle")}>
-        <p className="text-[13.5px] text-aff-muted">{t("contactHonestCopy")}</p>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2 inline-block text-[13.5px] font-semibold text-aff-accent hover:text-aff-accent-hover">
+        <p className="text-[14.5px] text-aff-muted">{t("contactHonestCopy")}</p>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2 inline-block text-[14.5px] font-semibold text-aff-accent hover:text-aff-accent-hover">
           {CONTACT_EMAIL}
         </a>
       </DashboardSection>
@@ -124,10 +124,10 @@ function ArticleRow({
         onClick={() => setExpandedId(isOpen ? undefined : article.id)}
         className="flex w-full items-center justify-between gap-2 text-left"
       >
-        <span className="text-[14px] font-semibold text-aff-text">{article.title[locale]}</span>
-        <span className="text-[12px] text-aff-muted">{isOpen ? "−" : "+"}</span>
+        <span className="text-[15px] font-semibold text-aff-text">{article.title[locale]}</span>
+        <span className="text-[13.5px] text-aff-muted">{isOpen ? "−" : "+"}</span>
       </button>
-      {isOpen && <p className="mt-2 text-[13px] leading-relaxed text-aff-muted">{article.body[locale]}</p>}
+      {isOpen && <p className="mt-2 text-[14px] leading-relaxed text-aff-muted">{article.body[locale]}</p>}
     </div>
   );
 }

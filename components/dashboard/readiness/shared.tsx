@@ -21,14 +21,14 @@ const CRITERION_STATUS_CLASSES: Record<CriterionStatus, string> = {
 };
 
 export function DimensionStatusLabel({ status, label }: { status: DimensionStatus; label: string }) {
-  return <span className={cn("text-[12.5px] font-semibold", DIMENSION_STATUS_CLASSES[status])}>{label}</span>;
+  return <span className={cn("text-[14px] font-semibold", DIMENSION_STATUS_CLASSES[status])}>{label}</span>;
 }
 
 export function CriterionStatusBadge({ status, label }: { status: CriterionStatus; label: string }) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[11.5px] font-semibold",
+        "inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-[13px] font-semibold",
         CRITERION_STATUS_CLASSES[status],
       )}
     >
@@ -40,7 +40,7 @@ export function CriterionStatusBadge({ status, label }: { status: CriterionStatu
 export function ScoreDelta({ delta }: { delta: number }) {
   if (delta === 0) return null;
   return (
-    <span className={cn("text-[12.5px] font-semibold", delta > 0 ? "text-aff-accent" : "text-red-400")}>
+    <span className={cn("text-[14px] font-semibold", delta > 0 ? "text-aff-accent" : "text-red-400")}>
       {delta > 0 ? "+" : ""}
       {delta}
     </span>

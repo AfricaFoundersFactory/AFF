@@ -102,7 +102,7 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
       <Card padding="lg">
         <div className="mb-5 flex items-center justify-between">
           <span className="font-heading text-sm font-semibold text-aff-text">{packName}</span>
-          <span className="text-[12.5px] font-medium text-aff-accent">
+          <span className="text-[14px] font-medium text-aff-accent">
             {step === 1 ? strings.step1Label : strings.step2Label}
           </span>
         </div>
@@ -116,7 +116,7 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
               onChange={(e) => setObjective(e.target.value)}
               placeholder={strings.step1Placeholder}
               rows={4}
-              className="w-full rounded-[var(--radius-aff-sm)] border border-aff-line bg-aff-bg px-4 py-3 text-[14.5px] text-aff-text outline-none focus-visible:ring-2 focus-visible:ring-aff-violet"
+              className="w-full rounded-[var(--radius-aff-sm)] border border-aff-line bg-aff-bg px-4 py-3 text-[15.5px] text-aff-text outline-none focus-visible:ring-2 focus-visible:ring-aff-violet"
             />
             {error ? <p className="mt-2 text-sm text-aff-orange-text">{error}</p> : null}
             <Button
@@ -137,7 +137,7 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
               {slotOptions.map((option) => (
                 <label
                   key={option.value}
-                  className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-aff-sm)] border border-aff-line px-4 py-3 text-[14.5px] text-aff-text has-[:checked]:border-aff-violet has-[:checked]:bg-aff-accent-soft"
+                  className="flex cursor-pointer items-center gap-3 rounded-[var(--radius-aff-sm)] border border-aff-line px-4 py-3 text-[15.5px] text-aff-text has-[:checked]:border-aff-violet has-[:checked]:bg-aff-accent-soft"
                 >
                   <input
                     type="radio"
@@ -155,7 +155,7 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
             <div className="mb-6 rounded-[var(--radius-aff-sm)] border border-aff-line bg-aff-bg px-4 py-3 text-sm">
               <div className="flex items-center justify-between py-1">
                 <span className="text-aff-muted">{strings.priceLabel}</span>
-                <span className="font-serif text-lg text-aff-text">{priceLabel}</span>
+                <span className="text-lg text-aff-text">{priceLabel}</span>
               </div>
               {timeLabel ? (
                 <div className="flex items-center justify-between py-1">
@@ -163,11 +163,11 @@ export function BookingWizard({ bookingId, locale, packName, priceLabel, timeLab
                   <span className="text-aff-text">{timeLabel}</span>
                 </div>
               ) : null}
-              <p className="mt-2 text-[12.5px] leading-relaxed text-aff-muted">{strings.mentorNote}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-aff-muted">{strings.mentorNote}</p>
             </div>
 
             {error ? <p className="mb-3 text-sm text-aff-orange-text">{error}</p> : null}
-            <p className="mb-3 text-[12.5px] leading-relaxed text-aff-muted">
+            <p className="mb-3 text-[14px] leading-relaxed text-aff-muted">
               {renderLegalConsent(strings.legalConsent, strings.termsLabel, strings.privacyLabel)}
             </p>
             <Button block disabled={!slot || isPending} onClick={handlePay}>

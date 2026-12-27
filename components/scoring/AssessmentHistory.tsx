@@ -8,7 +8,7 @@ export function AssessmentHistory({ categories }: { categories: CategoryEvolutio
           key={cat.label}
           className="flex items-center justify-between border-b border-aff-line py-4"
         >
-          <div className="text-[15px] font-semibold text-aff-text sm:text-[15.5px]">
+          <div className="text-[16px] font-semibold text-aff-text sm:text-[16px]">
             {cat.label}
           </div>
           <div className="font-heading text-sm text-aff-muted">

@@ -32,7 +32,7 @@ export default async function ForgotPasswordPage({
         <h1 className="mb-2 text-center font-heading text-[26px] font-semibold text-aff-text sm:text-[30px]">
           {t("forgotTitle")}
         </h1>
-        <p className="mb-9 text-center text-[14.5px] text-aff-muted">
+        <p className="mb-9 text-center text-[15.5px] text-aff-muted">
           {t("forgotSubtitle")}
         </p>
         <ForgotPasswordForm

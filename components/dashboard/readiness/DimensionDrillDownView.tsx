@@ -33,11 +33,11 @@ export function DimensionDrillDownView({
   return (
     <div className="mx-auto flex max-w-[820px] flex-col gap-6">
       <div>
-        <Link href="/dashboard/readiness" className="mb-3 inline-block text-[13px] font-semibold text-aff-accent no-underline">
+        <Link href="/dashboard/readiness" className="mb-3 inline-block text-[14px] font-semibold text-aff-accent no-underline">
           ← {t("backToReadiness")}
         </Link>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{tDim(`${dimension}.label`)}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{tDim(`${dimension}.description`)}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{tDim(`${dimension}.description`)}</p>
       </div>
 
       <div className="flex flex-col gap-4 rounded-2xl border border-aff-line bg-aff-bg2 p-6 sm:flex-row sm:items-center sm:justify-between">
@@ -51,21 +51,21 @@ export function DimensionDrillDownView({
         <div className="flex flex-col gap-2 sm:w-56">
           <ProfileCompletionBar pct={result.confidence} label={t("confidenceLabel")} />
           {result.potentialImprovement > 0 ? (
-            <p className="text-[12px] text-aff-muted">
+            <p className="text-[13.5px] text-aff-muted">
               {t("potentialImprovement")}: {t("potentialImprovementValue", { points: result.potentialImprovement })}
             </p>
           ) : null}
         </div>
       </div>
       {result.potentialImprovement > 0 ? (
-        <p className="-mt-3 text-[12px] text-aff-muted">{t("potentialImprovementHint")}</p>
+        <p className="-mt-3 text-[13.5px] text-aff-muted">{t("potentialImprovementHint")}</p>
       ) : null}
 
       <div className="flex flex-col gap-4">
         {result.criteria.map((criterion) => (
           <div key={criterion.criterionId} className="rounded-xl border border-aff-line bg-aff-bg p-5">
             <div className="mb-3 flex items-start justify-between gap-3">
-              <h2 className="font-heading text-[15px] font-semibold text-aff-text">
+              <h2 className="font-heading text-[16px] font-semibold text-aff-text">
                 {tCriteria(`${criterion.criterionId}.label`)}
               </h2>
               <div className="flex shrink-0 items-center gap-2">
@@ -77,8 +77,8 @@ export function DimensionDrillDownView({
             </div>
 
             <div className="mb-3">
-              <div className="mb-1 text-[11.5px] font-semibold tracking-[0.04em] text-aff-muted">{t("whyThisScore")}</div>
-              <p className="text-[13.5px] text-aff-text">
+              <div className="mb-1 text-[13px] font-semibold text-aff-muted">{t("whyThisScore")}</div>
+              <p className="text-[14.5px] text-aff-text">
                 {tCriteria(`${criterion.criterionId}.explanation`, {
                   status: criterion.status,
                   score: criterion.rawScore ?? 0,
@@ -88,10 +88,10 @@ export function DimensionDrillDownView({
 
             {criterion.evidence.length > 0 ? (
               <div className="mb-3">
-                <div className="mb-1 text-[11.5px] font-semibold tracking-[0.04em] text-aff-muted">{t("evidenceUsed")}</div>
+                <div className="mb-1 text-[13px] font-semibold text-aff-muted">{t("evidenceUsed")}</div>
                 <ul className="flex flex-col gap-1">
                   {criterion.evidence.map((ev) => (
-                    <li key={ev.id} className="text-[13px] text-aff-muted">
+                    <li key={ev.id} className="text-[14px] text-aff-muted">
                       {tSource(ev.sourceType)} — {tVerification(ev.verificationStatus)}
                     </li>
                   ))}
@@ -101,12 +101,12 @@ export function DimensionDrillDownView({
 
             {criterion.missingEvidence.length > 0 ? (
               <div className="mb-3">
-                <div className="mb-1 text-[11.5px] font-semibold tracking-[0.04em] text-aff-muted">
+                <div className="mb-1 text-[13px] font-semibold text-aff-muted">
                   {t("missingEvidenceTitle")}
                 </div>
                 <ul className="flex flex-col gap-1">
                   {criterion.missingEvidence.map((key) => (
-                    <li key={key} className="text-[13px] text-amber-400">
+                    <li key={key} className="text-[14px] text-amber-400">
                       {tMissing(key)}
                     </li>
                   ))}
@@ -116,8 +116,8 @@ export function DimensionDrillDownView({
 
             {criterion.status !== "not_applicable" ? (
               <div>
-                <div className="mb-1 text-[11.5px] font-semibold tracking-[0.04em] text-aff-muted">{t("howToImprove")}</div>
-                <p className="text-[13px] text-aff-muted">{tCriteria(`${criterion.criterionId}.improvementHint`)}</p>
+                <div className="mb-1 text-[13px] font-semibold text-aff-muted">{t("howToImprove")}</div>
+                <p className="text-[14px] text-aff-muted">{tCriteria(`${criterion.criterionId}.improvementHint`)}</p>
               </div>
             ) : null}
           </div>

@@ -21,7 +21,7 @@ export function HistoryChart({
             style={{ height: `${Math.max(6, (assessment.overallScore ?? 0) * 0.6)}px` }}
             aria-hidden="true"
           />
-          <div className="text-[11px] text-aff-muted">
+          <div className="text-[13px] text-aff-muted">
             {formatDate(assessment.completedAt ?? assessment.startedAt)}
           </div>
         </div>

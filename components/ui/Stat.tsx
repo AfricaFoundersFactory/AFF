@@ -24,11 +24,11 @@ export function Stat({
   return (
     <div className={cn("flex flex-col", className)}>
       <div className="flex items-baseline gap-1.5">
-        <span className={cn("font-serif leading-none text-aff-text", sizeClasses)}>{value}</span>
-        {suffix ? <span className="font-serif text-xl text-aff-muted">{suffix}</span> : null}
+        <span className={cn("font-medium leading-none text-aff-title", sizeClasses)}>{value}</span>
+        {suffix ? <span className="text-xl text-aff-muted">{suffix}</span> : null}
       </div>
       {label ? (
-        <span className="mt-2 text-[13px] font-semibold tracking-[0.02em] text-aff-muted">
+        <span className="mt-2 text-[14px] font-semibold text-aff-muted">
           {label}
         </span>
       ) : null}

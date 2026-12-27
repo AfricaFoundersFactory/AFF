@@ -17,10 +17,10 @@ export function ModulePlaceholder({
       <h1 className="mb-3 font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">
         {title}
       </h1>
-      <p className="mb-5 max-w-md text-[14.5px] leading-relaxed text-aff-muted">
+      <p className="mb-5 max-w-md text-[15.5px] leading-relaxed text-aff-muted">
         {description}
       </p>
-      <span className="rounded-full border border-dashed border-aff-line-strong px-4 py-2 text-[12px] font-semibold tracking-[0.06em] text-aff-muted">
+      <span className="rounded-full border border-dashed border-aff-line-strong px-4 py-2 text-[13.5px] font-semibold text-aff-muted">
         {badge}
       </span>
     </div>

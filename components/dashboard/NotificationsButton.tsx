@@ -26,8 +26,8 @@ export function NotificationsButton() {
         <>
           <div className="fixed inset-0 z-20" aria-hidden="true" onClick={() => setOpen(false)} />
           <div className="absolute right-0 top-full z-30 mt-2 w-72 rounded-xl border border-aff-line bg-aff-bg2 p-3 shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
-            <div className="mb-2 px-1 text-[12px] font-semibold tracking-[0.06em] text-aff-muted">
-              {t("label").toUpperCase()}
+            <div className="mb-2 px-1 text-[13.5px] font-semibold text-aff-muted">
+              {t("label")}
             </div>
             <EmptyState title={t("emptyTitle")} body={t("emptyBody")} />
           </div>

@@ -23,13 +23,13 @@ export function QuestionField({
   if (question.type === "yes_no") {
     return (
       <div>
-        <div className="mb-2 text-[14px] text-aff-text">{label}</div>
+        <div className="mb-2 text-[15px] text-aff-text">{label}</div>
         <div className="flex gap-2">
           <Button
             type="button"
             variant={value === true ? "primary" : "secondary"}
             onClick={() => onChange(true)}
-            className="px-5 py-2.5 text-[13.5px]"
+            className="px-5 py-2.5 text-[14.5px]"
           >
             {t("yes")}
           </Button>
@@ -37,7 +37,7 @@ export function QuestionField({
             type="button"
             variant={value === false ? "primary" : "secondary"}
             onClick={() => onChange(false)}
-            className="px-5 py-2.5 text-[13.5px]"
+            className="px-5 py-2.5 text-[14.5px]"
           >
             {t("no")}
           </Button>
@@ -50,9 +50,9 @@ export function QuestionField({
     const current = typeof value === "number" ? value : undefined;
     return (
       <div>
-        <div className="mb-2 text-[14px] text-aff-text">{label}</div>
+        <div className="mb-2 text-[15px] text-aff-text">{label}</div>
         <div className="flex items-center gap-2">
-          <span className="text-[11.5px] text-aff-muted">{t("scaleLow")}</span>
+          <span className="text-[13px] text-aff-muted">{t("scaleLow")}</span>
           {[1, 2, 3, 4, 5].map((n) => (
             <button
               key={n}
@@ -60,7 +60,7 @@ export function QuestionField({
               onClick={() => onChange(n)}
               aria-pressed={current === n}
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-full border text-[13px] font-semibold transition-colors",
+                "flex h-9 w-9 items-center justify-center rounded-full border text-[14px] font-semibold transition-colors",
                 current === n
                   ? "border-aff-accent bg-aff-accent-soft text-aff-text"
                   : "border-aff-line text-aff-muted hover:border-aff-line-strong",
@@ -69,7 +69,7 @@ export function QuestionField({
               {n}
             </button>
           ))}
-          <span className="text-[11.5px] text-aff-muted">{t("scaleHigh")}</span>
+          <span className="text-[13px] text-aff-muted">{t("scaleHigh")}</span>
         </div>
       </div>
     );
@@ -99,7 +99,7 @@ export function QuestionField({
     const current = Array.isArray(value) ? value : [];
     return (
       <div>
-        <div className="mb-2 text-[14px] text-aff-text">{label}</div>
+        <div className="mb-2 text-[15px] text-aff-text">{label}</div>
         <div className="flex flex-wrap gap-2">
           {question.options.map((opt) => {
             const selected = current.includes(opt.value);
@@ -112,7 +112,7 @@ export function QuestionField({
                 }
                 aria-pressed={selected}
                 className={cn(
-                  "rounded-full border px-4 py-2 text-[13px] font-medium transition-colors",
+                  "rounded-full border px-4 py-2 text-[14px] font-medium transition-colors",
                   selected ? "border-aff-accent bg-aff-accent-soft text-aff-text" : "border-aff-line text-aff-muted",
                 )}
               >

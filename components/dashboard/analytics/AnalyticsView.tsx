@@ -31,7 +31,7 @@ export function AnalyticsView({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[12.5px] text-aff-muted">
+      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[14px] text-aff-muted">
         {t("observationOnlyNotice")}
       </div>
 
@@ -42,7 +42,7 @@ export function AnalyticsView({
             type="button"
             onClick={() => setRange(r)}
             className={
-              "rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors " +
+              "rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors " +
               (range === r ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text")
             }
           >
@@ -88,7 +88,7 @@ export function AnalyticsView({
       </DashboardSection>
 
       <DashboardSection title={t("sections.opportunities")}>
-        <p className="mb-3 text-[12px] text-aff-muted">{t("sections.opportunitiesHint")}</p>
+        <p className="mb-3 text-[13.5px] text-aff-muted">{t("sections.opportunitiesHint")}</p>
         <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
           <MetricCard label={t("metrics.saved")} value={String(snapshot.opportunities.saved)} />
           <MetricCard label={t("metrics.preparing")} value={String(snapshot.opportunities.preparing)} />
@@ -114,7 +114,7 @@ export function AnalyticsView({
         ) : (
           <ul className="flex flex-col gap-2">
             {snapshot.timeline.map((event) => (
-              <li key={event.id} className="flex items-center justify-between gap-3 rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[12.5px]">
+              <li key={event.id} className="flex items-center justify-between gap-3 rounded-lg border border-aff-line bg-aff-bg px-3 py-2 text-[14px]">
                 <span className="text-aff-text">{t(`timeline.events.${event.labelKey}`, event.data)}</span>
                 <span className="text-aff-muted">{new Date(event.occurredAt).toLocaleDateString()}</span>
               </li>

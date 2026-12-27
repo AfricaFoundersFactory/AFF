@@ -27,7 +27,7 @@ export function ScoreOverview({
           </div>
         </div>
       </div>
-      <div className="text-[11.5px] font-semibold tracking-[0.14em] text-aff-accent">
+      <div className="text-[13px] font-semibold text-aff-accent">
         {label}
       </div>
     </div>

@@ -36,7 +36,7 @@ export default async function PrivacyPage({
 
   return (
     <Container narrow className="py-16 text-left sm:py-24">
-      <div className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-accent uppercase">
+      <div className="mb-3 text-xs font-semibold text-aff-accent">
         {t("lastUpdated")}
       </div>
       <h1 className="mb-5 max-w-[26ch] font-heading text-[28px] font-semibold leading-[1.24] text-aff-text sm:text-[38px]">
@@ -65,7 +65,7 @@ export default async function PrivacyPage({
             <h2 className="mb-2.5 font-heading text-lg font-semibold text-aff-text">
               {s.title}
             </h2>
-            <p className="text-[15px] leading-[1.72] text-aff-muted">{s.body}</p>
+            <p className="text-[16px] leading-[1.72] text-aff-muted">{s.body}</p>
           </section>
         ))}
       </div>

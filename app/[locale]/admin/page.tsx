@@ -112,7 +112,7 @@ function TodaySection({ queue }: { queue: TodayQueueItem[] }) {
 
   return (
     <section className="mb-10">
-      <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">À TRAITER AUJOURD&apos;HUI</h2>
+      <h2 className="mb-3 text-base font-semibold">À traiter aujourd&apos;hui</h2>
       {queue.length === 0 ? (
         <Card className="text-sm text-aff-muted">Rien à traiter pour le moment.</Card>
       ) : (
@@ -138,7 +138,7 @@ function TodaySection({ queue }: { queue: TodayQueueItem[] }) {
 function KpiSection({ kpis }: { kpis: Awaited<ReturnType<typeof getAdminKpis>> }) {
   return (
     <section className="mb-10">
-      <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">INDICATEURS</h2>
+      <h2 className="mb-3 text-base font-semibold">Indicateurs</h2>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Card padding="sm">
           <p className="text-xs text-aff-muted">Inscrits</p>
@@ -173,7 +173,7 @@ function KpiSection({ kpis }: { kpis: Awaited<ReturnType<typeof getAdminKpis>> }
 function FunnelSection({ funnel }: { funnel: Awaited<ReturnType<typeof getFunnel>> }) {
   return (
     <section className="mb-10">
-      <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">FUNNEL (SIMPLIFIÉ)</h2>
+      <h2 className="mb-3 text-base font-semibold">Parcours (simplifié)</h2>
       <Card className="space-y-2">
         {funnel.map((stage) => (
           <div key={stage.label} className="flex items-center justify-between text-sm">
@@ -193,7 +193,7 @@ function FunnelSection({ funnel }: { funnel: Awaited<ReturnType<typeof getFunnel
 function ActivitySection({ activity }: { activity: Awaited<ReturnType<typeof getActivityFeed>> }) {
   return (
     <section className="mb-10">
-      <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">ACTIVITÉ RÉCENTE</h2>
+      <h2 className="mb-3 text-base font-semibold">Activité récente</h2>
       {activity.length === 0 ? (
         <Card className="text-sm text-aff-muted">Aucune action auditée pour le moment.</Card>
       ) : (
@@ -217,7 +217,7 @@ function ActivitySection({ activity }: { activity: Awaited<ReturnType<typeof get
 function CandidatesSection({ candidates }: { candidates: Awaited<ReturnType<typeof listCandidates>> }) {
   return (
     <section>
-      <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">CANDIDATS (10 PLUS RÉCENTS)</h2>
+      <h2 className="mb-3 text-base font-semibold">Candidats (10 plus récents)</h2>
       {candidates.length === 0 ? (
         <Card className="text-sm text-aff-muted">Aucun candidat pour le moment.</Card>
       ) : (

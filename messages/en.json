@@ -24,10 +24,10 @@
     "mission": "Diagnostic, editorial resources and strategic advisory platform helping founders build durable ventures across Africa.",
     "operatorLine": "Platform operated by CI Drone & Robotics.",
     "signature": "By Wakama Edge Ventures US",
-    "colExplore": "OFFERS & TOOLS",
-    "colCommunity": "COMMUNITY",
-    "colResources": "RESOURCES",
-    "colCompany": "COMPANY",
+    "colExplore": "Offers and tools",
+    "colCommunity": "Community",
+    "colResources": "Resources",
+    "colCompany": "Company",
     "scoring": "AFF Score (Free)",
     "joinLink": "Join the network",
     "whoCanJoin": "Who can join",
@@ -262,7 +262,7 @@
       "impact": "Impact"
     },
     "readiness": {
-      "eyebrow": "AFF SCORE",
+      "eyebrow": "AFF Score",
       "scoreSuffix": "/ 100",
       "sinceLastAssessment": "+{delta} since last assessment",
       "stageLabel": "Stage",
@@ -730,7 +730,7 @@
       "autosaveSaved": "● Saved just now"
     },
     "nextBestAction": {
-      "eyebrow": "NEXT BEST ACTION",
+      "eyebrow": "Next best action",
       "effortLabel": "Estimated effort",
       "impactLabel": "Potential impact",
       "minutes": "{minutes} min",
@@ -864,7 +864,7 @@
       }
     },
     "profileCompletion": {
-      "eyebrow": "PROFILE COMPLETION",
+      "eyebrow": "Profile completion",
       "label": "Profile completion",
       "disclaimer": "Measures whether your startup profile is filled in, separate from your AFF Score.",
       "cta": "Complete profile",
@@ -1924,7 +1924,7 @@
         "stop": "Stop",
         "structureTitle": "Recommended structure",
         "scriptTitle": "Pitch script",
-        "selfAssessmentTitle": "SELF-ASSESSMENT",
+        "selfAssessmentTitle": "Self-assessment",
         "selfAssessmentDisclaimer": "This is your own rating, not an AFF evaluation: it never affects your Pitch Readiness score.",
         "ratings": {
           "clarity": "Clarity",
@@ -2029,7 +2029,7 @@
         "noPitchBody": "Create your pitch in the Pitch Lab before preparing for Pitch Live."
       },
       "commandCenter": {
-        "title": "PITCH PREPARATION",
+        "title": "Pitch preparation",
         "sectionsNeedAttention": "{count} sections need attention",
         "continueCta": "Continue Pitch",
         "startCta": "Start Pitch Lab",

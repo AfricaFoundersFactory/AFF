@@ -25,6 +25,11 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - Le Sprint est le site (26 décembre 2026). L'ancien site public est retiré, ses adresses renvoient à l'accueil.
   Seuls restent le dashboard, l'admin, la connexion et les pages légales, dans le nouveau design.
 - L'accueil reprend l'artefact validé au pixel près, prix compris. Toute modification visible se valide avec lui.
+- Le site et les dashboards doivent être reposants pour les yeux (27 décembre 2026). Des visiteurs trouvaient l'ancienne
+  police des titres agressive et difficile à lire. Règles : une seule police, Lexend, sans graisse au-dessus de 560 ;
+  textes à 13 px au minimum, 17,5 px pour la lecture ; prune `#452231` sur fonds très clairs, un seul accent fort
+  (bordeaux `#86294C`), gingembre `#F5D084` en petites touches ; traits d'un pixel, pas d'ombre dure, pas de mots en
+  capitales ; mouvements lents et courts, avec un bouton pour les arrêter.
 - Une page pour les autres services et leurs prix viendra ensuite. L'accueil compare avec 275 000 F et cite une
   séance individuelle à 20 000 F : cette page devra dire la même chose. L'ancien catalogue de `lib/mentor/catalog.ts`
   n'est plus affiché et ne fait plus foi.

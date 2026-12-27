@@ -57,7 +57,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
     return (
       <div className="mx-auto flex max-w-[700px] flex-col gap-4">
         <EmptyState title={tRoot("overview.noPitchTitle")} body={tRoot("overview.noPitchBody")} />
-        <ButtonLink href="/dashboard/pitch" className="w-fit px-4 py-2.5 text-[13.5px]">
+        <ButtonLink href="/dashboard/pitch" className="w-fit px-4 py-2.5 text-[14.5px]">
           {tRoot("overview.startPitchLab")}
         </ButtonLink>
       </div>
@@ -149,24 +149,24 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-          <p className="mt-1.5 text-[13px] text-aff-muted">
+          <p className="mt-1.5 text-[14px] text-aff-muted">
             {version.title} · {tVersions(`statusLabels.${version.status}`)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={handleNewVersion} className="px-3 py-2 text-[12.5px]">
+          <Button variant="secondary" onClick={handleNewVersion} className="px-3 py-2 text-[14px]">
             {tVersions("newVersion")}
           </Button>
-          <Button variant="secondary" onClick={handleDuplicate} className="px-3 py-2 text-[12.5px]">
+          <Button variant="secondary" onClick={handleDuplicate} className="px-3 py-2 text-[14px]">
             {tVersions("duplicate")}
           </Button>
-          <Button variant="secondary" onClick={handleRename} className="px-3 py-2 text-[12.5px]" disabled={!editable}>
+          <Button variant="secondary" onClick={handleRename} className="px-3 py-2 text-[14px]" disabled={!editable}>
             {tVersions("rename")}
           </Button>
-          <Button variant="secondary" onClick={handleFinalize} className="px-3 py-2 text-[12.5px]" disabled={!editable}>
+          <Button variant="secondary" onClick={handleFinalize} className="px-3 py-2 text-[14px]" disabled={!editable}>
             {tVersions("finalize")}
           </Button>
-          <Button variant="secondary" onClick={handleArchive} className="px-3 py-2 text-[12.5px]">
+          <Button variant="secondary" onClick={handleArchive} className="px-3 py-2 text-[14px]">
             {tVersions("archive")}
           </Button>
         </div>
@@ -182,7 +182,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
                   key={v.id}
                   onClick={() => handleSwitchVersion(v.id)}
                   className={cn(
-                    "rounded-full border px-3 py-1.5 text-[12px] font-semibold",
+                    "rounded-full border px-3 py-1.5 text-[13.5px] font-semibold",
                     v.id === version.id ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted",
                   )}
                 >
@@ -193,7 +193,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
         </DashboardSection>
       ) : null}
 
-      {!editable ? <p className="text-[12.5px] text-amber-400">{t("readOnlyFinal")}</p> : null}
+      {!editable ? <p className="text-[14px] text-amber-400">{t("readOnlyFinal")}</p> : null}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[220px_1fr_300px]">
         {/* LEFT: section list */}
@@ -204,7 +204,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
                 key={s.id}
                 onClick={() => selectSection(s)}
                 className={cn(
-                  "shrink-0 rounded-lg px-3 py-2 text-left text-[12.5px] font-medium",
+                  "shrink-0 rounded-lg px-3 py-2 text-left text-[14px] font-medium",
                   selected?.id === s.id ? "bg-aff-accent-soft text-aff-text" : "text-aff-muted hover:bg-aff-bg",
                 )}
               >
@@ -212,7 +212,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
                   <span>{tSections(`${s.type}.title`)}</span>
                   {entry.sourceUpdates[s.id] ? <span className="h-1.5 w-1.5 rounded-full bg-amber-400" /> : null}
                 </div>
-                <div className={cn("text-[11px]", STATUS_TONE[s.status])}>{tStatus(s.status)}</div>
+                <div className={cn("text-[13px]", STATUS_TONE[s.status])}>{tStatus(s.status)}</div>
               </button>
             ))}
           </div>
@@ -221,7 +221,7 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
         {/* CENTER: section editor */}
         {selected ? (
           <DashboardSection title={tSections(`${selected.type}.title`)}>
-            <p className="mb-2 text-[11.5px] font-semibold text-aff-muted">
+            <p className="mb-2 text-[13px] font-semibold text-aff-muted">
               {selected.required ? t("required") : t("optional")}
             </p>
             <textarea
@@ -229,10 +229,10 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
               disabled={!editable}
               onChange={(e) => setDraft({ content: e.target.value, keyPoints })}
               rows={8}
-              className="w-full rounded-lg border border-aff-line bg-transparent px-3 py-2.5 text-[13.5px] text-aff-text disabled:opacity-60"
+              className="w-full rounded-lg border border-aff-line bg-transparent px-3 py-2.5 text-[14.5px] text-aff-text disabled:opacity-60"
             />
 
-            <p className="mb-2 mt-4 text-[12px] font-semibold tracking-[0.06em] text-aff-muted">{t("keyPointsTitle")}</p>
+            <p className="mb-2 mt-4 text-[13.5px] font-semibold text-aff-muted">{t("keyPointsTitle")}</p>
             <div className="flex flex-col gap-2">
               {keyPoints.map((kp, idx) => (
                 <input
@@ -244,13 +244,13 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
                     next[idx] = e.target.value;
                     setDraft({ content, keyPoints: next });
                   }}
-                  className="rounded-md border border-aff-line bg-transparent px-2.5 py-1.5 text-[12.5px] text-aff-text disabled:opacity-60"
+                  className="rounded-md border border-aff-line bg-transparent px-2.5 py-1.5 text-[14px] text-aff-text disabled:opacity-60"
                 />
               ))}
               {editable ? (
                 <button
                   onClick={() => setDraft({ content, keyPoints: [...keyPoints, ""] })}
-                  className="w-fit text-[12px] font-semibold text-aff-accent"
+                  className="w-fit text-[13.5px] font-semibold text-aff-accent"
                 >
                   {t("addKeyPoint")}
                 </button>
@@ -258,13 +258,13 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2">
-              <Button onClick={handleSave} disabled={!editable} className="px-4 py-2 text-[12.5px]">
+              <Button onClick={handleSave} disabled={!editable} className="px-4 py-2 text-[14px]">
                 {t("save")}
               </Button>
-              <Button variant="secondary" onClick={() => handleStatus("complete")} disabled={!editable} className="px-3 py-2 text-[12px]">
+              <Button variant="secondary" onClick={() => handleStatus("complete")} disabled={!editable} className="px-3 py-2 text-[13.5px]">
                 {t("markComplete")}
               </Button>
-              <Button variant="secondary" onClick={() => handleStatus("needs_work")} disabled={!editable} className="px-3 py-2 text-[12px]">
+              <Button variant="secondary" onClick={() => handleStatus("needs_work")} disabled={!editable} className="px-3 py-2 text-[13.5px]">
                 {t("markNeedsWork")}
               </Button>
             </div>
@@ -277,30 +277,30 @@ export function PitchEditorView({ dataByStartupId }: { dataByStartupId: Record<s
         {selected ? (
           <div className="flex flex-col gap-4">
             <DashboardSection title={t("guidanceTitle")}>
-              <p className="text-[12.5px] leading-relaxed text-aff-muted">{tSections(`${selected.type}.guidance`)}</p>
+              <p className="text-[14px] leading-relaxed text-aff-muted">{tSections(`${selected.type}.guidance`)}</p>
             </DashboardSection>
             <DashboardSection title={t("sourceTitle")}>
               {selected.sourceReferences.length > 0 ? (
                 <ul className="flex flex-col gap-1.5">
                   {selected.sourceReferences.map((ref) => (
-                    <li key={ref.fieldKey} className="text-[12px] text-aff-muted">
+                    <li key={ref.fieldKey} className="text-[13.5px] text-aff-muted">
                       {tSource("badge")}: {tKey(ref.labelKey)}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="text-[12px] text-aff-muted">—</p>
+                <p className="text-[13.5px] text-aff-muted">—</p>
               )}
               {entry.sourceUpdates[selected.id] ? (
                 <div className="mt-3 rounded-lg border border-amber-400/40 bg-amber-400/10 p-3">
-                  <p className="text-[12px] font-semibold text-amber-400">{tSource("updatedBanner")}</p>
-                  <button onClick={handleImport} className="mt-1.5 text-[12px] font-semibold text-aff-accent">
+                  <p className="text-[13.5px] font-semibold text-amber-400">{tSource("updatedBanner")}</p>
+                  <button onClick={handleImport} className="mt-1.5 text-[13.5px] font-semibold text-aff-accent">
                     {tSource("reviewUpdate")}
                   </button>
                 </div>
               ) : null}
               {editable ? (
-                <Button variant="secondary" onClick={handleImport} className="mt-3 w-full justify-center px-3 py-2 text-[12px]">
+                <Button variant="secondary" onClick={handleImport} className="mt-3 w-full justify-center px-3 py-2 text-[13.5px]">
                   {tSource("importCta")}
                 </Button>
               ) : null}

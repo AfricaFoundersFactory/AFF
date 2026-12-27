@@ -13,7 +13,7 @@ export function Logo({ href }: { href: string }) {
       >
         <path d="M4,50L26,4L48,50" />
         <path d="M59,4L82,27L59,50" />
-        <path d="M78,4L101,27L78,50" stroke="var(--ging)" />
+        <path d="M78,4L101,27L78,50" stroke="var(--chevron)" />
       </svg>
       <span>
         Africa Founders <br />

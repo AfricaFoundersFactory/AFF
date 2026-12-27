@@ -22,7 +22,7 @@ export function ProgressChart({ points }: { points: AssessmentPoint[] }) {
                   background: "linear-gradient(180deg, var(--aff-accent), rgba(23,201,154,0.35))",
                 }}
               />
-              <div className="text-center text-[10px] font-semibold tracking-[0.06em] text-aff-muted sm:text-[11px]">
+              <div className="text-center text-[12.5px] font-semibold text-aff-muted sm:text-[13px]">
                 {point.label}
               </div>
             </>

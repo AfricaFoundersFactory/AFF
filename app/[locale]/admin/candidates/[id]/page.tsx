@@ -48,7 +48,7 @@ export default async function CandidateDetailPage({
       </p>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">RÔLES</h2>
+        <h2 className="mb-3 text-base font-semibold">Rôles</h2>
         <div className="flex flex-wrap gap-2">
           {candidate.roles.map((r) => (
             <StatusPill key={r} tone="neutral">
@@ -59,7 +59,7 @@ export default async function CandidateDetailPage({
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">AFF SCORE &amp; PROGRESSION LAB</h2>
+        <h2 className="mb-3 text-base font-semibold">AFF Score et progression Lab</h2>
         <Card className="text-sm text-aff-muted">
           Non disponible — le moteur AFF Score / Digital Twin / Lab n&apos;est pas encore connecté à PostgreSQL dans
           cette phase. Il reste sur un magasin de démonstration en mémoire, séparé de ce compte réel.
@@ -67,7 +67,7 @@ export default async function CandidateDetailPage({
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">DROITS (ENTITLEMENTS)</h2>
+        <h2 className="mb-3 text-base font-semibold">Droits (entitlements)</h2>
         {candidate.entitlements.length === 0 ? (
           <Card className="text-sm text-aff-muted">Aucun droit accordé.</Card>
         ) : (
@@ -85,7 +85,7 @@ export default async function CandidateDetailPage({
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">RÉSERVATIONS</h2>
+        <h2 className="mb-3 text-base font-semibold">Réservations</h2>
         {candidate.bookings.length === 0 ? (
           <Card className="text-sm text-aff-muted">Aucune réservation.</Card>
         ) : (
@@ -101,7 +101,7 @@ export default async function CandidateDetailPage({
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">PAIEMENTS</h2>
+        <h2 className="mb-3 text-base font-semibold">Paiements</h2>
         {candidate.payments.length === 0 ? (
           <Card className="text-sm text-aff-muted">Aucun paiement.</Card>
         ) : (
@@ -119,7 +119,7 @@ export default async function CandidateDetailPage({
       </section>
 
       <section>
-        <h2 className="mb-3 text-xs font-semibold tracking-[0.08em] text-aff-muted">ACTIONS AUDITÉES</h2>
+        <h2 className="mb-3 text-base font-semibold">Actions enregistrées</h2>
         {candidate.auditEntries.length === 0 ? (
           <Card className="text-sm text-aff-muted">Aucune action auditée sur ce compte.</Card>
         ) : (

@@ -81,7 +81,7 @@ export function ProductTab({
   return (
     <div className="flex flex-col gap-6">
       <SectionCard title={t("title")} editLabel={t("edit")} onEdit={openPanel}>
-        <p className="mb-4 text-[15px] text-aff-muted">{product.description || t("noDescription")}</p>
+        <p className="mb-4 text-[16px] text-aff-muted">{product.description || t("noDescription")}</p>
         <DetailRow label={t("field.name")} value={product.name || "—"} />
         <DetailRow label={t("field.type")} value={product.type ? tType(product.type) : "—"} />
         <DetailRow label={t("field.developmentStage")} value={product.developmentStage ? tDev(product.developmentStage) : "—"} />

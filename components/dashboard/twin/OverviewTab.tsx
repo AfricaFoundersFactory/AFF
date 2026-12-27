@@ -143,7 +143,7 @@ export function OverviewTab({
   return (
     <div className="flex flex-col gap-6">
       <SectionCard title={t("identityTitle")} editLabel={t("editProfile")} onEdit={openPanel}>
-        <p className="mb-4 text-[15px] text-aff-muted">{identity.shortDescription || t("noDescription")}</p>
+        <p className="mb-4 text-[16px] text-aff-muted">{identity.shortDescription || t("noDescription")}</p>
         <DetailRow label={t("stageLabel")} value={tStage(identity.stage)} />
         <DetailRow label={t("industryLabel")} value={identity.industry || "—"} />
         <DetailRow label={t("locationLabel")} value={[identity.city, identity.country].filter(Boolean).join(", ") || "—"} />

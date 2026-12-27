@@ -106,7 +106,6 @@ components/
 i18n/         next-intl routing/navigation/request config
 messages/     en.json, fr.json — every string in the site, namespaced
 lib/
-  fonts.ts             next/font definitions (Plus Jakarta Sans + Inter)
   utils.ts             tiny `cn()` classname helper
   services/submission.ts   mock submission boundary (see below)
 types/         scoring.ts, forms.ts

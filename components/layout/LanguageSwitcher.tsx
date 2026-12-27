@@ -15,7 +15,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("flex items-center gap-1.5 text-[13px] font-semibold", className)}>
+    <div className={cn("flex items-center gap-1.5 text-[14px] font-semibold", className)}>
       <button
         type="button"
         onClick={() => switchTo("fr")}

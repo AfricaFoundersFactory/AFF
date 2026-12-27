@@ -30,11 +30,11 @@ export function DimensionCard({
       className="flex flex-col gap-3 rounded-xl border border-aff-line bg-aff-bg p-4 no-underline transition-colors hover:border-aff-line-strong"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[13.5px] font-semibold text-aff-text">{label}</span>
+        <span className="text-[14.5px] font-semibold text-aff-text">{label}</span>
         {result.score != null ? (
           <span className="font-heading text-xl font-semibold text-aff-text">{result.score}</span>
         ) : (
-          <span className="text-[12px] text-aff-muted">{notApplicableLabel}</span>
+          <span className="text-[13.5px] text-aff-muted">{notApplicableLabel}</span>
         )}
       </div>
 
@@ -44,13 +44,13 @@ export function DimensionCard({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-aff-muted">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-aff-muted">
         <DimensionStatusLabel status={result.status} label={statusLabel} />
         {delta !== null ? <ScoreDelta delta={delta} /> : null}
         <span>{confidenceLabel} {result.confidence}%</span>
       </div>
 
-      <div className="flex items-center gap-3 text-[12px] text-aff-muted">
+      <div className="flex items-center gap-3 text-[13.5px] text-aff-muted">
         <span>✓ {strengthsLabel} {result.strengths.length}</span>
         <span>⚠ {gapsLabel} {result.gaps.length}</span>
       </div>

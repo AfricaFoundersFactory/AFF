@@ -10,7 +10,7 @@ export function ResourceSearchInput({ placeholder }: { placeholder: string }) {
         id="resource-search"
         type="search"
         placeholder={placeholder}
-        className="w-full max-w-[480px] rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3 text-[14.5px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
+        className="w-full max-w-[480px] rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3 text-[15.5px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
       />
     </div>
   );

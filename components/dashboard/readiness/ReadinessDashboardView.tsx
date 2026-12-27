@@ -57,13 +57,13 @@ export function ReadinessDashboardView({ dataByStartupId }: { dataByStartupId: R
     <div className="mx-auto flex max-w-[1100px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       {hasDraft ? (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-aff-line-strong bg-aff-bg2 px-5 py-4">
-          <p className="text-[13.5px] text-aff-text">{t("draftInProgress")}</p>
-          <ButtonLink href="/dashboard/readiness/assessment" className="px-4 py-2.5 text-[13px]">
+          <p className="text-[14.5px] text-aff-text">{t("draftInProgress")}</p>
+          <ButtonLink href="/dashboard/readiness/assessment" className="px-4 py-2.5 text-[14px]">
             {t("resumeAssessment")}
           </ButtonLink>
         </div>
@@ -71,10 +71,10 @@ export function ReadinessDashboardView({ dataByStartupId }: { dataByStartupId: R
 
       {!assessment ? (
         <DashboardSection title={t("eyebrow")}>
-          <p className="mb-1 text-[15px] font-semibold text-aff-text">{t("notAssessedTitle")}</p>
-          <p className="mb-5 text-[13.5px] text-aff-muted">{t("notAssessedBody")}</p>
+          <p className="mb-1 text-[16px] font-semibold text-aff-text">{t("notAssessedTitle")}</p>
+          <p className="mb-5 text-[14.5px] text-aff-muted">{t("notAssessedBody")}</p>
           {!hasDraft ? (
-            <ButtonLink href="/dashboard/readiness/assessment" className="px-4 py-2.5 text-[13.5px]">
+            <ButtonLink href="/dashboard/readiness/assessment" className="px-4 py-2.5 text-[14.5px]">
               {t("startAssessment")}
             </ButtonLink>
           ) : null}
@@ -90,12 +90,12 @@ export function ReadinessDashboardView({ dataByStartupId }: { dataByStartupId: R
                     {assessment.overallScore ?? "—"}
                     <span className="text-lg font-medium text-aff-muted"> {t("scoreSuffix")}</span>
                   </div>
-                  <div className="mt-2 text-[13.5px] font-semibold text-aff-cyan">
+                  <div className="mt-2 text-[14.5px] font-semibold text-aff-cyan">
                     {t("confidenceLabel")} {assessment.overallConfidence}%
                   </div>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-aff-muted sm:justify-end">
+              <div className="flex flex-wrap gap-x-8 gap-y-3 text-[14px] text-aff-muted sm:justify-end">
                 <div>
                   <div className="font-semibold text-aff-muted">{t("profileCompletionLabel")}</div>
                   <div className="text-aff-text">{completion.overallPct}%</div>
@@ -114,7 +114,7 @@ export function ReadinessDashboardView({ dataByStartupId }: { dataByStartupId: R
               <ProfileCompletionBar pct={completion.overallPct} label={t("profileCompletionCaption")} />
             </div>
             {!hasDraft ? (
-              <ButtonLink href="/dashboard/readiness/assessment" variant="secondary" className="mt-6 px-4 py-2.5 text-[13.5px]">
+              <ButtonLink href="/dashboard/readiness/assessment" variant="secondary" className="mt-6 px-4 py-2.5 text-[14.5px]">
                 {t("reassess")}
               </ButtonLink>
             ) : null}
@@ -160,7 +160,7 @@ export function ReadinessDashboardView({ dataByStartupId }: { dataByStartupId: R
           {history.length > 1 ? (
             <DashboardSection title={t("historyTitle")}>
               <HistoryChart history={history} formatDate={formatDate} />
-              <p className="mt-3 text-[12px] text-aff-muted">{t("historyDisclaimer")}</p>
+              <p className="mt-3 text-[13.5px] text-aff-muted">{t("historyDisclaimer")}</p>
             </DashboardSection>
           ) : null}
         </>

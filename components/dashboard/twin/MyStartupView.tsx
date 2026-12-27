@@ -61,7 +61,7 @@ export function MyStartupView({ dataByStartupId }: { dataByStartupId: Record<str
       <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-aff-line bg-aff-bg2 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
         <div>
           <h1 className="font-heading text-xl font-semibold text-aff-text sm:text-2xl">{twin.identity.name}</h1>
-          <p className="mt-1 text-[13.5px] text-aff-muted">
+          <p className="mt-1 text-[14.5px] text-aff-muted">
             {[twin.identity.industry, twin.identity.country].filter(Boolean).join(" · ")}
           </p>
         </div>
@@ -72,8 +72,8 @@ export function MyStartupView({ dataByStartupId }: { dataByStartupId: Record<str
 
       {!twin.onboarding.completed ? (
         <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-aff-line-strong bg-aff-bg2 px-5 py-4">
-          <p className="text-[13.5px] text-aff-text">{t("resumeOnboarding")}</p>
-          <ButtonLink href="/dashboard/startup/onboarding" className="px-4 py-2.5 text-[13px]">
+          <p className="text-[14.5px] text-aff-text">{t("resumeOnboarding")}</p>
+          <ButtonLink href="/dashboard/startup/onboarding" className="px-4 py-2.5 text-[14px]">
             {t("continueOnboarding")}
           </ButtonLink>
         </div>

@@ -136,7 +136,7 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
   return (
     <div className="mx-auto max-w-xl px-6 pb-32 pt-10 sm:pt-14">
       <StepDots total={TOTAL_STEPS} current={step} />
-      <div className="mb-3 text-xs font-semibold tracking-[0.1em] text-aff-accent">
+      <div className="mb-3 text-xs font-semibold text-aff-accent">
         {t("stepLabel")} {step} / {TOTAL_STEPS}
       </div>
 
@@ -193,14 +193,14 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
           <TextField id="ob-segments" label={t("field.customerSegments")} placeholder={t("commaSeparated")} value={twin.market.customerSegments.join(", ")} onChange={(e) => patch("market", { ...twin.market, customerSegments: toStringList(e.target.value) })} />
           <TextField id="ob-geo" label={t("field.geographies")} placeholder={t("commaSeparated")} value={twin.market.geographies.join(", ")} onChange={(e) => patch("market", { ...twin.market, geographies: toStringList(e.target.value) })} />
           <TextField id="ob-competitors" label={t("field.competitors")} placeholder={t("commaSeparated")} value={twin.market.competitors.map((c) => c.name).join(", ")} onChange={(e) => patch("market", { ...twin.market, competitors: toStringList(e.target.value).map((name, i) => ({ id: twin.market.competitors[i]?.id ?? `${i}`, name })) })} />
-          <p className="text-[13px] text-aff-muted">{t("marketSizingHint")}</p>
+          <p className="text-[14px] text-aff-muted">{t("marketSizingHint")}</p>
         </Step>
       ) : null}
 
       {step === 5 ? (
         <Step title={t("step5Title")}>
           <div>
-            <div className="mb-2 text-[13px] font-semibold text-aff-muted">{t("field.businessModelType")}</div>
+            <div className="mb-2 text-[14px] font-semibold text-aff-muted">{t("field.businessModelType")}</div>
             <div className="flex flex-col gap-2">
               {BUSINESS_TYPES.map((type) => (
                 <CheckboxField
@@ -228,7 +228,7 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
 
       {step === 6 ? (
         <Step title={t("step6Title")}>
-          <p className="mb-2 text-[13px] text-aff-muted">{t("tractionHint")}</p>
+          <p className="mb-2 text-[14px] text-aff-muted">{t("tractionHint")}</p>
           <div className="flex flex-col gap-3">
             {TRACTION_OPTIONS.map((type) => (
               <div key={type}>
@@ -259,13 +259,13 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
 
       {step === 7 ? (
         <Step title={t("step7Title")}>
-          <p className="mb-3 text-[13px] text-aff-muted">{t("teamHint")}</p>
+          <p className="mb-3 text-[14px] text-aff-muted">{t("teamHint")}</p>
           {twin.founders.length === 0 ? (
-            <p className="mb-3 text-[13.5px] text-amber-400">{t("noFoundersWarning")}</p>
+            <p className="mb-3 text-[14.5px] text-amber-400">{t("noFoundersWarning")}</p>
           ) : (
             <ul className="mb-3 flex flex-col gap-1.5">
               {twin.founders.map((f) => (
-                <li key={f.id} className="text-[14px] text-aff-text">
+                <li key={f.id} className="text-[15px] text-aff-text">
                   {f.firstName} {f.lastName} — {f.role}
                 </li>
               ))}
@@ -274,19 +274,19 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
           {twin.team.length > 0 ? (
             <ul className="flex flex-col gap-1.5">
               {twin.team.map((m) => (
-                <li key={m.id} className="text-[13.5px] text-aff-muted">
+                <li key={m.id} className="text-[14.5px] text-aff-muted">
                   {m.name} — {m.role}
                 </li>
               ))}
             </ul>
           ) : null}
-          <p className="mt-4 text-[13px] text-aff-muted">{t("teamEditHint")}</p>
+          <p className="mt-4 text-[14px] text-aff-muted">{t("teamEditHint")}</p>
         </Step>
       ) : null}
 
       {step === 8 ? (
         <Step title={t("step8Title")}>
-          <p className="mb-2 text-[13px] text-aff-muted">{t("dontKnowHint")}</p>
+          <p className="mb-2 text-[14px] text-aff-muted">{t("dontKnowHint")}</p>
           <TextField id="ob-fin-rev" label={t("field.monthlyRevenue")} type="number" value={twin.financials.monthlyRevenue ?? ""} onChange={(e) => patch("financials", { ...twin.financials, monthlyRevenue: e.target.value ? Number(e.target.value) : undefined })} />
           <TextField id="ob-fin-exp" label={t("field.monthlyExpenses")} type="number" value={twin.financials.monthlyExpenses ?? ""} onChange={(e) => patch("financials", { ...twin.financials, monthlyExpenses: e.target.value ? Number(e.target.value) : undefined })} />
           <TextField id="ob-fin-burn" label={t("field.monthlyBurn")} type="number" value={twin.financials.monthlyBurn ?? ""} onChange={(e) => patch("financials", { ...twin.financials, monthlyBurn: e.target.value ? Number(e.target.value) : undefined })} />
@@ -323,7 +323,7 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
       {step === 10 ? (
         <Step title={t("step10Title")}>
           <CheckboxField id="ob-impact" label={t("trackImpact")} checked={twin.impact.enabled} onChange={(e) => patch("impact", { ...twin.impact, enabled: e.target.checked })} />
-          {!twin.impact.enabled ? <p className="mt-2 text-[13px] text-aff-muted">{t("impactNotTracked")}</p> : null}
+          {!twin.impact.enabled ? <p className="mt-2 text-[14px] text-aff-muted">{t("impactNotTracked")}</p> : null}
           {twin.impact.enabled ? (
             <TextAreaField id="ob-thesis" label={t("field.thesis")} rows={2} value={twin.impact.thesis ?? ""} onChange={(e) => patch("impact", { ...twin.impact, thesis: e.target.value })} />
           ) : null}
@@ -332,7 +332,7 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
 
       {step === 11 ? (
         <Step title={t("step11Title")}>
-          <p className="mb-3 text-[13px] text-aff-muted">{t("goalsHint")}</p>
+          <p className="mb-3 text-[14px] text-aff-muted">{t("goalsHint")}</p>
           {[0, 1, 2].map((i) => (
             <TextField
               key={i}
@@ -361,7 +361,7 @@ export function OnboardingFlow({ dataByStartupId }: { dataByStartupId: Record<st
       ) : null}
 
       <div className="mt-11 flex items-center justify-between gap-3">
-        <button type="button" onClick={saveAndExit} className="text-[13.5px] font-semibold text-aff-muted hover:text-aff-text">
+        <button type="button" onClick={saveAndExit} className="text-[14.5px] font-semibold text-aff-muted hover:text-aff-text">
           {t("saveAndExit")}
         </button>
         <FormNav

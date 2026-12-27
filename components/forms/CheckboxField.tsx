@@ -6,7 +6,7 @@ export function CheckboxField({
   ...rest
 }: { id: string; label: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <label htmlFor={id} className="flex items-center gap-3 text-[14px] text-aff-text">
+    <label htmlFor={id} className="flex items-center gap-3 text-[15px] text-aff-text">
       <input
         id={id}
         type="checkbox"

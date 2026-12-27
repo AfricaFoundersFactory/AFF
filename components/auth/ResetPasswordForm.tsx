@@ -43,7 +43,7 @@ export function ResetPasswordForm({ strings }: { strings: ResetPasswordStrings }
   return (
     <form className="flex flex-col gap-4" onSubmit={onSubmit}>
       <div>
-        <label htmlFor="new-password" className="mb-2 block text-[13px] font-semibold text-aff-muted">
+        <label htmlFor="new-password" className="mb-2 block text-[14px] font-semibold text-aff-muted">
           {strings.newPasswordLabel}
         </label>
         <input
@@ -54,11 +54,11 @@ export function ResetPasswordForm({ strings }: { strings: ResetPasswordStrings }
           minLength={8}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
-          className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[15px] text-aff-text focus:border-aff-accent"
+          className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[16px] text-aff-text focus:border-aff-accent"
         />
       </div>
       {error && (
-        <p role="alert" className="text-[13px] text-aff-orange-text">
+        <p role="alert" className="text-[14px] text-aff-orange-text">
           {error}
         </p>
       )}

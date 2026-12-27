@@ -11,28 +11,28 @@ export default function RootNotFound() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#8E0F3F",
-          color: "#ffffff",
-          fontFamily: "system-ui, sans-serif",
+          background: "#E6F0EA",
+          color: "#5E1A38",
+          fontFamily: "Lexend, system-ui, sans-serif",
           textAlign: "center",
           padding: "24px",
         }}
       >
-        <div style={{ color: "#FFC53D", fontWeight: 700, letterSpacing: "0.1em", marginBottom: 24 }}>
+        <div style={{ color: "#86294C", fontSize: 20, fontWeight: 500, marginBottom: 20 }}>
           404
         </div>
-        <h1 style={{ fontSize: 28, fontWeight: 600, margin: "0 0 16px" }}>
+        <h1 style={{ fontSize: 28, fontWeight: 540, lineHeight: 1.3, margin: "0 0 16px" }}>
           Cette page n&apos;existe pas. / This page does not exist.
         </h1>
         <Link
           href="/fr"
           style={{
-            background: "#FFC53D",
-            color: "#3A0620",
-            borderRadius: 8,
+            background: "#86294C",
+            color: "#ffffff",
+            borderRadius: 12,
             padding: "14px 26px",
-            fontSize: "14.5px",
-            fontWeight: 600,
+            fontSize: 16,
+            fontWeight: 500,
             textDecoration: "none",
           }}
         >

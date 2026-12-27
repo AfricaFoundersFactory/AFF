@@ -30,7 +30,7 @@ function NavRow({
       title={collapsed ? label : undefined}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "block truncate rounded-lg px-3 py-2.5 text-[13.5px] font-medium transition-colors",
+        "block truncate rounded-lg px-3 py-2.5 text-[14.5px] font-medium transition-colors",
         active
           ? "bg-aff-accent-soft text-aff-text"
           : "text-aff-muted hover:bg-aff-bg hover:text-aff-text",
@@ -61,9 +61,9 @@ function SidebarContent({
         <Link
           href="/dashboard"
           onClick={onNavigate}
-          className="truncate font-heading text-[13.5px] font-bold tracking-[0.06em] text-aff-text no-underline"
+          className="truncate font-heading text-[14.5px] font-bold text-aff-text no-underline"
         >
-          {collapsed ? "AFF" : "AFRICA FOUNDERS FACTORY"}
+          {collapsed ? "AFF" : "Africa Founders Factory"}
         </Link>
       </div>
 
@@ -81,7 +81,7 @@ function SidebarContent({
                   type="button"
                   onClick={() => setAdvancedOpen((v) => !v)}
                   aria-expanded={open}
-                  className="mb-1.5 flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] text-aff-muted hover:bg-aff-bg hover:text-aff-text"
+                  className="mb-1.5 flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-[13px] font-semibold text-aff-muted hover:bg-aff-bg hover:text-aff-text"
                 >
                   <span>{tg(group.key)}</span>
                   <ChevronDownIcon
@@ -110,7 +110,7 @@ function SidebarContent({
           return (
             <div key={group.key} className="mb-5">
               {!collapsed ? (
-                <div className="mb-1.5 px-3 text-[11px] font-semibold tracking-[0.12em] text-aff-muted">
+                <div className="mb-1.5 px-3 text-[13px] font-semibold text-aff-muted">
                   {tg(group.key)}
                 </div>
               ) : null}

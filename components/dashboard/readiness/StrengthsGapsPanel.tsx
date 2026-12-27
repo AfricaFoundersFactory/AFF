@@ -48,22 +48,22 @@ export function StrengthsGapsPanel({
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <div>
-        <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-aff-muted">{strengthsTitle.toUpperCase()}</h3>
+        <h3 className="mb-3 text-[14px] font-semibold text-aff-muted">{strengthsTitle}</h3>
         {strengths.length > 0 ? (
           <ul className="flex flex-col gap-2">
             {strengths.map((e) => (
-              <li key={`${e.dimension}-${e.criterionId}`} className="flex items-start gap-2 text-[13.5px] text-aff-text">
+              <li key={`${e.dimension}-${e.criterionId}`} className="flex items-start gap-2 text-[14.5px] text-aff-text">
                 <span className="text-aff-accent" aria-hidden="true">✓</span>
                 {criterionLabel(e.criterionId)}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-[13px] text-aff-muted">{emptyStrengths}</p>
+          <p className="text-[14px] text-aff-muted">{emptyStrengths}</p>
         )}
       </div>
       <div>
-        <h3 className="mb-3 text-[13px] font-semibold tracking-[0.06em] text-aff-muted">{gapsTitle.toUpperCase()}</h3>
+        <h3 className="mb-3 text-[14px] font-semibold text-aff-muted">{gapsTitle}</h3>
         {gaps.length > 0 ? (
           <ul className="flex flex-col gap-2">
             {gaps.map((e) => {
@@ -72,7 +72,7 @@ export function StrengthsGapsPanel({
               return (
                 <li
                   key={`${e.dimension}-${e.criterionId}`}
-                  className="flex items-start justify-between gap-2 text-[13.5px] text-aff-text"
+                  className="flex items-start justify-between gap-2 text-[14.5px] text-aff-text"
                 >
                   <span className="flex items-start gap-2">
                     <span className="text-amber-400" aria-hidden="true">⚠</span>
@@ -80,12 +80,12 @@ export function StrengthsGapsPanel({
                   </span>
                   {inCatalog ? (
                     inRoadmap ? (
-                      <span className="shrink-0 text-[11.5px] font-semibold text-aff-muted">{addedLabel}</span>
+                      <span className="shrink-0 text-[13px] font-semibold text-aff-muted">{addedLabel}</span>
                     ) : (
                       <button
                         type="button"
                         onClick={() => onAddToRoadmap?.(e.criterionId)}
-                        className="shrink-0 text-[11.5px] font-semibold text-aff-accent hover:text-aff-accent-hover"
+                        className="shrink-0 text-[13px] font-semibold text-aff-accent hover:text-aff-accent-hover"
                       >
                         {addLabel}
                       </button>
@@ -96,7 +96,7 @@ export function StrengthsGapsPanel({
             })}
           </ul>
         ) : (
-          <p className="text-[13px] text-aff-muted">{emptyGaps}</p>
+          <p className="text-[14px] text-aff-muted">{emptyGaps}</p>
         )}
       </div>
     </div>

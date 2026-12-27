@@ -58,7 +58,7 @@ export function ExpertProfileView({
     return (
       <div className="mx-auto max-w-[800px]">
         <EmptyState title={t("profile.notFoundTitle")} body={t("profile.notFoundBody")} />
-        <Link href="/dashboard/experts" className="mt-4 inline-block text-[13.5px] font-semibold text-aff-accent">
+        <Link href="/dashboard/experts" className="mt-4 inline-block text-[14.5px] font-semibold text-aff-accent">
           {t("profile.backToDirectory")}
         </Link>
       </div>
@@ -72,23 +72,23 @@ export function ExpertProfileView({
   return (
     <div className="mx-auto flex max-w-[900px] flex-col gap-6">
       <div>
-        <Link href="/dashboard/experts" className="text-[12.5px] font-semibold text-aff-accent">
+        <Link href="/dashboard/experts" className="text-[14px] font-semibold text-aff-accent">
           {t("profile.backToDirectory")}
         </Link>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{expert.displayName}</h1>
           {expert.verificationStatus === "AFF_VERIFIED" ? (
-            <span className="rounded-full bg-aff-cyan/15 px-2.5 py-1 text-[11px] font-semibold text-aff-cyan">
+            <span className="rounded-full bg-aff-cyan/15 px-2.5 py-1 text-[13px] font-semibold text-aff-cyan">
               {t("verification.AFF_VERIFIED")}
             </span>
           ) : expert.verificationStatus === "PROFILE_REVIEWED" ? (
-            <span className="rounded-full border border-aff-line px-2.5 py-1 text-[11px] font-semibold text-aff-muted">
+            <span className="rounded-full border border-aff-line px-2.5 py-1 text-[13px] font-semibold text-aff-muted">
               {t("verification.PROFILE_REVIEWED")}
             </span>
           ) : null}
         </div>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{expert.headline}</p>
-        <p className="mt-1 text-[13px] text-aff-muted">
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{expert.headline}</p>
+        <p className="mt-1 text-[14px] text-aff-muted">
           {expert.city ? `${expert.city}, ` : ""}
           {expert.country}
         </p>
@@ -97,10 +97,10 @@ export function ExpertProfileView({
       <DashboardSection title={t("profile.helpTitle")}>
         {reasons.length > 0 ? (
           <>
-            <p className="mb-3 text-[13.5px] font-semibold text-aff-text">{t("matching.relevantCount", { count: reasons.length })}</p>
+            <p className="mb-3 text-[14.5px] font-semibold text-aff-text">{t("matching.relevantCount", { count: reasons.length })}</p>
             <ul className="flex flex-col gap-1.5">
               {reasons.map((r) => (
-                <li key={r.key} className="text-[13.5px] text-aff-text">
+                <li key={r.key} className="text-[14.5px] text-aff-text">
                   ✓ {tRoot(r.labelKey, translateReasonData(r, t, tStage))}
                 </li>
               ))}
@@ -109,18 +109,18 @@ export function ExpertProfileView({
         ) : (
           <EmptyState title={t("profile.helpEmpty")} />
         )}
-        <p className="mt-3 text-[11.5px] text-aff-muted">{t("matching.disclaimer")}</p>
+        <p className="mt-3 text-[13px] text-aff-muted">{t("matching.disclaimer")}</p>
       </DashboardSection>
 
       <DashboardSection title={t("profile.aboutTitle")}>
-        <p className="text-[14px] leading-relaxed text-aff-text">{expert.bio}</p>
+        <p className="text-[15px] leading-relaxed text-aff-text">{expert.bio}</p>
         {expert.currentRole || expert.organization ? (
-          <p className="mt-3 text-[13px] text-aff-muted">
+          <p className="mt-3 text-[14px] text-aff-muted">
             {[expert.currentRole, expert.organization].filter(Boolean).join(" · ")}
           </p>
         ) : null}
         {expert.yearsExperience ? (
-          <p className="mt-1 text-[13px] text-aff-muted">{t("profile.backgroundTitle")}: {expert.yearsExperience}+ yrs</p>
+          <p className="mt-1 text-[14px] text-aff-muted">{t("profile.backgroundTitle")}: {expert.yearsExperience}+ yrs</p>
         ) : null}
       </DashboardSection>
 
@@ -146,8 +146,8 @@ export function ExpertProfileView({
       </div>
 
       <DashboardSection title={t("profile.availabilityTitle")}>
-        <p className="text-[14px] text-aff-text">{t(`availability.${expert.availability}`)}</p>
-        {expert.hoursPerMonth ? <p className="mt-1 text-[13px] text-aff-muted">{expert.hoursPerMonth} h / month</p> : null}
+        <p className="text-[15px] text-aff-text">{t(`availability.${expert.availability}`)}</p>
+        {expert.hoursPerMonth ? <p className="mt-1 text-[14px] text-aff-muted">{expert.hoursPerMonth} h / month</p> : null}
       </DashboardSection>
 
       <RequestSupportSection startupId={activeStartup.id} founderId={founderId} expert={expert} needs={needs} />
@@ -160,7 +160,7 @@ function TagList({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {items.map((item) => (
-        <span key={item} className="rounded-full border border-aff-line px-2.5 py-1 text-[12px] text-aff-text">
+        <span key={item} className="rounded-full border border-aff-line px-2.5 py-1 text-[13.5px] text-aff-text">
           {item}
         </span>
       ))}
@@ -220,14 +220,14 @@ function RequestSupportSection({
     <DashboardSection title={t("request.title")}>
       {sent ? (
         <div>
-          <p className="mb-1 text-[14px] font-semibold text-aff-text">{t("request.successTitle")}</p>
-          <p className="mb-4 text-[13.5px] text-aff-muted">{t("request.successBody")}</p>
-          <Link href="/dashboard/experts/requests" className="text-[13.5px] font-semibold text-aff-accent">
+          <p className="mb-1 text-[15px] font-semibold text-aff-text">{t("request.successTitle")}</p>
+          <p className="mb-4 text-[14.5px] text-aff-muted">{t("request.successBody")}</p>
+          <Link href="/dashboard/experts/requests" className="text-[14.5px] font-semibold text-aff-accent">
             {t("requestsPage.pageTitle")}
           </Link>
         </div>
       ) : (
-        <Button className="px-5 py-3 text-[13.5px]" onClick={() => setOpen(true)}>
+        <Button className="px-5 py-3 text-[14.5px]" onClick={() => setOpen(true)}>
           {t("profile.requestCta")}
         </Button>
       )}
@@ -241,16 +241,16 @@ function RequestSupportSection({
         saveLabel={t("request.submit")}
         cancelLabel={t("request.cancel")}
       >
-        <p className="text-[12.5px] text-aff-muted">{t("request.sentNotice")}</p>
+        <p className="text-[14px] text-aff-muted">{t("request.sentNotice")}</p>
         <TextField id="request-topic" label={t("request.topicLabel")} value={form.topic} onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))} />
         <div>
-          <label htmlFor="request-message" className="mb-2 block text-[13px] font-semibold text-aff-muted">
+          <label htmlFor="request-message" className="mb-2 block text-[14px] font-semibold text-aff-muted">
             {t("request.messageLabel")}
           </label>
           <textarea
             id="request-message"
             rows={4}
-            className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[15px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
+            className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[16px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
             value={form.message}
             onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
           />

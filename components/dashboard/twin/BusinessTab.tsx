@@ -111,7 +111,7 @@ export function BusinessTab({
         error={error}
       >
         <div>
-          <div className="mb-2 text-[13px] font-semibold text-aff-muted">{t("field.types")}</div>
+          <div className="mb-2 text-[14px] font-semibold text-aff-muted">{t("field.types")}</div>
           <div className="flex flex-col gap-2">
             {TYPES.map((type) => (
               <CheckboxField

@@ -36,7 +36,7 @@ export function PricingCard({
       )}
     >
       {eyebrow ? (
-        <div className="mb-3 text-[11.5px] font-semibold tracking-[0.1em] text-aff-accent uppercase">
+        <div className="mb-3 text-[13px] font-semibold text-aff-accent">
           {eyebrow}
         </div>
       ) : null}
@@ -44,7 +44,7 @@ export function PricingCard({
       {description ? <p className="mt-2 text-sm leading-relaxed text-aff-muted">{description}</p> : null}
 
       <div className="mt-6 flex items-baseline gap-1.5">
-        <span className="font-serif text-4xl text-aff-text">{price}</span>
+        <span className="text-4xl font-medium text-aff-title">{price}</span>
         {priceSuffix ? <span className="text-sm text-aff-muted">{priceSuffix}</span> : null}
       </div>
 

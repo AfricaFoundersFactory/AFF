@@ -70,8 +70,8 @@ export function ExpertDirectoryView({
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
-        <p className="mt-2 text-[12px] text-aff-muted">{t("demoDisclaimer")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-2 text-[13.5px] text-aff-muted">{t("demoDisclaimer")}</p>
       </div>
 
       <FindHelpSection startupId={activeStartup.id} needs={openNeeds} onCategorySelect={(c) => setFilters((f) => ({ ...f, expertise: c }))} />
@@ -82,7 +82,7 @@ export function ExpertDirectoryView({
             {relevantMatches.map((m) => (
               <div key={m.expert.id} className="flex flex-col gap-2">
                 <ExpertCard expert={m.expert} />
-                <p className="text-[11.5px] text-aff-muted">
+                <p className="text-[13px] text-aff-muted">
                   {t("matching.relevantCount", { count: m.reasons.length })}
                 </p>
               </div>
@@ -91,7 +91,7 @@ export function ExpertDirectoryView({
         ) : (
           <EmptyState title={t("directory.relevantEmpty")} />
         )}
-        <p className="mt-3 text-[11.5px] text-aff-muted">{t("matching.disclaimer")}</p>
+        <p className="mt-3 text-[13px] text-aff-muted">{t("matching.disclaimer")}</p>
       </DashboardSection>
 
       <DashboardSection title={t("pageTitle")}>
@@ -180,7 +180,7 @@ export function ExpertDirectoryView({
           <button
             type="button"
             onClick={() => setFilters({ expertise: "", industry: "", stage: "", language: "", country: "", availability: "" })}
-            className="mt-3 text-[12.5px] font-semibold text-aff-accent hover:text-aff-accent-hover"
+            className="mt-3 text-[14px] font-semibold text-aff-accent hover:text-aff-accent-hover"
           >
             {t("directory.filters.reset")}
           </button>
@@ -230,7 +230,7 @@ function FindHelpSection({
 
   return (
     <DashboardSection title={t("directory.findHelpTitle")}>
-      <p className="mb-4 text-[13.5px] text-aff-muted">{t("directory.findHelpBody")}</p>
+      <p className="mb-4 text-[14.5px] text-aff-muted">{t("directory.findHelpBody")}</p>
 
       <div className="flex flex-wrap gap-2">
         {FOUNDER_HELP_CATEGORIES.map((category) => (
@@ -238,7 +238,7 @@ function FindHelpSection({
             key={category}
             type="button"
             onClick={() => onCategorySelect(category)}
-            className="rounded-full border border-aff-line px-3 py-1.5 text-[12.5px] font-semibold text-aff-text hover:border-aff-accent hover:text-aff-accent"
+            className="rounded-full border border-aff-line px-3 py-1.5 text-[14px] font-semibold text-aff-text hover:border-aff-accent hover:text-aff-accent"
           >
             {t(`expertise.${category}`)}
           </button>
@@ -247,8 +247,8 @@ function FindHelpSection({
 
       {needs.length > 0 ? (
         <div className="mt-5">
-          <p className="mb-2 text-[12px] font-semibold tracking-[0.06em] text-aff-muted">
-            {t("directory.detectedNeedsTitle").toUpperCase()}
+          <p className="mb-2 text-[13.5px] font-semibold text-aff-muted">
+            {t("directory.detectedNeedsTitle")}
           </p>
           <div className="flex flex-wrap gap-2">
             {needs.map((need) => (
@@ -256,7 +256,7 @@ function FindHelpSection({
                 key={need.id}
                 type="button"
                 onClick={() => onCategorySelect(need.category)}
-                className="rounded-full bg-aff-cyan/10 px-3 py-1.5 text-[12.5px] font-semibold text-aff-cyan hover:bg-aff-cyan/20"
+                className="rounded-full bg-aff-cyan/10 px-3 py-1.5 text-[14px] font-semibold text-aff-cyan hover:bg-aff-cyan/20"
                 title={t(`needs.sourceLabels.${need.sourceType}`)}
               >
                 {t(`expertise.${need.category}`)}
@@ -268,7 +268,7 @@ function FindHelpSection({
 
       <div className="mt-5">
         {!declaring ? (
-          <Button variant="secondary" className="px-4 py-2.5 text-[13px]" onClick={() => setDeclaring(true)}>
+          <Button variant="secondary" className="px-4 py-2.5 text-[14px]" onClick={() => setDeclaring(true)}>
             {t("directory.declareNeedCta")}
           </Button>
         ) : (
@@ -298,10 +298,10 @@ function FindHelpSection({
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
             />
             <div className="flex gap-2">
-              <Button className="px-4 py-2.5 text-[13px]" disabled={saving || !form.title.trim()} onClick={handleDeclare}>
+              <Button className="px-4 py-2.5 text-[14px]" disabled={saving || !form.title.trim()} onClick={handleDeclare}>
                 {t("directory.declareNeedSubmit")}
               </Button>
-              <Button variant="ghost" className="px-4 py-2.5 text-[13px]" onClick={() => setDeclaring(false)}>
+              <Button variant="ghost" className="px-4 py-2.5 text-[14px]" onClick={() => setDeclaring(false)}>
                 {t("request.cancel")}
               </Button>
             </div>

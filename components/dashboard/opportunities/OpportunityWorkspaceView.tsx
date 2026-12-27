@@ -93,8 +93,8 @@ export function OpportunityWorkspaceView({ dataByStartupId }: { dataByStartupId:
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
-        <p className="mt-2 text-[12px] text-aff-muted">{t("demoDisclaimer")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-2 text-[13.5px] text-aff-muted">{t("demoDisclaimer")}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -102,7 +102,7 @@ export function OpportunityWorkspaceView({ dataByStartupId }: { dataByStartupId:
           <button
             key={tabKey}
             onClick={() => setTab(tabKey)}
-            className={`rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors ${
+            className={`rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors ${
               tab === tabKey ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text"
             }`}
           >
@@ -226,13 +226,13 @@ function OpportunityListCard({
     <div className="flex flex-col gap-2 rounded-xl border border-aff-line p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="font-heading text-[15px] font-semibold text-aff-text">{opportunity.title}</h3>
-          <p className="text-[12.5px] text-aff-muted">{opportunity.organization}</p>
+          <h3 className="font-heading text-[16px] font-semibold text-aff-text">{opportunity.title}</h3>
+          <p className="text-[14px] text-aff-muted">{opportunity.organization}</p>
         </div>
         <button
           onClick={toggleSave}
           disabled={pending}
-          className={`shrink-0 rounded-full border px-3 py-1 text-[11.5px] font-semibold ${
+          className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-semibold ${
             saved ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text"
           }`}
         >
@@ -240,9 +240,9 @@ function OpportunityListCard({
         </button>
       </div>
 
-      <p className="text-[13px] text-aff-muted">{opportunity.description.en}</p>
+      <p className="text-[14px] text-aff-muted">{opportunity.description.en}</p>
 
-      <div className="flex flex-wrap gap-2 text-[11.5px] text-aff-muted">
+      <div className="flex flex-wrap gap-2 text-[13px] text-aff-muted">
         <span className="rounded-full border border-aff-line px-2 py-0.5">{t(`types.${opportunity.type}`)}</span>
         {opportunity.deadline && (
           <span className="rounded-full border border-aff-line px-2 py-0.5">
@@ -258,19 +258,19 @@ function OpportunityListCard({
 
       <div className="flex flex-col gap-1">
         {matchReasons.map((r) => (
-          <p key={r.key} className="text-[12.5px] text-aff-text">
+          <p key={r.key} className="text-[14px] text-aff-text">
             ✓ {tRoot(r.labelKey, r.data)}
           </p>
         ))}
         {mismatchReasons.map((r) => (
-          <p key={r.key} className="text-[12.5px] text-amber-500">
+          <p key={r.key} className="text-[14px] text-amber-500">
             ✗ {tRoot(r.labelKey, r.data)}
           </p>
         ))}
       </div>
 
       <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-aff-line pt-3">
-        <label className="text-[11.5px] font-semibold text-aff-muted" htmlFor={`status-${opportunity.id}`}>
+        <label className="text-[13px] font-semibold text-aff-muted" htmlFor={`status-${opportunity.id}`}>
           {t("applicationStatus")}:
         </label>
         <select
@@ -278,7 +278,7 @@ function OpportunityListCard({
           value={application?.status ?? ""}
           disabled={pending}
           onChange={(e) => handleStatusChange(e.target.value as OpportunityApplicationStatus)}
-          className="rounded-lg border border-aff-line bg-aff-bg2 px-2 py-1.5 text-[12.5px] text-aff-text"
+          className="rounded-lg border border-aff-line bg-aff-bg2 px-2 py-1.5 text-[14px] text-aff-text"
         >
           <option value="" disabled>
             {t("filters.any")}
@@ -290,13 +290,13 @@ function OpportunityListCard({
           ))}
         </select>
         {application && !taskCreated && (
-          <Button variant="secondary" className="px-3 py-1.5 text-[12px]" disabled={pending} onClick={handleAddPrepTask}>
+          <Button variant="secondary" className="px-3 py-1.5 text-[13.5px]" disabled={pending} onClick={handleAddPrepTask}>
             {t("addPrepTask")}
           </Button>
         )}
-        {taskCreated && <span className="text-[11.5px] text-aff-accent">{t("prepTaskAdded")}</span>}
+        {taskCreated && <span className="text-[13px] text-aff-accent">{t("prepTaskAdded")}</span>}
       </div>
-      <p className="text-[10.5px] text-aff-muted">{t("selfReportedNotice")}</p>
+      <p className="text-[13px] text-aff-muted">{t("selfReportedNotice")}</p>
     </div>
   );
 }

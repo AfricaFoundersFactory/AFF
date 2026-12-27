@@ -94,7 +94,7 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
     <div className="mx-auto flex max-w-[1100px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[13.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       {!version ? (
@@ -112,7 +112,7 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                     setRunning(false);
                   }}
                   className={cn(
-                    "rounded-full border px-4 py-1.5 text-[12.5px] font-semibold",
+                    "rounded-full border px-4 py-1.5 text-[14px] font-semibold",
                     format === f ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted",
                   )}
                 >
@@ -126,17 +126,17 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                 {formatSeconds(elapsed)} <span className="text-lg text-aff-muted">/ {formatSeconds(totalSeconds)}</span>
               </div>
               {!running ? (
-                <Button onClick={handleStart} className="px-4 py-2.5 text-[13px]">
+                <Button onClick={handleStart} className="px-4 py-2.5 text-[14px]">
                   {t("start")}
                 </Button>
               ) : (
-                <Button variant="secondary" onClick={handleStop} className="px-4 py-2.5 text-[13px]">
+                <Button variant="secondary" onClick={handleStop} className="px-4 py-2.5 text-[14px]">
                   {t("stop")}
                 </Button>
               )}
             </div>
             {currentSegment ? (
-              <p className="mt-2 text-[13px] font-semibold text-aff-cyan">{tSections(`${currentSegment.sectionType}.title`)}</p>
+              <p className="mt-2 text-[14px] font-semibold text-aff-cyan">{tSections(`${currentSegment.sectionType}.title`)}</p>
             ) : null}
           </DashboardSection>
 
@@ -146,7 +146,7 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                 <div
                   key={seg.sectionType}
                   className={cn(
-                    "flex items-center justify-between rounded-lg border px-3 py-2 text-[12.5px]",
+                    "flex items-center justify-between rounded-lg border px-3 py-2 text-[14px]",
                     currentSegment?.sectionType === seg.sectionType ? "border-aff-accent text-aff-text" : "border-aff-line text-aff-muted",
                   )}
                 >
@@ -160,15 +160,15 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
           </DashboardSection>
 
           <DashboardSection title={t("scriptTitle")}>
-            <p className="whitespace-pre-line text-[13px] leading-relaxed text-aff-muted">{script || "—"}</p>
+            <p className="whitespace-pre-line text-[14px] leading-relaxed text-aff-muted">{script || "—"}</p>
           </DashboardSection>
 
           {attemptId ? (
             <DashboardSection title={t("selfAssessmentTitle")}>
-              <p className="mb-3 text-[12px] text-aff-muted">{t("selfAssessmentDisclaimer")}</p>
+              <p className="mb-3 text-[13.5px] text-aff-muted">{t("selfAssessmentDisclaimer")}</p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
                 {(Object.keys(ratings) as Array<keyof FounderSelfRatings>).map((key) => (
-                  <label key={key} className="flex flex-col gap-1 text-[12px] text-aff-muted">
+                  <label key={key} className="flex flex-col gap-1 text-[13.5px] text-aff-muted">
                     {t(`ratings.${key}`)}
                     <input
                       type="range"
@@ -181,16 +181,16 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                   </label>
                 ))}
               </div>
-              <label className="mt-3 flex flex-col gap-1 text-[12px] text-aff-muted">
+              <label className="mt-3 flex flex-col gap-1 text-[13.5px] text-aff-muted">
                 {t("notesLabel")}
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
-                  className="rounded-md border border-aff-line bg-transparent px-2.5 py-1.5 text-[12.5px] text-aff-text"
+                  className="rounded-md border border-aff-line bg-transparent px-2.5 py-1.5 text-[14px] text-aff-text"
                 />
               </label>
-              <Button onClick={handleSave} className="mt-3 px-4 py-2 text-[12.5px]">
+              <Button onClick={handleSave} className="mt-3 px-4 py-2 text-[14px]">
                 {t("saveAttempt")}
               </Button>
             </DashboardSection>
@@ -202,7 +202,7 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                 {entry.attempts
                   .filter((a) => a.completedAt)
                   .map((a) => (
-                    <div key={a.id} className="rounded-lg border border-aff-line px-3 py-2 text-[12.5px] text-aff-muted">
+                    <div key={a.id} className="rounded-lg border border-aff-line px-3 py-2 text-[14px] text-aff-muted">
                       {t(`formats.${a.format}`)} · {a.actualDurationSeconds ? formatSeconds(a.actualDurationSeconds) : "—"}
                       {a.founderRatings ? (
                         <span>
@@ -214,7 +214,7 @@ export function PitchPracticeView({ dataByStartupId }: { dataByStartupId: Record
                   ))}
               </div>
             ) : (
-              <p className="text-[13px] text-aff-muted">{t("empty")}</p>
+              <p className="text-[14px] text-aff-muted">{t("empty")}</p>
             )}
           </DashboardSection>
         </>

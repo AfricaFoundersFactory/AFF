@@ -1,32 +1,44 @@
 @import "tailwindcss";
 
 /*
- * AFF R03 design tokens.
+ * One typeface everywhere: Lexend, chosen on 27 December 2026 because visitors
+ * found the former headline typeface aggressive and hard to read. The file is
+ * shared with the home page (public/sprint) and served from this domain.
+ */
+@font-face {
+  font-family: Lexend;
+  src: url(/sprint/fonts/lexend.woff2) format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+  size-adjust: 95%;
+}
+
+/*
+ * AFF design tokens: a calm look, restful for the eyes. Same palette as the
+ * home page (public/sprint/style.css): soft plum text, one bordeaux accent,
+ * pale sage and white surfaces, muted ginger, thin lines.
  *
- * Editorial, premium, calm. Green is gone as the brand identity; the
- * palette is violet / periwinkle / lavender over warm white and deep ink,
- * with orange and a rare lime highlight used sparingly. Token NAMES are
- * kept stable from the previous (dark, teal) theme so every component
- * written against --aff-bg / --aff-text / --aff-accent / etc. picks up the
- * new identity automatically — only values change here.
+ * Token NAMES are kept from the previous themes (violet, periwinkle, lavender,
+ * lime...) so every component written against them picks up the new look
+ * without edits. Only the values changed.
  *
  * See AFF_R03_DESIGN_SYSTEM.md for the documented palette, type and
  * component reference.
  */
 :root {
   /* Raw palette --------------------------------------------------------- */
-  --aff-ink: #151515;
-  --aff-warm-white: #f7f6f2;
+  --aff-ink: #452231;
+  --aff-warm-white: #f7faf8;
   --aff-pure-white: #ffffff;
-  --aff-violet: #6c2cf6;
-  --aff-violet-hover: #5a22d1;
-  --aff-violet-text: #5b21d6;
-  --aff-periwinkle: #9ea7f2;
-  --aff-pale-lavender: #ecebff;
-  --aff-indigo: #3f4bd1;
-  --aff-orange: #ff7a1a;
-  --aff-orange-text: #c65a0a;
-  --aff-lime: #d5f135;
+  --aff-violet: #86294c;
+  --aff-violet-hover: #6a1d3b;
+  --aff-violet-text: #86294c;
+  --aff-periwinkle: #a9cdb8;
+  --aff-pale-lavender: #e6f0ea;
+  --aff-indigo: #3f6f5a;
+  --aff-orange: #d9a23b;
+  --aff-orange-text: #855510;
+  --aff-lime: #f5d084;
 
   /* Surfaces -------------------------------------------------------------
      bg = page background, bg2 = elevated card/input surface,
@@ -35,11 +47,11 @@
   --aff-bg2: var(--aff-pure-white);
   --aff-bg3: var(--aff-pale-lavender);
 
-  /* Primary accent (violet): links, focus, icons, filled CTAs. */
+  /* Primary accent (bordeaux): links, focus, icons, filled CTAs. */
   --aff-accent: var(--aff-violet-text);
   --aff-accent-hover: var(--aff-violet-hover);
   --aff-accent-soft: var(--aff-pale-lavender);
-  --aff-accent-ink: #3b0f91;
+  --aff-accent-ink: #6a1d3b;
 
   /* Filled CTA buttons get their own bg/fg pair so button text stays
      white regardless of what --aff-text resolves to on light surfaces. */
@@ -47,32 +59,32 @@
   --aff-cta-bg-hover: var(--aff-violet-hover);
   --aff-cta-fg: #ffffff;
 
-  /* Secondary informational accent (was teal "cyan"): deep indigo/blue,
-     used for "in progress" states, confidence labels, verified badges. */
+  /* Secondary informational accent: deep sage, used for "in progress"
+     states, confidence labels, verified badges. */
   --aff-cyan: var(--aff-indigo);
 
-  /* Text */
+  /* Text. Titles are a shade deeper than the running text. */
   --aff-text: var(--aff-ink);
-  --aff-muted: #5f5b6d;
+  --aff-title: #5e1a38;
+  --aff-muted: #6b5560;
 
-  /* Hairlines, ink-tinted so they read calm on warm white. */
-  --aff-line: rgba(21, 21, 21, 0.12);
-  --aff-line-strong: rgba(21, 21, 21, 0.24);
+  /* Hairlines, plum-tinted. */
+  --aff-line: rgba(69, 34, 49, 0.14);
+  --aff-line-strong: rgba(69, 34, 49, 0.34);
 
-  /* Dark panels (footer, selected hero/editorial sections) — the "noir
-     profond" register, used deliberately rather than as the default. */
+  /* Dark panels, used rarely. */
   --aff-dark-bg: var(--aff-ink);
-  --aff-dark-fg: var(--aff-warm-white);
-  --aff-dark-muted: rgba(247, 246, 242, 0.64);
-  --aff-dark-line: rgba(247, 246, 242, 0.14);
+  --aff-dark-fg: #f6edf0;
+  --aff-dark-muted: #dcc3cc;
+  --aff-dark-line: rgba(246, 237, 240, 0.28);
 
-  /* Radii & shadow — soft, editorial, no heavy drop shadows. */
-  --radius-aff-sm: 8px;
+  /* Radii & shadow. */
+  --radius-aff-sm: 10px;
   --radius-aff-md: 14px;
-  --radius-aff-lg: 24px;
+  --radius-aff-lg: 20px;
   --radius-aff-pill: 999px;
-  --shadow-aff-card: 0 1px 2px rgba(21, 21, 21, 0.04), 0 8px 24px -12px rgba(21, 21, 21, 0.12);
-  --shadow-aff-raised: 0 2px 4px rgba(21, 21, 21, 0.05), 0 16px 40px -16px rgba(108, 44, 246, 0.18);
+  --shadow-aff-card: 0 1px 2px rgba(69, 34, 49, 0.04);
+  --shadow-aff-raised: 0 10px 28px -16px rgba(69, 34, 49, 0.22);
 
   /* Fixed header height, used by its layout spacer and by scroll-padding-top
      for anchor links. Overwritten with the exact measured pixel value by
@@ -103,6 +115,7 @@ html {
   --color-aff-cta-fg: var(--aff-cta-fg);
   --color-aff-cyan: var(--aff-cyan);
   --color-aff-text: var(--aff-text);
+  --color-aff-title: var(--aff-title);
   --color-aff-muted: var(--aff-muted);
   --color-aff-line: var(--aff-line);
   --color-aff-line-strong: var(--aff-line-strong);
@@ -127,12 +140,33 @@ html {
   --shadow-aff-card: var(--shadow-aff-card);
   --shadow-aff-raised: var(--shadow-aff-raised);
 
-  --font-heading: var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-body: var(--font-plus-jakarta-sans), system-ui, sans-serif;
-  --font-serif: var(--font-dm-serif-display), Georgia, serif;
+  --font-heading: Lexend, system-ui, sans-serif;
+  --font-body: Lexend, system-ui, sans-serif;
 
   --animate-aff-pulse: aff-pulse 4.5s ease-in-out infinite;
   --animate-aff-dash: aff-dash 1.4s ease forwards;
+}
+
+/*
+ * Tailwind's own scale, tuned for reading: no text under 13px, lighter bold,
+ * and status colours that stay readable on white.
+ */
+@theme {
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --font-weight-medium: 460;
+  --font-weight-semibold: 510;
+  --font-weight-bold: 550;
+
+  --color-amber-300: #855510;
+  --color-amber-400: #855510;
+  --color-amber-500: #855510;
+  --color-red-400: #9c2c45;
+  --color-red-500: #9c2c45;
+  --color-emerald-300: #3f6f5a;
+  --color-emerald-500: #3f6f5a;
 }
 
 @keyframes aff-pulse {
@@ -165,6 +199,14 @@ html {
     background: var(--aff-bg);
     color: var(--aff-text);
     font-family: var(--font-body);
+    font-weight: 380;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--aff-title);
   }
 
   a {
@@ -172,12 +214,12 @@ html {
   }
 
   ::selection {
-    background: rgba(108, 44, 246, 0.18);
+    background: #f5d084;
     color: var(--aff-text);
   }
 
   :focus-visible {
-    outline: 2px solid var(--aff-violet);
+    outline: 3px solid var(--aff-violet);
     outline-offset: 2px;
   }
 }

@@ -88,7 +88,7 @@ export function MilestonesTab({
                       editLabel={tm("edit")}
                       removeLabel={tm("remove")}
                     >
-                      {m.description ? <p className="mt-2 text-[12.5px] text-aff-muted">{m.description}</p> : null}
+                      {m.description ? <p className="mt-2 text-[14px] text-aff-muted">{m.description}</p> : null}
                     </ItemCard>
                   ))}
                 </div>

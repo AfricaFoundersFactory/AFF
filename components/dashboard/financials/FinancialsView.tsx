@@ -65,7 +65,7 @@ export function FinancialsView({ dataByStartupId }: { dataByStartupId: Record<st
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       {/* Top metrics — the 6 questions a founder must be able to answer instantly. */}
@@ -106,17 +106,17 @@ function SignalsSection({ signals }: { signals: FinancialSignal[] }) {
   return (
     <DashboardSection title={t("signals.title")}>
       {signals.length === 0 ? (
-        <p className="text-[13.5px] text-aff-muted">{t("signals.empty")}</p>
+        <p className="text-[14.5px] text-aff-muted">{t("signals.empty")}</p>
       ) : (
         <ul className="flex flex-col gap-2.5">
           {signals.map((signal, i) => (
-            <li key={`${signal.key}-${i}`} className={`rounded-lg border px-4 py-3 text-[13.5px] ${severityClasses(signal.severity)}`}>
+            <li key={`${signal.key}-${i}`} className={`rounded-lg border px-4 py-3 text-[14.5px] ${severityClasses(signal.severity)}`}>
               {t(`signals.messages.${signal.key}`, signal.data)}
             </li>
           ))}
         </ul>
       )}
-      <p className="mt-3 text-[12px] text-aff-muted">{t("signals.disclaimer")}</p>
+      <p className="mt-3 text-[13.5px] text-aff-muted">{t("signals.disclaimer")}</p>
     </DashboardSection>
   );
 }
@@ -166,7 +166,7 @@ function HistorySection({
     <DashboardSection
       title={t("history.title")}
       action={
-        <Button variant="secondary" className="px-4 py-2 text-[12.5px]" onClick={() => setOpen(true)}>
+        <Button variant="secondary" className="px-4 py-2 text-[14px]" onClick={() => setOpen(true)}>
           {t("history.addPeriod")}
         </Button>
       }
@@ -175,7 +175,7 @@ function HistorySection({
         <EmptyState title={t("history.emptyTitle")} body={t("history.emptyBody")} />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[480px] text-left text-[13px]">
+          <table className="w-full min-w-[480px] text-left text-[14px]">
             <thead>
               <tr className="border-b border-aff-line text-aff-muted">
                 <th className="py-2 pr-4 font-semibold">{t("history.columns.month")}</th>
@@ -273,7 +273,7 @@ function ForecastSection({
     <DashboardSection
       title={t("forecast.title")}
       action={
-        <Button variant="secondary" className="px-4 py-2 text-[12.5px]" onClick={() => setOpen(true)}>
+        <Button variant="secondary" className="px-4 py-2 text-[14px]" onClick={() => setOpen(true)}>
           {t("forecast.addMonth")}
         </Button>
       }
@@ -282,7 +282,7 @@ function ForecastSection({
         <EmptyState title={t("forecast.emptyTitle")} body={t("forecast.emptyBody")} />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left text-[13px]">
+          <table className="w-full min-w-[560px] text-left text-[14px]">
             <thead>
               <tr className="border-b border-aff-line text-aff-muted">
                 <th className="py-2 pr-4 font-semibold">{t("history.columns.month")}</th>
@@ -306,7 +306,7 @@ function ForecastSection({
           </table>
         </div>
       )}
-      <p className="mt-3 text-[12px] text-aff-muted">{t("forecast.disclaimer")}</p>
+      <p className="mt-3 text-[13.5px] text-aff-muted">{t("forecast.disclaimer")}</p>
 
       <EditPanel
         open={open}
@@ -378,7 +378,7 @@ function FundingRequirementSection({
     <DashboardSection
       title={t("fundingRequirement.title")}
       action={
-        <Button variant="secondary" className="px-4 py-2 text-[12.5px]" onClick={() => setOpen(true)}>
+        <Button variant="secondary" className="px-4 py-2 text-[14px]" onClick={() => setOpen(true)}>
           {fr ? t("form.edit") : t("fundingRequirement.define")}
         </Button>
       }
@@ -394,17 +394,17 @@ function FundingRequirementSection({
             <MetricCard label={t("fundingRequirement.runwayExtensionLabel")} value={fr.intendedRunwayExtensionMonths ? t("metrics.runwayMonths", { months: fr.intendedRunwayExtensionMonths }) : "—"} />
           </div>
           <div>
-            <h3 className="mb-2 text-[13px] font-semibold text-aff-muted">{t("fundingRequirement.allocationTitle")}</h3>
+            <h3 className="mb-2 text-[14px] font-semibold text-aff-muted">{t("fundingRequirement.allocationTitle")}</h3>
             <ul className="flex flex-col gap-1.5">
               {fr.allocation.map((a) => (
-                <li key={a.id} className="flex items-center justify-between text-[13.5px] text-aff-text">
+                <li key={a.id} className="flex items-center justify-between text-[14.5px] text-aff-text">
                   <span>{tCategory(a.category)}</span>
                   <span className="text-aff-muted">{a.percentage !== undefined ? `${a.percentage}%` : a.amount ? formatMoney(a.amount.amount, currency, locale) : "—"}</span>
                 </li>
               ))}
             </ul>
             {validation && !validation.valid ? (
-              <p className="mt-2 text-[12.5px] text-amber-400">{t(`fundingRequirement.validation.${validation.reason}`)}</p>
+              <p className="mt-2 text-[14px] text-amber-400">{t(`fundingRequirement.validation.${validation.reason}`)}</p>
             ) : null}
           </div>
         </div>
@@ -437,7 +437,7 @@ function FundingRequirementSection({
         <TextField id="fr-target-date" label={t("fundingRequirement.targetDateLabel")} type="date" value={form.targetDate} onChange={(e) => setForm((f) => ({ ...f, targetDate: e.target.value }))} />
         <TextField id="fr-runway" label={t("fundingRequirement.runwayExtensionLabel")} type="number" min={0} value={form.runwayExtension} onChange={(e) => setForm((f) => ({ ...f, runwayExtension: e.target.value }))} />
         <div>
-          <p className="mb-2 text-[13px] font-semibold text-aff-muted">{t("fundingRequirement.allocationTitle")} ({t("fundingRequirement.allocationHint")})</p>
+          <p className="mb-2 text-[14px] font-semibold text-aff-muted">{t("fundingRequirement.allocationTitle")} ({t("fundingRequirement.allocationHint")})</p>
           <div className="grid grid-cols-2 gap-3">
             {ALLOCATION_CATEGORIES.map((c) => (
               <TextField
@@ -486,12 +486,12 @@ function CashPositionSection({
     <DashboardSection
       title={t("cashPosition.title")}
       action={
-        <Button variant="secondary" className="px-4 py-2 text-[12.5px]" onClick={() => setOpen(true)}>
+        <Button variant="secondary" className="px-4 py-2 text-[14px]" onClick={() => setOpen(true)}>
           {t("form.edit")}
         </Button>
       }
     >
-      <p className="text-[13.5px] text-aff-muted">{t("cashPosition.description")}</p>
+      <p className="text-[14.5px] text-aff-muted">{t("cashPosition.description")}</p>
       <EditPanel open={open} title={t("cashPosition.title")} onClose={() => setOpen(false)} onSave={handleSave} saving={saving} saveLabel={t("form.save")} cancelLabel={t("form.cancel")}>
         <TextField id="cash-balance" label={t("metrics.cashBalance")} type="number" min={0} value={value} onChange={(e) => setValue(e.target.value)} />
       </EditPanel>

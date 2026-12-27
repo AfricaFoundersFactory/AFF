@@ -72,7 +72,7 @@ function MatchReasons({ match }: { match: InvestorMatch }) {
     return null;
   }
   return (
-    <div className="mt-2 flex flex-col gap-1 text-[12.5px]">
+    <div className="mt-2 flex flex-col gap-1 text-[14px]">
       {[...match.substantiveReasons, ...match.supplementaryReasons].length > 0 ? (
         <p className="text-aff-muted">
           <span className="font-semibold text-aff-text">{t("card.whyRelevant")}:</span>{" "}
@@ -115,23 +115,23 @@ function InvestorCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="font-heading text-[15px] font-semibold text-aff-text">{record.organization.name}</h3>
-            <span className="rounded-full border border-dashed border-aff-line-strong px-2 py-0.5 text-[10.5px] text-aff-muted">
+            <h3 className="font-heading text-[16px] font-semibold text-aff-text">{record.organization.name}</h3>
+            <span className="rounded-full border border-dashed border-aff-line-strong px-2 py-0.5 text-[13px] text-aff-muted">
               {t("card.demoBadge")}
             </span>
           </div>
-          <p className="mt-0.5 text-[12.5px] text-aff-muted">{t(`investorType.${record.organization.type}`)}</p>
-          {record.organization.description ? <p className="mt-1.5 text-[13px] text-aff-text">{record.organization.description}</p> : null}
+          <p className="mt-0.5 text-[14px] text-aff-muted">{t(`investorType.${record.organization.type}`)}</p>
+          {record.organization.description ? <p className="mt-1.5 text-[14px] text-aff-text">{record.organization.description}</p> : null}
         </div>
         <div className="flex shrink-0 gap-2">
-          <Link href={`/dashboard/investors/${record.organization.id}`} className="text-[13px] font-semibold text-aff-accent hover:underline">
+          <Link href={`/dashboard/investors/${record.organization.id}`} className="text-[14px] font-semibold text-aff-accent hover:underline">
             {t("card.viewProfile")}
           </Link>
         </div>
       </div>
       {match ? <MatchReasons match={match} /> : null}
       <div className="mt-3">
-        <Button variant={shortlisted ? "secondary" : "primary"} disabled={pending} onClick={toggleShortlist} className="px-4 py-2 text-[12.5px]">
+        <Button variant={shortlisted ? "secondary" : "primary"} disabled={pending} onClick={toggleShortlist} className="px-4 py-2 text-[14px]">
           {shortlisted ? t("card.shortlistRemove") : t("card.shortlistAdd")}
         </Button>
       </div>
@@ -323,12 +323,12 @@ function DiscoverPanel({
       </div>
       {hasAnyFilter(filters) ? (
         <div className="mb-4">
-          <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="text-[12.5px] font-semibold text-aff-muted hover:text-aff-text">
+          <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="text-[14px] font-semibold text-aff-muted hover:text-aff-text">
             {t("filters.clear")}
           </button>
         </div>
       ) : null}
-      {pending ? <p className="mb-3 text-[12px] text-aff-muted">…</p> : null}
+      {pending ? <p className="mb-3 text-[13.5px] text-aff-muted">…</p> : null}
       {results.length === 0 ? (
         <EmptyState title={t("empty.discover")} />
       ) : (
@@ -435,12 +435,12 @@ function RoundsSection({ startupId, rounds }: { startupId: string; rounds: Fundr
     <DashboardSection
       title={t("roundForm.sectionTitle")}
       action={
-        <Button variant="secondary" onClick={openCreate} className="px-3 py-1.5 text-[12.5px]">
+        <Button variant="secondary" onClick={openCreate} className="px-3 py-1.5 text-[14px]">
           {t("roundForm.newRound")}
         </Button>
       }
     >
-      <p className="mb-3 text-[12px] text-aff-muted">{t("roundForm.explainer")}</p>
+      <p className="mb-3 text-[13.5px] text-aff-muted">{t("roundForm.explainer")}</p>
       {rounds.length === 0 ? (
         <EmptyState title={t("roundForm.empty")} />
       ) : (
@@ -448,13 +448,13 @@ function RoundsSection({ startupId, rounds }: { startupId: string; rounds: Fundr
           {rounds.map((round) => (
             <div key={round.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-aff-line bg-aff-bg p-3">
               <div>
-                <p className="text-[13.5px] font-semibold text-aff-text">{round.name}</p>
-                <p className="text-[12px] text-aff-muted">
+                <p className="text-[14.5px] font-semibold text-aff-text">{round.name}</p>
+                <p className="text-[13.5px] text-aff-muted">
                   {round.targetAmount.amount.toLocaleString()} {round.targetAmount.currency} · {t(`roundStatus.${round.status}`)}
                   {round.targetCloseDate ? ` · ${round.targetCloseDate}` : ""}
                 </p>
               </div>
-              <button type="button" onClick={() => openEdit(round)} className="text-[12.5px] font-semibold text-aff-accent hover:underline">
+              <button type="button" onClick={() => openEdit(round)} className="text-[14px] font-semibold text-aff-accent hover:underline">
                 {t("roundForm.edit")}
               </button>
             </div>
@@ -522,10 +522,10 @@ function PipelineEntryRow({
   const t = useTranslations("dashboard.investors");
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-aff-line bg-aff-bg p-3">
-      <Link href={`/dashboard/investors/${entry.investorId}`} className="text-[13.5px] font-semibold text-aff-text hover:underline">
+      <Link href={`/dashboard/investors/${entry.investorId}`} className="text-[14.5px] font-semibold text-aff-text hover:underline">
         {investorName}
       </Link>
-      {entry.nextAction ? <p className="text-[12px] text-aff-muted">{entry.nextAction}</p> : null}
+      {entry.nextAction ? <p className="text-[13.5px] text-aff-muted">{entry.nextAction}</p> : null}
       <label className="sr-only" htmlFor={`stage-${entry.id}`}>
         {t("pipelineBoard.changeStage")}
       </label>
@@ -534,7 +534,7 @@ function PipelineEntryRow({
         value={entry.stage}
         disabled={pending}
         onChange={(e) => onChangeStage(entry.id, e.target.value as PipelineStage)}
-        className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-3 py-2 text-[12.5px] text-aff-text"
+        className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-3 py-2 text-[14px] text-aff-text"
       >
         {PIPELINE_STAGES.map((stage) => (
           <option key={stage} value={stage}>
@@ -577,11 +577,11 @@ function PipelineBoard({
           const entries = byStage.get(stage) ?? [];
           return (
             <div key={stage} className="flex w-[240px] shrink-0 flex-col gap-2 rounded-xl border border-aff-line bg-aff-bg2 p-3">
-              <p className="text-[11.5px] font-semibold uppercase tracking-wide text-aff-muted">
+              <p className="text-[13px] font-semibold text-aff-muted">
                 {t(`pipelineStage.${stage}`)} <span className="text-aff-muted">({entries.length})</span>
               </p>
               {entries.length === 0 ? (
-                <p className="text-[11.5px] text-aff-muted">{t("pipelineBoard.stageEmpty")}</p>
+                <p className="text-[13px] text-aff-muted">{t("pipelineBoard.stageEmpty")}</p>
               ) : (
                 entries.map((entry) => {
                   const record = investorsById.get(entry.investorId);
@@ -666,10 +666,10 @@ export function InvestorsView({
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
-      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[12.5px] text-aff-muted">{t("demoNotice")}</div>
+      <div className="rounded-xl border border-dashed border-aff-line bg-aff-bg2 px-4 py-2.5 text-[14px] text-aff-muted">{t("demoNotice")}</div>
 
       <div className="flex flex-wrap gap-2">
         {(["recommended", "discover", "shortlist", "pipeline"] as Tab[]).map((key) => (
@@ -678,7 +678,7 @@ export function InvestorsView({
             type="button"
             onClick={() => setTab(key)}
             className={
-              "rounded-full border px-4 py-2 text-[13px] font-semibold transition-colors " +
+              "rounded-full border px-4 py-2 text-[14px] font-semibold transition-colors " +
               (tab === key ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text")
             }
           >
@@ -734,21 +734,21 @@ export function InvestorsView({
                   <div key={entry.id} className="rounded-xl border border-aff-line bg-aff-bg p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <Link href={`/dashboard/investors/${record.organization.id}`} className="font-heading text-[15px] font-semibold text-aff-text hover:underline">
+                        <Link href={`/dashboard/investors/${record.organization.id}`} className="font-heading text-[16px] font-semibold text-aff-text hover:underline">
                           {record.organization.name}
                         </Link>
-                        <p className="text-[12.5px] text-aff-muted">
+                        <p className="text-[14px] text-aff-muted">
                           {t(`priority.${entry.priority}`)}
                           {entry.nextAction ? ` · ${entry.nextAction}` : ""}
                         </p>
                       </div>
                       {!inPipeline ? (
-                        <Button variant="secondary" disabled={pending} onClick={() => addToPipeline(entry.investorId)} className="px-4 py-2 text-[12.5px]">
+                        <Button variant="secondary" disabled={pending} onClick={() => addToPipeline(entry.investorId)} className="px-4 py-2 text-[14px]">
                           {t("profile.addToPipeline")}
                         </Button>
                       ) : null}
                     </div>
-                    {entry.note ? <p className="mt-2 text-[13px] text-aff-text">{entry.note}</p> : null}
+                    {entry.note ? <p className="mt-2 text-[14px] text-aff-text">{entry.note}</p> : null}
                   </div>
                 );
               })}

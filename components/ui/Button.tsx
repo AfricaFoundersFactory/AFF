@@ -16,7 +16,7 @@ type Variant = "primary" | "secondary" | "ghost" | "secondaryOnDark";
  * comment existed). Add a real variant here instead.
  */
 const variantClasses: Record<Variant, string> = {
-  // Bold violet fill; a dedicated --aff-cta-fg (white) keeps text AA-safe
+  // Filled accent; a dedicated --aff-cta-fg (white) keeps text AA-safe
   // regardless of what --aff-text resolves to on the page's light surface.
   primary: "bg-aff-cta-bg text-aff-cta-fg hover:bg-aff-cta-bg-hover",
   secondary:
@@ -28,7 +28,7 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-aff-sm)] font-body text-[14.5px] font-semibold transition-colors duration-200 px-6 py-3.5 disabled:opacity-45 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-aff-sm)] font-body text-[15.5px] font-semibold transition-colors duration-200 px-6 py-3.5 disabled:opacity-60 disabled:pointer-events-none";
 
 export function buttonClasses({
   variant = "primary",

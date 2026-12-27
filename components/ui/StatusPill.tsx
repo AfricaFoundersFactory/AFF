@@ -26,7 +26,7 @@ export function StatusPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[var(--radius-aff-pill)] px-3.5 py-1.5 text-[12.5px] font-semibold",
+        "inline-flex items-center gap-1.5 rounded-[var(--radius-aff-pill)] px-3.5 py-1.5 text-[14px] font-semibold",
         toneClasses[tone],
         className,
       )}

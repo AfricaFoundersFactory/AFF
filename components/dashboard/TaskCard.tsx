@@ -13,8 +13,8 @@ export function TaskCard({
   return (
     <div className="flex items-start justify-between gap-3 border-b border-aff-line py-3.5 last:border-0 last:pb-0">
       <div>
-        <div className="text-[14px] font-semibold text-aff-text">{task.title}</div>
-        <div className="mt-0.5 text-[12.5px] text-aff-muted">
+        <div className="text-[15px] font-semibold text-aff-text">{task.title}</div>
+        <div className="mt-0.5 text-[14px] text-aff-muted">
           {dueLabel} · {task.category}
         </div>
       </div>

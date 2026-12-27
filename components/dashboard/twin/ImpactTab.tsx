@@ -79,7 +79,7 @@ export function ImpactTab({ startupId, impact, onSaved }: { startupId: string; i
             <DetailRow label={t("field.socialImpact")} value={impact.socialImpact || "—"} />
           </>
         ) : (
-          <p className="text-[14.5px] text-aff-muted">{t("notTracked")}</p>
+          <p className="text-[15.5px] text-aff-muted">{t("notTracked")}</p>
         )}
       </SectionCard>
 
@@ -94,7 +94,7 @@ export function ImpactTab({ startupId, impact, onSaved }: { startupId: string; i
         error={error}
       >
         <CheckboxField id="im-enabled" label={t("trackImpact")} checked={form.enabled} onChange={(e) => setForm((f) => ({ ...f, enabled: e.target.checked }))} />
-        {!form.enabled ? <p className="text-[13px] text-aff-muted">{t("notTrackedHint")}</p> : null}
+        {!form.enabled ? <p className="text-[14px] text-aff-muted">{t("notTrackedHint")}</p> : null}
         {form.enabled ? (
           <>
             <TextAreaField id="im-thesis" label={t("field.thesis")} rows={2} value={form.thesis} onChange={(e) => setForm((f) => ({ ...f, thesis: e.target.value }))} />

@@ -124,14 +124,14 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-          <p className="mt-1.5 text-[13.5px] text-aff-muted">{t("pageSubtitle")}</p>
+          <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
         </div>
-        <Button onClick={() => setShowNewTask((s) => !s)} className="px-4 py-2.5 text-[13px]">
+        <Button onClick={() => setShowNewTask((s) => !s)} className="px-4 py-2.5 text-[14px]">
           {t("newTask.cta")}
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[13px] text-aff-muted">
+      <div className="flex flex-wrap gap-x-6 gap-y-1.5 text-[14px] text-aff-muted">
         <span>{t("summary.todo", { count: counts.todo })}</span>
         <span>{t("summary.inProgress", { count: counts.inProgress })}</span>
         <span>{t("summary.blocked", { count: counts.blocked })}</span>
@@ -145,13 +145,13 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder={t("newTask.titlePlaceholder")}
-              className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[13.5px] text-aff-text"
+              className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[14.5px] text-aff-text"
             />
             <textarea
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               placeholder={t("newTask.descriptionPlaceholder")}
-              className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[13.5px] text-aff-text"
+              className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[14.5px] text-aff-text"
               rows={2}
             />
             <div className="flex flex-wrap gap-3">
@@ -159,12 +159,12 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
                 type="date"
                 value={newDueDate}
                 onChange={(e) => setNewDueDate(e.target.value)}
-                className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[13px] text-aff-text"
+                className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[14px] text-aff-text"
               />
               <select
                 value={newPriority}
                 onChange={(e) => setNewPriority(e.target.value as TaskPriority)}
-                className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[13px] text-aff-text"
+                className="rounded-md border border-aff-line bg-transparent px-3 py-2 text-[14px] text-aff-text"
               >
                 {(["low", "medium", "high", "critical"] as TaskPriority[]).map((p) => (
                   <option key={p} value={p}>
@@ -174,10 +174,10 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
               </select>
             </div>
             <div className="flex gap-2">
-              <Button onClick={handleCreate} className="px-4 py-2 text-[13px]">
+              <Button onClick={handleCreate} className="px-4 py-2 text-[14px]">
                 {t("newTask.save")}
               </Button>
-              <Button onClick={() => setShowNewTask(false)} variant="secondary" className="px-4 py-2 text-[13px]">
+              <Button onClick={() => setShowNewTask(false)} variant="secondary" className="px-4 py-2 text-[14px]">
                 {t("newTask.cancel")}
               </Button>
             </div>
@@ -194,7 +194,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
                 key={v}
                 type="button"
                 onClick={() => setView(v)}
-                className={`rounded-md px-2.5 py-1 text-[12px] font-semibold ${
+                className={`rounded-md px-2.5 py-1 text-[13.5px] font-semibold ${
                   view === v ? "bg-aff-accent/10 text-aff-accent" : "text-aff-muted"
                 }`}
               >
@@ -208,7 +208,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as TaskStatus | "all")}
-            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[12px] text-aff-text"
+            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[13.5px] text-aff-text"
           >
             <option value="all">{t("filters.allStatuses")}</option>
             {(["todo", "in_progress", "blocked", "done"] as TaskStatus[]).map((s) => (
@@ -220,7 +220,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as TaskPriority | "all")}
-            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[12px] text-aff-text"
+            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[13.5px] text-aff-text"
           >
             <option value="all">{t("filters.allPriorities")}</option>
             {(["low", "medium", "high", "critical"] as TaskPriority[]).map((p) => (
@@ -232,7 +232,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
           <select
             value={originFilter}
             onChange={(e) => setOriginFilter(e.target.value as "all" | "roadmap" | "founder")}
-            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[12px] text-aff-text"
+            className="rounded-md border border-aff-line bg-transparent px-2 py-1 text-[13.5px] text-aff-text"
           >
             <option value="all">{t("filters.all")}</option>
             <option value="roadmap">{t("filters.roadmapLinked")}</option>
@@ -247,9 +247,9 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
               return (
                 <div key={task.id} className="flex items-start justify-between gap-3 rounded-xl border border-aff-line px-4 py-3">
                   <div>
-                    <div className="text-[13.5px] font-semibold text-aff-text">{task.title}</div>
-                    {task.description ? <div className="mt-0.5 text-[12.5px] text-aff-muted">{task.description}</div> : null}
-                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-aff-muted">
+                    <div className="text-[14.5px] font-semibold text-aff-text">{task.title}</div>
+                    {task.description ? <div className="mt-0.5 text-[14px] text-aff-muted">{task.description}</div> : null}
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13.5px] text-aff-muted">
                       <span>{task.dueDate ? t("card.due", { date: formatDate(task.dueDate) }) : t("card.noDue")}</span>
                       <span>{tPriority(task.priority)}</span>
                       {linkedTitleKey ? <span>{t("card.linkedAction", { title: tKey(linkedTitleKey) })}</span> : null}
@@ -262,7 +262,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
                         <button
                           type="button"
                           onClick={() => handleStart(task.id)}
-                          className="text-[11.5px] font-semibold text-aff-accent hover:text-aff-accent-hover"
+                          className="text-[13px] font-semibold text-aff-accent hover:text-aff-accent-hover"
                         >
                           {t("card.start")}
                         </button>
@@ -271,7 +271,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
                         <button
                           type="button"
                           onClick={() => handleComplete(task.id)}
-                          className="text-[11.5px] font-semibold text-aff-accent hover:text-aff-accent-hover"
+                          className="text-[13px] font-semibold text-aff-accent hover:text-aff-accent-hover"
                         >
                           {t("card.complete")}
                         </button>
@@ -279,7 +279,7 @@ export function TasksView({ dataByStartupId }: { dataByStartupId: Record<string,
                         <button
                           type="button"
                           onClick={() => handleReopen(task.id)}
-                          className="text-[11.5px] font-semibold text-aff-muted hover:text-aff-text"
+                          className="text-[13px] font-semibold text-aff-muted hover:text-aff-text"
                         >
                           {t("card.reopen")}
                         </button>

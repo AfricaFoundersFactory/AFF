@@ -75,7 +75,7 @@ export function FounderInboxView({
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       <DashboardSection title={t("inboxTitle")}>
@@ -90,7 +90,7 @@ export function FounderInboxView({
                   <button
                     key={f}
                     onClick={() => setFilter(f)}
-                    className={`rounded-full border px-3 py-1.5 text-[12.5px] font-semibold transition-colors ${
+                    className={`rounded-full border px-3 py-1.5 text-[14px] font-semibold transition-colors ${
                       filter === f ? "border-aff-accent text-aff-accent" : "border-aff-line text-aff-muted hover:text-aff-text"
                     }`}
                   >
@@ -113,15 +113,15 @@ export function FounderInboxView({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="truncate text-[13.5px] font-semibold text-aff-text">
+                          <span className="truncate text-[14.5px] font-semibold text-aff-text">
                             {preview.conversation.subject ?? t("noSubject")}
                           </span>
                           {unread > 0 && (
-                            <span className="shrink-0 rounded-full bg-aff-accent px-2 py-0.5 text-[10.5px] font-bold text-white">{unread}</span>
+                            <span className="shrink-0 rounded-full bg-aff-accent px-2 py-0.5 text-[13px] font-bold text-white">{unread}</span>
                           )}
                         </div>
-                        <p className="mt-0.5 truncate text-[12px] text-aff-muted">{preview.lastMessage?.body ?? ""}</p>
-                        <p className="mt-0.5 text-[11px] text-aff-muted">{formatTime(preview.conversation.lastMessageAt)}</p>
+                        <p className="mt-0.5 truncate text-[13.5px] text-aff-muted">{preview.lastMessage?.body ?? ""}</p>
+                        <p className="mt-0.5 text-[13px] text-aff-muted">{formatTime(preview.conversation.lastMessageAt)}</p>
                       </button>
                     </li>
                   );
@@ -135,24 +135,24 @@ export function FounderInboxView({
               {selected ? (
                 <div className="flex h-full flex-col rounded-xl border border-aff-line p-4">
                   <div className="mb-3 flex items-center justify-between gap-2 border-b border-aff-line pb-3">
-                    <button onClick={() => setSelectedId(undefined)} className="text-[12.5px] font-semibold text-aff-muted hover:text-aff-text md:hidden">
+                    <button onClick={() => setSelectedId(undefined)} className="text-[14px] font-semibold text-aff-muted hover:text-aff-text md:hidden">
                       ← {t("backToInbox")}
                     </button>
-                    <h3 className="font-heading text-[15px] font-semibold text-aff-text">{selected.conversation.subject ?? t("noSubject")}</h3>
-                    <span className="text-[11px] text-aff-muted">
+                    <h3 className="font-heading text-[16px] font-semibold text-aff-text">{selected.conversation.subject ?? t("noSubject")}</h3>
+                    <span className="text-[13px] text-aff-muted">
                       {selected.conversation.type === "EXPERT_SUPPORT" ? t("threadType.expert") : t("threadType.system")}
                     </span>
                   </div>
                   <div className="flex max-h-[420px] flex-1 flex-col gap-3 overflow-y-auto pr-1">
                     {sortedMessages.map((message) => (
-                      <div key={message.id} className={`max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] ${
+                      <div key={message.id} className={`max-w-[85%] rounded-xl px-3 py-2 text-[14.5px] ${
                         message.senderRole === "FOUNDER" ? "self-end bg-aff-accent-soft text-aff-text" : "self-start border border-aff-line text-aff-text"
                       }`}>
                         {message.isDemo && (
-                          <p className="mb-1 text-[10.5px] font-semibold uppercase tracking-wide text-amber-500">{t("demoLabel")}</p>
+                          <p className="mb-1 text-[13px] font-semibold text-amber-500">{t("demoLabel")}</p>
                         )}
                         <p>{message.body}</p>
-                        <p className="mt-1 text-[10.5px] text-aff-muted">{formatTime(message.createdAt)}</p>
+                        <p className="mt-1 text-[13px] text-aff-muted">{formatTime(message.createdAt)}</p>
                       </div>
                     ))}
                   </div>
@@ -161,9 +161,9 @@ export function FounderInboxView({
                       value={draft}
                       onChange={(e) => setDraft(e.target.value)}
                       placeholder={t("composerPlaceholder")}
-                      className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-3 py-2.5 text-[13.5px] text-aff-text focus:border-aff-accent"
+                      className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-3 py-2.5 text-[14.5px] text-aff-text focus:border-aff-accent"
                     />
-                    <Button className="px-4 py-2.5 text-[13px]" disabled={pending || !draft.trim()} onClick={handleSend}>
+                    <Button className="px-4 py-2.5 text-[14px]" disabled={pending || !draft.trim()} onClick={handleSend}>
                       {t("send")}
                     </Button>
                   </div>
@@ -174,7 +174,7 @@ export function FounderInboxView({
             </div>
           </div>
         )}
-        <p className="mt-4 text-[11.5px] text-aff-muted">{t("demoDisclaimer")}</p>
+        <p className="mt-4 text-[13px] text-aff-muted">{t("demoDisclaimer")}</p>
       </DashboardSection>
     </div>
   );

@@ -52,7 +52,7 @@ export function DashboardTopbar({
             `hidden` override competes with that base class instead of
             reliably beating it (see AFF_R03_DESIGN_SYSTEM.md). */}
         <div className="hidden sm:block">
-          <ButtonLink href="/mentor" variant="secondary" className="px-3.5 py-2 text-[12.5px]">
+          <ButtonLink href="/mentor" variant="secondary" className="px-3.5 py-2 text-[14px]">
             {t("cta")}
           </ButtonLink>
         </div>

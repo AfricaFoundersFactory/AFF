@@ -13,7 +13,7 @@ export function ScoreProgress({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between text-[13px] font-semibold text-aff-text">
+      <div className="flex items-center justify-between text-[14px] font-semibold text-aff-text">
         <span>{label}</span>
         <span className="text-aff-accent">
           {delta >= 0 ? "+" : ""}

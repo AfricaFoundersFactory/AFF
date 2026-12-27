@@ -21,10 +21,10 @@ export function StartupSwitcher() {
         className="flex items-center gap-2 rounded-lg border border-aff-line px-3 py-2 text-left transition-colors hover:border-aff-line-strong"
       >
         <span className="flex flex-col leading-tight">
-          <span className="max-w-[140px] truncate text-[13.5px] font-semibold text-aff-text sm:max-w-none">
+          <span className="max-w-[140px] truncate text-[14.5px] font-semibold text-aff-text sm:max-w-none">
             {activeStartup.twin.identity.name}
           </span>
-          <span className="text-[11.5px] text-aff-muted">{tStage(activeStartup.twin.identity.stage)}</span>
+          <span className="text-[13px] text-aff-muted">{tStage(activeStartup.twin.identity.stage)}</span>
         </span>
         <ChevronDownIcon className={cn("h-4 w-4 text-aff-muted transition-transform", open && "rotate-180")} />
       </button>
@@ -47,14 +47,14 @@ export function StartupSwitcher() {
                     setOpen(false);
                   }}
                   className={cn(
-                    "w-full rounded-lg px-3 py-2.5 text-left text-[13.5px] transition-colors",
+                    "w-full rounded-lg px-3 py-2.5 text-left text-[14.5px] transition-colors",
                     startup.id === activeStartup.id
                       ? "bg-aff-accent-soft text-aff-text"
                       : "text-aff-muted hover:bg-aff-bg hover:text-aff-text",
                   )}
                 >
                   <div className="font-semibold">{startup.twin.identity.name}</div>
-                  <div className="text-[11.5px] text-aff-muted">
+                  <div className="text-[13px] text-aff-muted">
                     {tStage(startup.twin.identity.stage)} · {startup.twin.identity.industry}
                   </div>
                 </button>

@@ -35,7 +35,7 @@ export function ForgotPasswordForm({ strings }: { strings: ForgotPasswordStrings
   return (
     <form className="flex flex-col gap-4" onSubmit={onSubmit}>
       <div>
-        <label htmlFor="forgot-email" className="mb-2 block text-[13px] font-semibold text-aff-muted">
+        <label htmlFor="forgot-email" className="mb-2 block text-[14px] font-semibold text-aff-muted">
           {strings.emailLabel}
         </label>
         <input
@@ -45,7 +45,7 @@ export function ForgotPasswordForm({ strings }: { strings: ForgotPasswordStrings
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@email.com"
-          className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[15px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
+          className="w-full rounded-lg border border-aff-line bg-aff-bg2 px-4 py-3.5 text-[16px] text-aff-text placeholder:text-aff-muted focus:border-aff-accent"
         />
       </div>
       <Button type="submit" block disabled={submitting}>

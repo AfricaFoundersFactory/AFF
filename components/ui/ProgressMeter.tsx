@@ -17,7 +17,7 @@ export function ProgressMeter({
   return (
     <div className={cn("w-full", className)}>
       {label ? (
-        <div className="mb-2 flex items-center justify-between text-[12.5px] font-semibold text-aff-muted">
+        <div className="mb-2 flex items-center justify-between text-[14px] font-semibold text-aff-muted">
           <span>{label}</span>
           <span className="text-aff-text">{Math.round(pct)}%</span>
         </div>

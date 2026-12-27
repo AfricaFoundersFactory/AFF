@@ -64,7 +64,7 @@ export function DataRoomView({ dataByStartupId }: { dataByStartupId: Record<stri
     <div className="mx-auto flex max-w-[1200px] flex-col gap-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold text-aff-text sm:text-[28px]">{t("pageTitle")}</h1>
-        <p className="mt-1.5 text-[14.5px] text-aff-muted">{t("pageSubtitle")}</p>
+        <p className="mt-1.5 text-[15.5px] text-aff-muted">{t("pageSubtitle")}</p>
       </div>
 
       <DashboardSection title={t("completion.title")}>
@@ -74,7 +74,7 @@ export function DataRoomView({ dataByStartupId }: { dataByStartupId: Record<stri
               {completion.availableCount}
               <span className="text-lg font-medium text-aff-muted">/{completion.requiredTotal}</span>
             </div>
-            <div className="mt-1 text-[12px] text-aff-muted">{t("completion.label")}</div>
+            <div className="mt-1 text-[13.5px] text-aff-muted">{t("completion.label")}</div>
           </div>
           <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-3">
             <MetricCard label={t("completion.available")} value={String(completion.availableCount)} />
@@ -82,11 +82,11 @@ export function DataRoomView({ dataByStartupId }: { dataByStartupId: Record<stri
             <MetricCard label={t("completion.missing")} value={String(completion.missingCount)} />
           </div>
         </div>
-        <p className="mt-3 text-[12px] text-aff-muted">{t("completion.disclaimer")}</p>
+        <p className="mt-3 text-[13.5px] text-aff-muted">{t("completion.disclaimer")}</p>
       </DashboardSection>
 
       <DashboardSection title={t("noStorage.title")}>
-        <p className="text-[13.5px] text-aff-muted">{t("noStorage.body")}</p>
+        <p className="text-[14.5px] text-aff-muted">{t("noStorage.body")}</p>
       </DashboardSection>
 
       <ChecklistSection startupId={activeStartup.id} checklist={checklist} onSaved={() => router.refresh()} />
@@ -135,21 +135,21 @@ function ChecklistSection({
 
   return (
     <DashboardSection title={t("checklist.title")}>
-      <p className="mb-4 text-[12.5px] text-aff-muted">{t("checklist.stageNote", { stage: checklist.stage })}</p>
+      <p className="mb-4 text-[14px] text-aff-muted">{t("checklist.stageNote", { stage: checklist.stage })}</p>
       <div className="flex flex-col gap-5">
         {Array.from(grouped.entries()).map(([category, items]) => (
           <div key={category}>
-            <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-aff-muted">{tCategory(category)}</h3>
+            <h3 className="mb-2 text-[13.5px] font-semibold text-aff-muted">{tCategory(category)}</h3>
             <ul className="flex flex-col gap-2">
               {items.map((item) => (
                 <li key={item.requirement.key} className="flex items-center justify-between gap-3 rounded-lg border border-aff-line bg-aff-bg px-4 py-3">
-                  <span className="text-[13.5px] text-aff-text">{tReq(item.requirement.titleKey)}</span>
+                  <span className="text-[14.5px] text-aff-text">{tReq(item.requirement.titleKey)}</span>
                   <div className="flex items-center gap-2">
-                    <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusClasses(item.status)}`}>{tStatus(item.status)}</span>
+                    <span className={`rounded-full border px-2.5 py-1 text-[13px] font-semibold ${statusClasses(item.status)}`}>{tStatus(item.status)}</span>
                     {item.status === "missing" ? (
                       <Button
                         variant="secondary"
-                        className="px-3 py-1.5 text-[12px]"
+                        className="px-3 py-1.5 text-[13.5px]"
                         disabled={pending && creatingKey === item.requirement.key}
                         onClick={() => handleCreateFromRequirement(item.requirement.key, item.requirement.category, item.requirement.titleKey)}
                       >
@@ -219,7 +219,7 @@ function DocumentsSection({
     <DashboardSection
       title={t("documents.title")}
       action={
-        <Button variant="secondary" className="px-4 py-2 text-[12.5px]" onClick={() => setOpen(true)}>
+        <Button variant="secondary" className="px-4 py-2 text-[14px]" onClick={() => setOpen(true)}>
           {t("documents.add")}
         </Button>
       }
@@ -231,25 +231,25 @@ function DocumentsSection({
           {documents.map((doc) => (
             <li key={doc.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-aff-line bg-aff-bg px-4 py-3">
               <div>
-                <div className="text-[13.5px] font-semibold text-aff-text">{doc.title}</div>
-                <div className="mt-0.5 text-[12px] text-aff-muted">
+                <div className="text-[14.5px] font-semibold text-aff-text">{doc.title}</div>
+                <div className="mt-0.5 text-[13.5px] text-aff-muted">
                   {tCategory(doc.category)} · {tVisibility(doc.visibility)} · {t("documents.versionsCount", { count: doc.versions.length })}
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${statusClasses(doc.status)}`}>{tStatus(doc.status)}</span>
+                <span className={`rounded-full border px-2.5 py-1 text-[13px] font-semibold ${statusClasses(doc.status)}`}>{tStatus(doc.status)}</span>
                 {doc.versions.length === 0 ? (
-                  <Button variant="secondary" className="px-3 py-1.5 text-[12px]" onClick={() => handleAddVersion(doc.id)} disabled={saving}>
+                  <Button variant="secondary" className="px-3 py-1.5 text-[13.5px]" onClick={() => handleAddVersion(doc.id)} disabled={saving}>
                     {t("documents.recordVersion")}
                   </Button>
                 ) : doc.status !== "verified" ? (
-                  <Button variant="secondary" className="px-3 py-1.5 text-[12px]" onClick={() => handleVerify(doc.id)} disabled={saving}>
+                  <Button variant="secondary" className="px-3 py-1.5 text-[13.5px]" onClick={() => handleVerify(doc.id)} disabled={saving}>
                     {t("documents.markVerified")}
                   </Button>
                 ) : null}
                 <button
                   type="button"
-                  className="text-[12px] font-semibold text-aff-muted hover:text-red-400"
+                  className="text-[13.5px] font-semibold text-aff-muted hover:text-red-400"
                   onClick={() => handleRemove(doc.id)}
                   disabled={saving}
                 >
@@ -260,7 +260,7 @@ function DocumentsSection({
           ))}
         </ul>
       )}
-      <p className="mt-3 text-[12px] text-aff-muted">{t("documents.metadataOnlyDisclaimer")}</p>
+      <p className="mt-3 text-[13.5px] text-aff-muted">{t("documents.metadataOnlyDisclaimer")}</p>
 
       <EditPanel open={open} title={t("documents.add")} onClose={() => setOpen(false)} onSave={handleCreate} saving={saving} saveLabel={t("form.save")} cancelLabel={t("form.cancel")}>
         <TextField id="doc-title" label={t("documents.titleLabel")} value={form.title} onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))} />
