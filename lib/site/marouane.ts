@@ -32,7 +32,7 @@ export const FIGURES: { value: string; text: string }[] = [
   { value: "N°1", text: `du drone en Côte d'Ivoire, avec CI Drone. [« Leader incontestable », écrit Sputnik Afrique](${SPUTNIK})` },
   { value: "120 M F", text: "de chiffre d'affaires dès la première année" },
   { value: "Top 10", text: "parmi 314 startups africaines candidates, sélection d'Airbus et de la GIZ" },
-  { value: "25 jeunes", text: "formés aux technologies du drone par sa fondation, Africa Drone Valley" },
+  { value: "50 jeunes", text: "formés aux technologies du drone par sa fondation, Africa Drone Valley" },
 ];
 
 type Logo = { file: string; alt: string; width: number; height: number; name: string; tile?: boolean };
@@ -95,7 +95,7 @@ export const PATH: Step[] = [
     when: "Juin 2019",
     what: "Il expose au Paris Air Show, au Bourget, avec le soutien d'Airbus Defence and Space. Les dix finalistes créent l'AARDA, l'African Aerospace and Remote Data Alliance, dont il est aujourd'hui chairman.",
   },
-  { when: "Depuis 2019", what: "Il préside la fondation Africa Drone Valley, qui a formé 25 jeunes aux technologies du drone." },
+  { when: "Depuis 2019", what: "Il préside la fondation Africa Drone Valley, qui a formé 50 jeunes aux technologies du drone." },
   { when: "2020", what: "En pleine crise du Covid-19, son équipe collabore avec le PNUD Côte d'Ivoire. Elle conçoit et livre un rover et un sas de désinfection équipés d'intelligence artificielle." },
   { when: "Ambassadeur", what: "Le ministère ivoirien chargé du numérique le nomme Ambassadeur de l'innovation." },
   { when: "Blockchain", what: "Avec Wakama, il inscrit des données agricoles vérifiables sur la blockchain. La Solana Foundation soutient ce projet par un grant, livré à 100 %." },

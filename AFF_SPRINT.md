@@ -55,7 +55,8 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - Les logos d'Airbus, de la GIZ, de la Solana Foundation, du PNUD et du ministère viennent des fichiers donnés par le
   propriétaire le 27 décembre 2026, sans rien redessiner ni déformer. Celui de la GIZ sort d'une image de mauvaise
   qualité : le remplacer dès qu'un fichier officiel arrive. Ces marques peuvent demander une autorisation écrite. Le PNUD
-  en demande une à ses fournisseurs, pour son nom comme pour son logo. Pas de logo TikTok ni de média.
+  en demande une à ses fournisseurs, pour son nom comme pour son logo. Le propriétaire gère ces accords lui-même et a
+  confirmé le 27 décembre 2026 que c'est en ordre. Pas de logo TikTok ni de média.
 - Photos du coach : seulement celles qu'il a données, recadrées, jamais retouchées. Ne pas nommer les autres personnes.
 - Pas de tiret cadratin dans les textes affichés (`lib/no-em-dash.test.ts`).
 
