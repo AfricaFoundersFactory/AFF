@@ -65,7 +65,7 @@ export function founder(): Node {
     affiliation: ROLES.map(({ name, url }) => ({ "@type": "Organization", name, ...(url ? { url } : {}) })),
     award: [
       "Ambassadeur de l'innovation, ministère de la Transition Numérique et de l'Innovation Technologique, Côte d'Ivoire",
-      "Deuxième des dix finalistes d'Africa4Future 2019, programme d'Airbus et de la GIZ",
+      "Top 10 d'Africa4Future 2019, programme d'Airbus et de la GIZ, parmi 314 candidatures",
       "Grant de la Solana Foundation",
     ],
     hasCredential: CREDENTIALS.filter((name) => name.includes("ISO")).map((name) => ({

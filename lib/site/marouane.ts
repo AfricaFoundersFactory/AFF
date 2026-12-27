@@ -29,7 +29,7 @@ export const FOUNDER = {
 export const FIGURES: { value: string; text: string }[] = [
   { value: "N°1", text: `du drone en Côte d'Ivoire, avec CI Drone. [« Leader incontestable », écrit Sputnik Afrique](${SPUTNIK})` },
   { value: "120 M F", text: "de chiffre d'affaires dès la première année" },
-  { value: "2e sur 314", text: "startups africaines candidates à Africa4Future, au classement d'Airbus" },
+  { value: "Top 10", text: "parmi 314 startups africaines candidates, sélection d'Airbus et de la GIZ" },
   { value: "25 jeunes", text: "formés aux technologies du drone par sa fondation, Africa Drone Valley" },
 ];
 
@@ -79,12 +79,15 @@ export const PARTNERS: { title: string; text: string; logos?: Logo[]; badges?: s
 
 type Step = { when: string; what: string };
 
-/** Dates from his official site, revenue and ranking from Sputnik Afrique (20 August 2019). */
+/**
+ * Dates from his official site, revenue from Sputnik Afrique (20 August 2019), selection from Airbus. Sputnik also
+ * ranks his company second of the ten finalists; Airbus does not, and lists them alphabetically, so we say "top 10".
+ */
 export const PATH: Step[] = [
   { when: "Octobre 2017", what: "Il fonde Côte d'Ivoire Drone à Abidjan. L'entreprise réalise 120 millions F de chiffre d'affaires dès sa première année." },
   {
     when: "Janvier 2019",
-    what: "Airbus et la GIZ retiennent son entreprise parmi 314 candidatures de 19 pays africains. Elle termine deuxième des dix finalistes d'Africa4Future.",
+    what: "Airbus et la GIZ choisissent son entreprise dans le top 10 d'Africa4Future, parmi 314 candidatures de 19 pays africains.",
   },
   {
     when: "Juin 2019",
