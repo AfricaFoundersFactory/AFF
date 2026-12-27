@@ -1,53 +1,110 @@
 import type { Question, Source } from "./types";
 
 /**
- * Marouane Jebbar's page. Everything here is either already on the home page
- * or in one of the articles listed in PRESS. No testimonial, no figure
- * without a source, no name of a client project (they are confidential).
+ * Marouane Jebbar's page. Facts come from him, from his official site or from
+ * the articles listed in PRESS. No testimonial, no name of a client project
+ * (they are confidential).
+ *
+ * Owner decision, 27 December 2026: never introduce him with "le premier drone
+ * made in Côte d'Ivoire" again. Lead with CI Drone's position and revenue,
+ * Airbus, UNDP, the ministry, Solana Foundation, AARDA and his ISO certificates.
  */
+const SPUTNIK =
+  "https://fr.sputniknews.africa/20190820/marouane-jebbar-infatigable-pionnier-dune-industrie-du-drone-en-plein-essor-en-cote-divoire-1041956847.html";
+
 export const FOUNDER = {
   slug: "marouane-jebbar",
   name: "Marouane Jebbar",
   seoTitle: "Marouane Jebbar, coach de startups en Côte d'Ivoire",
   description:
-    "Fondateur de CI Drone et de Wakama Edge Ventures, Ambassadeur de l'innovation, top 10 Africa4Future : le parcours de Marouane Jebbar, coach du Sprint AFF.",
-  lead: "Ingénieur et entrepreneur installé à Abidjan, Marouane Jebbar a fabriqué le premier drone made in Côte d'Ivoire. Il coache aujourd'hui des porteurs de projet avec le Sprint AFF.",
+    "CI Drone, N°1 du drone en Côte d'Ivoire, Airbus, PNUD, Solana Foundation : le parcours de Marouane Jebbar, coach du Sprint AFF pour les porteurs de projet.",
+  lead: "Marouane Jebbar a fondé CI Drone, N°1 du drone en Côte d'Ivoire, et travaillé avec Airbus, le PNUD et la Solana Foundation. Chairman de l'AARDA, Ambassadeur de l'innovation et deux fois certifié ISO, il met cette expérience au service de dix projets par promo.",
   published: "2026-12-27",
   updated: "2026-12-27",
   website: "https://marouanejebbar.com/",
   linkedin: "https://ci.linkedin.com/in/jebbar-marouane",
 } as const;
 
+/** The four figures of the coach section. Same text on the home page: lib/site/site.test.ts compares them. */
+export const FIGURES: { value: string; text: string }[] = [
+  { value: "N°1", text: `du drone en Côte d'Ivoire, avec CI Drone. [« Leader incontestable », écrit Sputnik Afrique](${SPUTNIK})` },
+  { value: "120 M F", text: "de chiffre d'affaires dès la première année" },
+  { value: "2e sur 314", text: "startups africaines candidates à Africa4Future, au classement d'Airbus" },
+  { value: "25 jeunes", text: "formés aux technologies du drone par sa fondation, Africa Drone Valley" },
+];
+
+type Logo = { file: string; alt: string; width: number; height: number; name: string; tile?: boolean };
+
+/** Who he worked with. The logos are the files he supplied, never redrawn. */
+export const PARTNERS: { title: string; text: string; logos?: Logo[]; badges?: string[]; wide?: boolean }[] = [
+  {
+    title: "D'Africa4Future au Bourget",
+    text: "Finaliste d'[Africa4Future](https://spaceinafrica.com/2019/04/03/apply-for-airbus-bizlab-initiative-africa4future-internship/), le programme d'Airbus et de la GIZ, puis exposant au Paris Air Show 2019 avec le soutien d'Airbus Defence and Space. [Lire le communiqué d'Airbus](https://www.airbus.com/sites/default/files/07d939c1d20e9ad1659c63ad52f502ae_EN-Africa4Future-Finalists.pdf)",
+    wide: true,
+    logos: [
+      { file: "airbus.webp", alt: "Airbus", width: 261, height: 50, name: "airbus", tile: true },
+      { file: "giz.webp", alt: "GIZ, coopération internationale allemande", width: 226, height: 186, name: "giz", tile: true },
+    ],
+  },
+  {
+    title: "Robots et IA pour le PNUD",
+    text: "Un rover et un sas de désinfection équipés d'intelligence artificielle, livrés au PNUD Côte d'Ivoire en 2020.",
+    logos: [{ file: "pnud.webp", alt: "PNUD, Programme des Nations unies pour le développement", width: 300, height: 300, name: "pnud" }],
+  },
+  {
+    title: "Ambassadeur de l'innovation",
+    text: "auprès du [Ministère de la Transition Numérique et de l'Innovation Technologique](https://www.telecom.gouv.ci/), en Côte d'Ivoire.",
+    logos: [
+      {
+        file: "ministere-transition-numerique.webp",
+        alt: "Ministère de la Transition Numérique et de l'Innovation Technologique, République de Côte d'Ivoire",
+        width: 797,
+        height: 220,
+        name: "ministere",
+        tile: true,
+      },
+    ],
+  },
+  {
+    title: "Expert blockchain et RWA",
+    text: "Soutenu par la [Solana Foundation](https://solana.org/) : grant obtenu, projet livré à 100 %. Les RWA sont des biens réels, représentés sur la blockchain.",
+    logos: [{ file: "solana-foundation.webp", alt: "Solana Foundation", width: 420, height: 72, name: "solana" }],
+  },
+  {
+    title: "Deux certifications ISO",
+    text: "Management de l'intelligence artificielle et sécurité de l'information. Il est aussi expert en business intelligence.",
+    badges: ["42001", "27001"],
+  },
+];
+
 type Step = { when: string; what: string };
 
-/** Le360 (29 October 2019) dates his arrival "7 ans" earlier. */
+/** Dates from his official site, revenue and ranking from Sputnik Afrique (20 August 2019). */
 export const PATH: Step[] = [
-  { when: "Vers 2012", what: "Il arrive en Côte d'Ivoire." },
-  {
-    when: "Le déclic",
-    what: "Le drone qui lui sert à filmer s'écrase. Il le répare lui-même, puis une société ivoirienne lui commande des drones et des prestations. Il crée son entreprise, Côte d'Ivoire Drone.",
-  },
-  { when: "La première année", what: "L'entreprise réalise 120 millions F de chiffre d'affaires." },
+  { when: "Octobre 2017", what: "Il fonde Côte d'Ivoire Drone à Abidjan. L'entreprise réalise 120 millions F de chiffre d'affaires dès sa première année." },
   {
     when: "Janvier 2019",
-    what: "Côte d'Ivoire Drone entre dans le top 10 d'Africa4Future, le programme d'Airbus et de la GIZ, parmi 314 candidatures africaines.",
+    what: "Airbus et la GIZ retiennent son entreprise parmi 314 candidatures de 19 pays africains. Elle termine deuxième des dix finalistes d'Africa4Future.",
   },
-  { when: "Juin 2019", what: "Il expose au Salon du Bourget, près de Paris." },
   {
-    when: "Aujourd'hui",
-    what: "Il dirige Wakama Edge Ventures, tient la direction technique de Wakama CI et préside la fondation Africa Drone Valley. Il est Ambassadeur de l'innovation auprès du ministère ivoirien chargé du numérique, et a livré à 100 % un projet financé par la Solana Foundation.",
+    when: "Juin 2019",
+    what: "Il expose au Paris Air Show, au Bourget, avec le soutien d'Airbus Defence and Space. Les dix finalistes créent l'AARDA, l'African Aerospace and Remote Data Alliance, dont il est aujourd'hui chairman.",
   },
+  { when: "Depuis 2019", what: "Il préside la fondation Africa Drone Valley, qui a formé 25 jeunes aux technologies du drone." },
+  { when: "2020", what: "En pleine crise du Covid-19, son équipe conçoit et livre au PNUD Côte d'Ivoire un rover et un sas de désinfection équipés d'intelligence artificielle." },
+  { when: "Ambassadeur", what: "Le ministère ivoirien chargé du numérique le nomme Ambassadeur de l'innovation." },
+  { when: "Blockchain", what: "Avec Wakama, il inscrit des données agricoles vérifiables sur la blockchain. La Solana Foundation finance ce travail par un grant, livré à 100 %." },
   { when: "Février 2027", what: "Il ouvre la Promo 01 du Sprint AFF : dix projets, quatre semaines." },
 ];
 
 type Role = { name: string; role: string; what: string; url?: string; logo: { file: string; width: number; height: number; label?: string } };
 
 export const ROLES: Role[] = [
+  { name: "CI Drone", role: "Fondateur", what: "Créée à Abidjan en 2017. Fabrication de drones, cartographie, mines, agriculture et BTP.", logo: { file: "ci-drone.svg", width: 1574, height: 566 } },
   { name: "Wakama Edge Ventures", role: "Fondateur", what: "Groupe africain de technologie et d'innovation, États-Unis.", url: "https://wakamaedgeventures.com/fr", logo: { file: "wakama-edge-ventures.webp", width: 440, height: 126 } },
   { name: "Wakama CI", role: "CTO", what: "Satellite, capteurs et IA au service du crédit agricole, Côte d'Ivoire.", url: "https://wakama.farm/fr", logo: { file: "wakama.webp", width: 52, height: 54, label: "Wakama CI" } },
   { name: "Africa Drone Valley", role: "Président", what: "Fondation de formation et d'incubation aux métiers du drone et de la robotique.", url: "https://web.facebook.com/AfricaDroneValley", logo: { file: "africa-drone-valley.webp", width: 348, height: 256 } },
-  { name: "AARDA", role: "Chairman", what: "African Aerospace and Remote Data Alliance, Francfort.", logo: { file: "aarda.svg", width: 4372, height: 1660 } },
-  { name: "CI Drone", role: "Fondateur", what: "Fabrication de drones, cartographie, mines, agriculture et BTP.", logo: { file: "ci-drone.svg", width: 1574, height: 566 } },
+  { name: "AARDA", role: "Chairman", what: "African Aerospace and Remote Data Alliance, Francfort. Née avec les dix finalistes d'Africa4Future.", logo: { file: "aarda.svg", width: 4372, height: 1660 } },
 ];
 
 export const CREDENTIALS = [
@@ -69,7 +126,7 @@ export const PRESS: Source[] = [
   { label: "Africa's Top 10 Tech Start-Ups Selected For #Africa4Future Accelerator Programme, Airbus, 17 janvier 2019", url: "https://www.airbus.com/sites/default/files/07d939c1d20e9ad1659c63ad52f502ae_EN-Africa4Future-Finalists.pdf" },
   { label: "Marouane Jebbar, drone de destin, TelQuel, 6 septembre 2019", url: "https://telquel.ma/2019/09/06/marouane-jebbar-drone-de-destin_1650085" },
   { label: "Parcours. Marouane Jebbar, un as des technologies des drones en Côte d'Ivoire, Le360, 29 octobre 2019", url: "https://fr.le360.ma/economie/parcours-marouane-jebbar-un-as-des-technologies-des-drones-en-cote-divoire-201332/" },
-  { label: "Marouane Jebbar, infatigable pionnier d'une industrie du drone en plein essor en Côte d'Ivoire, Sputnik Afrique, 20 août 2019", url: "https://fr.sputniknews.africa/20190820/marouane-jebbar-infatigable-pionnier-dune-industrie-du-drone-en-plein-essor-en-cote-divoire-1041956847.html" },
+  { label: "Marouane Jebbar, infatigable pionnier d'une industrie du drone en plein essor en Côte d'Ivoire, Sputnik Afrique, 20 août 2019", url: SPUTNIK },
   { label: "Farmers, miners in Ivory Coast embrace use of drones, Africanews, 3 juin 2020", url: "https://www.africanews.com/2020/06/03/farmers-miners-in-ivory-coast-embrace-use-of-drones" },
   { label: "Mon entreprise. Maroc : Marouane Jebbar, CEO Côte d'Ivoire Drone, Africa 24, décembre 2018", url: "https://www.youtube.com/watch?v=gQ3ECfsvIK8" },
   { label: "Côte d'Ivoire : Marouane Jebbar, un passionné de drones, Medi1 News, 25 décembre 2018", url: "https://www.medi1news.com/fr/article/139269" },

@@ -16,7 +16,7 @@ export function GET() {
 
 ${disambiguatingDescription}
 
-- Coach : ${FOUNDER.name}. ${FOUNDER.lead}
+- Coach : ${FOUNDER.lead}
 - Sprint AFF, ${SPRINT_COHORT.name} : ${SPRINT_COHORT.dates}, ${SPRINT_COHORT.sessions} séances en direct sur Google Meet, le lundi et le jeudi à 21 h GMT.
 - Groupe : ${SPRINT_COHORT.places} projets au maximum, à partir de ${SPRINT_COHORT.minimum}.
 - Prix : ${formatXof(SPRINT_COHORT.priceXof).replaceAll("\u00a0", " ")}, payés en une fois.

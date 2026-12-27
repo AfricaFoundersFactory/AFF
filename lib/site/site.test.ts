@@ -6,7 +6,7 @@ import { GET as llms } from "@/app/llms.txt/route";
 import { SPRINT_COHORT } from "@/lib/sprint/config";
 import { GUIDES, guidePath } from "./guides";
 import { readQuestions, readStructuredData, stampVersion } from "./home-html";
-import { FOUNDER, FOUNDER_QUESTIONS, PHOTOS, PRESS, ROLES } from "./marouane";
+import { FIGURES, FOUNDER, FOUNDER_QUESTIONS, PARTNERS, PATH, PHOTOS, PRESS, ROLES } from "./marouane";
 import { PROGRAMMES } from "./programmes";
 import { articleGraph, founderGraph, homeGraph, SITE_URL, toScript } from "./structured-data";
 import type { Article, Block } from "./types";
@@ -52,6 +52,20 @@ describe("home page for search engines", () => {
       expect(published, path).toContain(path);
     }
     expect(home.indexOf("<noscript>")).toBeGreaterThan(home.indexOf("</main>"));
+  });
+
+  it("shows the same references for the coach as his own page", () => {
+    const text = home.replace(/<[^>]+>/g, "").replaceAll("\u00a0", " ").replaceAll("&nbsp;", " ");
+    for (const { value, text: caption } of FIGURES) expect(text).toContain(`${value}${plain(caption)}`);
+    for (const partner of PARTNERS) expect(text).toContain(`${partner.title}${plain(partner.text)}`);
+    for (const { role, what } of ROLES.filter((item) => item.name === "CI Drone" || item.name === "AARDA")) {
+      expect(text).toContain(`${role}${what}`);
+    }
+  });
+
+  it("never introduces the coach with the first drone again (owner decision)", () => {
+    const everything = [home, JSON.stringify([FOUNDER, FIGURES, PARTNERS, PATH, ROLES, FOUNDER_QUESTIONS]), JSON.stringify(articles)];
+    for (const source of everything) expect(source).not.toMatch(/(1er|premier) drone/i);
   });
 
   it("fits in a search result and says where and what", () => {
@@ -108,7 +122,7 @@ describe("long pages", () => {
   });
 
   it("use images that are in the repository", () => {
-    for (const file of [...PHOTOS.map((photo) => photo.file), ...ROLES.map((role) => role.logo.file), "logo-512.png", "icone-180.png", "partage.jpg"]) {
+    for (const file of [...PHOTOS.map((photo) => photo.file), ...ROLES.map((role) => role.logo.file), ...PARTNERS.flatMap((partner) => partner.logos?.map((logo) => logo.file) ?? []), "logo-512.png", "icone-180.png", "partage.jpg"]) {
       expect(existsSync(join(process.cwd(), "public/sprint/img", file)), file).toBe(true);
     }
   });

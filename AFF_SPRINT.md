@@ -46,9 +46,14 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - À côté de la photo du coach : ni drone, ni nom de projet. L'animation montre une question et sa réponse.
 - Les personnages dessinés sont toujours mélangés, dans chaque scène et chaque rôle.
 - Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
-- Les logos d'Airbus, de la GIZ et de la Solana Foundation viennent des fichiers donnés par le propriétaire le
-  27 décembre 2026, sans rien redessiner. Celui de la GIZ sort d'une image de mauvaise qualité : le remplacer dès
-  qu'un fichier officiel arrive. Ces marques peuvent demander une autorisation écrite. Pas de logo TikTok ni de média.
+- Présentation du coach (27 décembre 2026) : ne plus jamais parler du « 1er drone made in Côte d'Ivoire ». On met en
+  avant CI Drone, N°1 du drone en Côte d'Ivoire, son chiffre d'affaires de première année, Airbus et la GIZ, le PNUD, le
+  ministère, la Solana Foundation, l'AARDA, Africa Drone Valley et les deux certifications ISO. L'accueil et la page du
+  coach disent la même chose : `lib/site/site.test.ts` les compare et refuse le retour de l'ancienne phrase.
+- Les logos d'Airbus, de la GIZ, de la Solana Foundation, du PNUD et du ministère viennent des fichiers donnés par le
+  propriétaire le 27 décembre 2026, sans rien redessiner ni déformer. Celui de la GIZ sort d'une image de mauvaise
+  qualité : le remplacer dès qu'un fichier officiel arrive. Ces marques peuvent demander une autorisation écrite, le PNUD
+  et le ministère en particulier : sans elle, écrire le nom à la place du logo. Pas de logo TikTok ni de média.
 - Photos du coach : seulement celles qu'il a données, recadrées, jamais retouchées. Ne pas nommer les autres personnes.
 - Pas de tiret cadratin dans les textes affichés (`lib/no-em-dash.test.ts`).
 

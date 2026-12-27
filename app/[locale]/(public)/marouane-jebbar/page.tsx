@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- small, already optimised files shared with the static home page */
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { Achievements } from "@/components/site/Achievements";
 import { Next, Questions, Trail } from "@/components/site/Article";
 import { JsonLd } from "@/components/site/JsonLd";
-import { Rich } from "@/components/site/Rich";
 import type { Locale } from "@/i18n/routing";
 import { CREDENTIALS, FOUNDER, FOUNDER_QUESTIONS, PATH, PHOTOS, PRESS, ROLES } from "@/lib/site/marouane";
 import { pageMetadata } from "@/lib/site/metadata";
@@ -45,45 +45,7 @@ export default async function FounderPage({ params }: { params: Promise<{ locale
         </header>
 
         <div className="colonne">
-          <div className="exploits">
-            <div>
-              <b>1er drone</b>
-              <p>{typo("made in Côte d'Ivoire")}</p>
-            </div>
-            <div>
-              <b>{typo("120 M F")}</b>
-              <p>{typo("de chiffre d'affaires dès la première année")}</p>
-            </div>
-            <div>
-              <b>Ambassadeur</b>
-              <p>
-                <Rich text="de l'innovation, auprès du [Ministère de la Transition Numérique et de l'Innovation Technologique](https://www.telecom.gouv.ci/), en Côte d'Ivoire" />
-              </p>
-            </div>
-            <div>
-              <b>Top 10</b>
-              <p>
-                <Rich text="sur 314 candidatures africaines, au programme [Africa4Future](https://spaceinafrica.com/2019/04/03/apply-for-airbus-bizlab-initiative-africa4future-internship/) d'Airbus et de la GIZ" />
-              </p>
-              <span className="logos">
-                <span>
-                  <img className="airbus" src={img("airbus.webp")} alt="Airbus" width={261} height={50} loading="lazy" />
-                </span>
-                <span>
-                  <img className="giz" src={img("giz.webp")} alt="GIZ, coopération internationale allemande" width={226} height={186} loading="lazy" />
-                </span>
-              </span>
-            </div>
-            <div>
-              <b>Grant Solana</b>
-              <p>
-                <Rich text="obtenu auprès de la [Solana Foundation](https://solana.org/), projet livré à 100 %" />
-              </p>
-              <span className="logos">
-                <img className="solana" src={img("solana-foundation.webp")} alt="Solana Foundation" width={420} height={72} loading="lazy" />
-              </span>
-            </div>
-          </div>
+          <Achievements />
 
           <section aria-labelledby="parcours">
             <h2 id="parcours">Son parcours</h2>
