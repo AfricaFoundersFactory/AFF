@@ -50,7 +50,9 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
   d'immatriculation : elle est dans `lib/site/company.ts`, et nulle part ailleurs.
 - Les pages `/fr/privacy`, `/fr/terms` et `/fr/cookies` sont écrites dans `lib/site/legal.ts`, en français seulement. Chaque
   ligne doit rester vraie : un nouveau champ, cookie, prestataire ou une nouvelle durée s'y ajoute avant la mise en ligne.
-- La société suit un programme de mise en place d'ISO/IEC 27001 depuis février 2026. Ne pas écrire qu'elle est certifiée.
+- ISO : le propriétaire a confirmé le 27 décembre 2026 avoir ses certificats ISO/IEC 27001 et 42001 à son nom. La société,
+  elle, met en place ISO/IEC 27001 depuis février 2026 : ne pas écrire qu'elle est certifiée.
+- Pas de numéro de téléphone sur le site pour le moment (27 décembre 2026).
 - Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
 - Présentation du coach (27 décembre 2026) : ne plus jamais parler du « 1er drone made in Côte d'Ivoire ». On met en
   avant CI Drone, N°1 du drone en Côte d'Ivoire, son chiffre d'affaires de première année, Airbus et la GIZ, le PNUD, le
@@ -112,7 +114,7 @@ et `feat/aff-r04-public-preprod` : ne pas les supprimer, elles servent de retour
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | sans elles, l'inscription s'arrête à l'étape e-mail et le dit |
 | `AFF_ADMIN_NOTIFICATION_EMAIL` | boîte qui reçoit les demandes de paiement |
 | `AFF_WHATSAPP_NUMBER` | numéro WhatsApp Business, chiffres seulement, indicatif compris, sans `00` |
-| `AFF_LEGAL_PHONE` | téléphone affiché dans les conditions et sur la page des données personnelles. La loi n° 2013-546 (article 5) en demande un. Lu au build |
+| `AFF_LEGAL_PHONE` | facultatif, à laisser vide pour le moment : téléphone affiché dans les conditions et sur la page des données personnelles (loi n° 2013-546, article 5). Lu au build |
 
 3. `pnpm run db:migrate` applique `0002_sprint_registration` : une table en plus, rien de modifié.
 4. `pnpm admin:create` si le compte super admin n'existe pas encore.

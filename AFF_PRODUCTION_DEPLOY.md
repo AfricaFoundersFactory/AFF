@@ -226,8 +226,7 @@ ajouter plus tard si Coolify/Nixpacks pose un problème réel en pratique, jamai
 ## 9. Champs légaux : fournis le 27 décembre 2026
 
 L'exploitant est Wakama Edge Ventures Inc. Son identité est dans `lib/site/company.ts`, les textes dans `lib/site/legal.ts`.
-Il reste une seule valeur à poser dans Coolify : `AFF_LEGAL_PHONE`, le téléphone que le propriétaire accepte de rendre
-public. Règle inchangée : ne jamais inventer une donnée légale.
+`AFF_LEGAL_PHONE` ajoute un téléphone sur ces pages : le propriétaire n'en veut pas pour le moment. Règle inchangée : ne jamais inventer une donnée légale.
 
 ---
 
@@ -297,5 +296,4 @@ obligatoires (§1) posées et une base Postgres réelle persistante connectée :
 Ce qui reste à faire **après** la mise en ligne (aucun n'empêche le démarrage) :
 - TOTP sur `super_admin` (P0 post-deploy, §8).
 - Credentials CinetPay/Stripe/Resend réels, dès qu'ils sont disponibles.
-- `AFF_LEGAL_PHONE` dans Coolify (§9).
 - Réparer l'accès push GitHub (hors scope applicatif).
