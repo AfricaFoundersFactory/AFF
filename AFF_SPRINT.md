@@ -50,6 +50,8 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
   avant CI Drone, N°1 du drone en Côte d'Ivoire, son chiffre d'affaires de première année, Airbus et la GIZ, le PNUD, le
   ministère, la Solana Foundation, l'AARDA, Africa Drone Valley et les deux certifications ISO. L'accueil et la page du
   coach disent la même chose : `lib/site/site.test.ts` les compare et refuse le retour de l'ancienne phrase.
+- Airbus l'a accéléré pendant six mois, entre Nairobi, Berlin, Francfort, Toulouse et Paris : ne pas écrire qu'il a
+  « travaillé avec » Airbus. Avec le PNUD et la Solana Foundation, parler de collaboration sur des projets d'envergure.
 - Les logos d'Airbus, de la GIZ, de la Solana Foundation, du PNUD et du ministère viennent des fichiers donnés par le
   propriétaire le 27 décembre 2026, sans rien redessiner ni déformer. Celui de la GIZ sort d'une image de mauvaise
   qualité : le remplacer dès qu'un fichier officiel arrive. Ces marques peuvent demander une autorisation écrite. Le PNUD

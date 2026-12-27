@@ -63,9 +63,12 @@ describe("home page for search engines", () => {
     }
   });
 
-  it("never introduces the coach with the first drone again (owner decision)", () => {
+  it("never brings back the first drone, nor claims he worked with Airbus (owner decisions)", () => {
     const everything = [home, JSON.stringify([FOUNDER, FIGURES, PARTNERS, PATH, ROLES, FOUNDER_QUESTIONS]), JSON.stringify(articles)];
-    for (const source of everything) expect(source).not.toMatch(/(1er|premier) drone/i);
+    for (const source of everything) {
+      expect(source).not.toMatch(/(1er|premier) drone/i);
+      expect(source).not.toMatch(/travaillé avec (Airbus|le PNUD|la Solana)/i);
+    }
   });
 
   it("fits in a search result and says where and what", () => {

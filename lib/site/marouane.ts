@@ -8,6 +8,8 @@ import type { Question, Source } from "./types";
  * Owner decision, 27 December 2026: never introduce him with "le premier drone
  * made in Côte d'Ivoire" again. Lead with CI Drone's position and revenue,
  * Airbus, UNDP, the ministry, Solana Foundation, AARDA and his ISO certificates.
+ * Airbus accelerated his company for six months: never write that he "worked with" Airbus. With UNDP and Solana
+ * Foundation, say they collaborated.
  */
 const SPUTNIK =
   "https://fr.sputniknews.africa/20190820/marouane-jebbar-infatigable-pionnier-dune-industrie-du-drone-en-plein-essor-en-cote-divoire-1041956847.html";
@@ -17,8 +19,8 @@ export const FOUNDER = {
   name: "Marouane Jebbar",
   seoTitle: "Marouane Jebbar, coach de startups en Côte d'Ivoire",
   description:
-    "CI Drone, N°1 du drone en Côte d'Ivoire, Airbus, PNUD, Solana Foundation : le parcours de Marouane Jebbar, coach du Sprint AFF pour les porteurs de projet.",
-  lead: "Marouane Jebbar a fondé CI Drone, N°1 du drone en Côte d'Ivoire, et travaillé avec Airbus, le PNUD et la Solana Foundation. Chairman de l'AARDA, Ambassadeur de l'innovation et deux fois certifié ISO, il met cette expérience au service de dix projets par promo.",
+    "CI Drone, N°1 du drone en Côte d'Ivoire, six mois d'accélération chez Airbus, PNUD, Solana : le parcours de Marouane Jebbar, coach du Sprint AFF.",
+  lead: "Marouane Jebbar a fondé CI Drone, N°1 du drone en Côte d'Ivoire. Accéléré six mois par Airbus, il a collaboré avec le PNUD et la Solana Foundation sur des projets d'envergure. Chairman de l'AARDA, Ambassadeur de l'innovation et deux fois certifié ISO, il met cette expérience au service de dix projets par promo.",
   published: "2026-12-27",
   updated: "2026-12-27",
   website: "https://marouanejebbar.com/",
@@ -38,8 +40,8 @@ type Logo = { file: string; alt: string; width: number; height: number; name: st
 /** Who he worked with. The logos are the files he supplied, never redrawn. */
 export const PARTNERS: { title: string; text: string; logos?: Logo[]; badges?: string[]; wide?: boolean }[] = [
   {
-    title: "D'Africa4Future au Bourget",
-    text: "Finaliste d'[Africa4Future](https://spaceinafrica.com/2019/04/03/apply-for-airbus-bizlab-initiative-africa4future-internship/), le programme d'Airbus et de la GIZ, puis exposant au Paris Air Show 2019 avec le soutien d'Airbus Defence and Space. [Lire le communiqué d'Airbus](https://www.airbus.com/sites/default/files/07d939c1d20e9ad1659c63ad52f502ae_EN-Africa4Future-Finalists.pdf)",
+    title: "Accéléré six mois par Airbus",
+    text: "Entre Nairobi, Berlin, Francfort, Toulouse et Paris, avec [Africa4Future](https://spaceinafrica.com/2019/04/03/apply-for-airbus-bizlab-initiative-africa4future-internship/), le programme d'Airbus et de la GIZ. Il a exposé au Paris Air Show 2019 avec le soutien d'Airbus Defence and Space. [Lire le communiqué d'Airbus](https://www.airbus.com/sites/default/files/07d939c1d20e9ad1659c63ad52f502ae_EN-Africa4Future-Finalists.pdf)",
     wide: true,
     logos: [
       { file: "airbus.webp", alt: "Airbus", width: 261, height: 50, name: "airbus", tile: true },
@@ -47,8 +49,8 @@ export const PARTNERS: { title: string; text: string; logos?: Logo[]; badges?: s
     ],
   },
   {
-    title: "Robots et IA pour le PNUD",
-    text: "Un rover et un sas de désinfection équipés d'intelligence artificielle, livrés au PNUD Côte d'Ivoire en 2020.",
+    title: "Robots et IA avec le PNUD",
+    text: "En pleine crise du Covid-19, une collaboration sur un rover et un sas de désinfection équipés d'intelligence artificielle.",
     logos: [{ file: "pnud.webp", alt: "PNUD, Programme des Nations unies pour le développement", width: 300, height: 300, name: "pnud" }],
   },
   {
@@ -87,16 +89,16 @@ export const PATH: Step[] = [
   { when: "Octobre 2017", what: "Il fonde Côte d'Ivoire Drone à Abidjan. L'entreprise réalise 120 millions F de chiffre d'affaires dès sa première année." },
   {
     when: "Janvier 2019",
-    what: "Airbus et la GIZ choisissent son entreprise dans le top 10 d'Africa4Future, parmi 314 candidatures de 19 pays africains.",
+    what: "Airbus et la GIZ choisissent son entreprise dans le top 10 d'Africa4Future, parmi 314 candidatures de 19 pays africains. Six mois d'accélération suivent, entre Nairobi, Berlin, Francfort, Toulouse et Paris.",
   },
   {
     when: "Juin 2019",
     what: "Il expose au Paris Air Show, au Bourget, avec le soutien d'Airbus Defence and Space. Les dix finalistes créent l'AARDA, l'African Aerospace and Remote Data Alliance, dont il est aujourd'hui chairman.",
   },
   { when: "Depuis 2019", what: "Il préside la fondation Africa Drone Valley, qui a formé 25 jeunes aux technologies du drone." },
-  { when: "2020", what: "En pleine crise du Covid-19, son équipe conçoit et livre au PNUD Côte d'Ivoire un rover et un sas de désinfection équipés d'intelligence artificielle." },
+  { when: "2020", what: "En pleine crise du Covid-19, son équipe collabore avec le PNUD Côte d'Ivoire. Elle conçoit et livre un rover et un sas de désinfection équipés d'intelligence artificielle." },
   { when: "Ambassadeur", what: "Le ministère ivoirien chargé du numérique le nomme Ambassadeur de l'innovation." },
-  { when: "Blockchain", what: "Avec Wakama, il inscrit des données agricoles vérifiables sur la blockchain. La Solana Foundation finance ce travail par un grant, livré à 100 %." },
+  { when: "Blockchain", what: "Avec Wakama, il inscrit des données agricoles vérifiables sur la blockchain. La Solana Foundation soutient ce projet par un grant, livré à 100 %." },
   { when: "Février 2027", what: "Il ouvre la Promo 01 du Sprint AFF : dix projets, quatre semaines." },
 ];
 
