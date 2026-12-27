@@ -27,9 +27,12 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - L'accueil reprend l'artefact validé au pixel près, prix compris. Toute modification visible se valide avec lui.
 - Le site et les dashboards doivent être reposants pour les yeux (27 décembre 2026). Des visiteurs trouvaient l'ancienne
   police des titres agressive et difficile à lire. Règles : une seule police, Lexend, sans graisse au-dessus de 560 ;
-  textes à 13 px au minimum, 17,5 px pour la lecture ; prune `#452231` sur fonds très clairs, un seul accent fort
-  (bordeaux `#86294C`), gingembre `#F5D084` en petites touches ; traits d'un pixel, pas d'ombre dure, pas de mots en
-  capitales ; mouvements lents et courts, avec un bouton pour les arrêter.
+  textes à 13 px au minimum, 17,5 px pour la lecture ; pas de mots en capitales ; mouvements lents et courts, avec un
+  bouton pour les arrêter.
+- Reposant ne veut pas dire terne (27 décembre 2026, après une première version trop pâle). Couleurs : prune `#3F1529`,
+  bordeaux `#8C1747`, gingembre `#FBC95B`, menthe `#D3EFDD` et `#BDE9CE`, rose `#FADDE5`. Un bloc blanc posé sur un fond
+  teinté porte toujours un filet de 2 px (`--cadre`), sinon il se dilue. Les bulles de messagerie sont vertes, le prix
+  est un coupon perforé, les réalisations du coach sont sur un panneau prune.
 - Une page pour les autres services et leurs prix viendra ensuite. L'accueil compare avec 275 000 F et cite une
   séance individuelle à 20 000 F : cette page devra dire la même chose. L'ancien catalogue de `lib/mentor/catalog.ts`
   n'est plus affiché et ne fait plus foi.
@@ -43,7 +46,10 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 - À côté de la photo du coach : ni drone, ni nom de projet. L'animation montre une question et sa réponse.
 - Les personnages dessinés sont toujours mélangés, dans chaque scène et chaque rôle.
 - Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
-- Pas de logo TikTok, Airbus, GIZ, Solana ou média redessiné : un lien vers la source suffit.
+- Les logos d'Airbus, de la GIZ et de la Solana Foundation viennent des fichiers donnés par le propriétaire le
+  27 décembre 2026, sans rien redessiner. Celui de la GIZ sort d'une image de mauvaise qualité : le remplacer dès
+  qu'un fichier officiel arrive. Ces marques peuvent demander une autorisation écrite. Pas de logo TikTok ni de média.
+- Photos du coach : seulement celles qu'il a données, recadrées, jamais retouchées. Ne pas nommer les autres personnes.
 - Pas de tiret cadratin dans les textes affichés (`lib/no-em-dash.test.ts`).
 
 ## 3. À ne jamais mettre dans ce dépôt
@@ -65,13 +71,18 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 | API de la page | `app/api/sprint/` |
 | E-mails : code, devis, place confirmée | `lib/email/sprint-templates.ts` |
 | Page du propriétaire | `app/[locale]/admin/sprint/`, `lib/actions/sprint-admin.ts` |
-| Connexion, pages légales, 404 dans le même design | `components/site/` |
+| Connexion, pages légales, 404, guides dans le même design | `components/site/` |
+| Guides, page du coach, comparaison des programmes (textes) | `lib/site/` |
+| Données lues par les moteurs et les assistants IA | `lib/site/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/` |
 | Anciennes adresses | `redirects` dans `next.config.ts` |
 
 La page est en français seulement : `/en` y renvoie. `lib/sprint/page.test.ts` vérifie que la page
 affiche les mêmes prix, dates et moyens de paiement que le serveur.
 
 ## 5. Mise en ligne
+
+Après chaque changement dans `public/sprint/`, du prix ou des dates : `pnpm site:home`. La commande réécrit les données
+structurées de l'accueil et la marque de version de ses fichiers. `lib/site/site.test.ts` échoue si on l'oublie.
 
 Cette branche remplace tout l'ancien site public. L'ancienne version reste sur `feat/aff-r03-commercial-redesign`
 et `feat/aff-r04-public-preprod` : ne pas les supprimer, elles servent de retour arrière.
@@ -138,7 +149,9 @@ En production, elle ne le renvoie jamais.
 1. Changer `SPRINT_COHORT` dans `lib/sprint/config.ts` (code `02`, dates, prochain départ).
 2. Changer les dates et le nom de la promo dans `public/sprint/index.html` et `public/sprint/app.js`.
 3. Changer `AFF-01` en `AFF-02` dans le message d'accueil WhatsApp.
-4. `pnpm test` : les écarts entre la page et le serveur font échouer `lib/sprint/page.test.ts`.
+4. `pnpm site:home`, puis changer `HOME_UPDATED` dans `lib/site/structured-data.ts`.
+5. Relire `lib/site/programmes.ts` : les dates et les prix des autres programmes changent chaque année.
+6. `pnpm test` : les écarts entre la page et le serveur font échouer `lib/sprint/page.test.ts`.
 
 Les inscriptions des promos passées restent en base.
 
@@ -170,3 +183,23 @@ Ordre proposé, avant le 1er février 2027 :
    `AFF_PRODUCTION_DEPLOY.md`, section 8.
 
 Ensuite : relances automatiques (code expiré, séance dans une heure, preuve manquante) avec n8n et l'IA.
+
+## 10. Être trouvé sur Google et dans les assistants IA
+
+Le but : apparaître en Côte d'Ivoire et en Afrique de l'Ouest quand quelqu'un cherche un coach, un accompagnement ou une
+méthode pour lancer son projet. Il n'y a pas de recette spéciale pour les assistants : ils citent des pages indexées,
+claires, avec des faits vérifiables.
+
+- **Peu de pages, complètes.** Une page par vraie question. Pas de page par ville ou par pays : c'est du contenu de
+  masse, sanctionné par Google. Un nouveau guide s'ajoute dans `lib/site/guides/`.
+- **La réponse d'abord.** Chaque page commence par « En bref ». Les exemples chiffrés portent la mention « Exemple inventé ».
+- **Des sources.** Tout ce qui concerne une autre organisation vient de son site ou de la presse, avec le lien et la date.
+- **Un nom à ne pas confondre.** Founders Factory Africa, devenu 54 Collective, est un investisseur sans lien avec AFF.
+  La page du coach et les données structurées le disent. Écrire « Africa Founders Factory (AFF) » en entier au moins une
+  fois par page.
+- **Rien d'inventé.** Ni avis, ni note, ni nombre d'élèves dans les données structurées. Elles répètent la page, rien de plus.
+- **Français seulement.** `/en` renvoie vers `/fr` et aucune page n'annonce de version anglaise.
+
+À faire hors du dépôt, une seule fois : déclarer le site et `sitemap.xml` dans Google Search Console et Bing Webmaster
+Tools ; vérifier que Cloudflare ne bloque pas les robots des assistants IA ; ajouter un lien vers le site depuis
+marouanejebbar.com, wakamaedgeventures.com, wakama.farm, LinkedIn et TikTok.

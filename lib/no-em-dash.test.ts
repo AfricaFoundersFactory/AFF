@@ -13,6 +13,7 @@ const GUARDED_PATHS = [
   "app/[locale]/(public)",
   "app/[locale]/admin/sprint",
   "app/api",
+  "app/llms.txt",
   "components/admin",
   "components/auth",
   "components/forms",
@@ -25,6 +26,7 @@ const GUARDED_PATHS = [
   "lib/mentor",
   "lib/email/templates.ts",
   "lib/email/sprint-templates.ts",
+  "lib/site",
   "lib/sprint",
   "lib/actions/sprint-admin.ts",
 ];

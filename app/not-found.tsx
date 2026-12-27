@@ -11,14 +11,14 @@ export default function RootNotFound() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#E6F0EA",
-          color: "#5E1A38",
+          background: "#D3EFDD",
+          color: "#5B0F34",
           fontFamily: "Lexend, system-ui, sans-serif",
           textAlign: "center",
           padding: "24px",
         }}
       >
-        <div style={{ color: "#86294C", fontSize: 20, fontWeight: 500, marginBottom: 20 }}>
+        <div style={{ color: "#8C1747", fontSize: 20, fontWeight: 500, marginBottom: 20 }}>
           404
         </div>
         <h1 style={{ fontSize: 28, fontWeight: 540, lineHeight: 1.3, margin: "0 0 16px" }}>
@@ -27,7 +27,7 @@ export default function RootNotFound() {
         <Link
           href="/fr"
           style={{
-            background: "#86294C",
+            background: "#8C1747",
             color: "#ffffff",
             borderRadius: 12,
             padding: "14px 26px",

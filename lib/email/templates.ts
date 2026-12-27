@@ -25,11 +25,11 @@ function layout(bodyHtml: string, bodyText: string, locale: Locale = "fr"): { ht
       ? "Africa Founders Factory, plateforme portée par CI Drone & Robotics."
       : "Africa Founders Factory, a platform operated by CI Drone & Robotics.";
 
-  const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,sans-serif;background:#E6F0EA;padding:32px;color:#452231">
+  const html = `<!doctype html><html><body style="font-family:system-ui,-apple-system,sans-serif;background:#D3EFDD;padding:32px;color:#3F1529">
 <div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:32px">
-<p style="font-weight:600;color:#5E1A38;margin:0 0 24px">Africa Founders Factory</p>
+<p style="font-weight:600;color:#5B0F34;margin:0 0 24px">Africa Founders Factory</p>
 ${bodyHtml}
-<p style="margin-top:32px;font-size:14px;color:#6B5560">${footerLineHtml}</p>
+<p style="margin-top:32px;font-size:14px;color:#624555">${footerLineHtml}</p>
 </div></body></html>`;
   const text = `Africa Founders Factory\n\n${bodyText}\n\n---\n${footerLineText}`;
   return { html, text };
@@ -173,11 +173,11 @@ export function newsletterConfirmationTemplate(
   const body =
     locale === "fr"
       ? {
-          html: `<p>Bonjour,</p><p>Merci de votre intérêt pour la Newsletter Africa Founders Factory. Cliquez sur le lien ci-dessous pour confirmer votre inscription :</p><p><a href="${safeConfirm}" style="display:inline-block;padding:10px 18px;background:#86294C;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">Confirmer mon inscription</a></p><p style="font-size:13px;color:#6B5560">Si vous n'êtes pas à l'origine de cette demande ou souhaitez vous désinscrire à tout moment : <a href="${safeUnsub}">Se désinscrire</a>.</p>`,
+          html: `<p>Bonjour,</p><p>Merci de votre intérêt pour la Newsletter Africa Founders Factory. Cliquez sur le lien ci-dessous pour confirmer votre inscription :</p><p><a href="${safeConfirm}" style="display:inline-block;padding:10px 18px;background:#8C1747;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">Confirmer mon inscription</a></p><p style="font-size:13px;color:#624555">Si vous n'êtes pas à l'origine de cette demande ou souhaitez vous désinscrire à tout moment : <a href="${safeUnsub}">Se désinscrire</a>.</p>`,
           text: `Bonjour,\n\nMerci de votre intérêt pour la Newsletter Africa Founders Factory.\nConfirmez votre inscription via ce lien : ${args.confirmUrl}\n\nPour vous désinscrire à tout moment : ${args.unsubscribeUrl}`,
         }
       : {
-          html: `<p>Hello,</p><p>Thank you for your interest in the Africa Founders Factory Newsletter. Please click below to confirm your subscription:</p><p><a href="${safeConfirm}" style="display:inline-block;padding:10px 18px;background:#86294C;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">Confirm my subscription</a></p><p style="font-size:13px;color:#6B5560">If you did not request this or wish to unsubscribe at any time: <a href="${safeUnsub}">Unsubscribe</a>.</p>`,
+          html: `<p>Hello,</p><p>Thank you for your interest in the Africa Founders Factory Newsletter. Please click below to confirm your subscription:</p><p><a href="${safeConfirm}" style="display:inline-block;padding:10px 18px;background:#8C1747;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600">Confirm my subscription</a></p><p style="font-size:13px;color:#624555">If you did not request this or wish to unsubscribe at any time: <a href="${safeUnsub}">Unsubscribe</a>.</p>`,
           text: `Hello,\n\nThank you for your interest in the Africa Founders Factory Newsletter.\nConfirm your subscription here: ${args.confirmUrl}\n\nTo unsubscribe at any time: ${args.unsubscribeUrl}`,
         };
 

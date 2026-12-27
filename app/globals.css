@@ -14,9 +14,10 @@
 }
 
 /*
- * AFF design tokens: a calm look, restful for the eyes. Same palette as the
- * home page (public/sprint/style.css): soft plum text, one bordeaux accent,
- * pale sage and white surfaces, muted ginger, thin lines.
+ * AFF design tokens: clear colours, restful for the eyes. Same palette as the
+ * home page (public/sprint/style.css): plum text, one bordeaux accent, mint and
+ * white surfaces, ginger. A white block on a tinted band always has a visible
+ * line around it, otherwise it fades into the background.
  *
  * Token NAMES are kept from the previous themes (violet, periwinkle, lavender,
  * lime...) so every component written against them picks up the new look
@@ -27,18 +28,18 @@
  */
 :root {
   /* Raw palette --------------------------------------------------------- */
-  --aff-ink: #452231;
-  --aff-warm-white: #f7faf8;
+  --aff-ink: #3F1529;
+  --aff-warm-white: #f8fcf9;
   --aff-pure-white: #ffffff;
-  --aff-violet: #86294c;
-  --aff-violet-hover: #6a1d3b;
-  --aff-violet-text: #86294c;
-  --aff-periwinkle: #a9cdb8;
-  --aff-pale-lavender: #e6f0ea;
+  --aff-violet: #8c1747;
+  --aff-violet-hover: #6b1036;
+  --aff-violet-text: #8c1747;
+  --aff-periwinkle: #7fc99e;
+  --aff-pale-lavender: #d3efdd;
   --aff-indigo: #3f6f5a;
-  --aff-orange: #d9a23b;
+  --aff-orange: #cf901a;
   --aff-orange-text: #855510;
-  --aff-lime: #f5d084;
+  --aff-lime: #fbc95b;
 
   /* Surfaces -------------------------------------------------------------
      bg = page background, bg2 = elevated card/input surface,
@@ -51,7 +52,7 @@
   --aff-accent: var(--aff-violet-text);
   --aff-accent-hover: var(--aff-violet-hover);
   --aff-accent-soft: var(--aff-pale-lavender);
-  --aff-accent-ink: #6a1d3b;
+  --aff-accent-ink: #6b1036;
 
   /* Filled CTA buttons get their own bg/fg pair so button text stays
      white regardless of what --aff-text resolves to on light surfaces. */
@@ -65,26 +66,26 @@
 
   /* Text. Titles are a shade deeper than the running text. */
   --aff-text: var(--aff-ink);
-  --aff-title: #5e1a38;
-  --aff-muted: #6b5560;
+  --aff-title: #5b0f34;
+  --aff-muted: #624555;
 
   /* Hairlines, plum-tinted. */
-  --aff-line: rgba(69, 34, 49, 0.14);
-  --aff-line-strong: rgba(69, 34, 49, 0.34);
+  --aff-line: rgba(107, 16, 54, 0.26);
+  --aff-line-strong: rgba(107, 16, 54, 0.46);
 
   /* Dark panels, used rarely. */
   --aff-dark-bg: var(--aff-ink);
-  --aff-dark-fg: #f6edf0;
-  --aff-dark-muted: #dcc3cc;
-  --aff-dark-line: rgba(246, 237, 240, 0.28);
+  --aff-dark-fg: #fceff3;
+  --aff-dark-muted: #e6bfcc;
+  --aff-dark-line: rgba(252, 239, 243, 0.28);
 
   /* Radii & shadow. */
   --radius-aff-sm: 10px;
   --radius-aff-md: 14px;
   --radius-aff-lg: 20px;
   --radius-aff-pill: 999px;
-  --shadow-aff-card: 0 1px 2px rgba(69, 34, 49, 0.04);
-  --shadow-aff-raised: 0 10px 28px -16px rgba(69, 34, 49, 0.22);
+  --shadow-aff-card: 0 1px 2px rgba(63, 21, 41, 0.04);
+  --shadow-aff-raised: 0 10px 28px -16px rgba(63, 21, 41, 0.22);
 
   /* Fixed header height, used by its layout spacer and by scroll-padding-top
      for anchor links. Overwritten with the exact measured pixel value by
@@ -163,8 +164,8 @@ html {
   --color-amber-300: #855510;
   --color-amber-400: #855510;
   --color-amber-500: #855510;
-  --color-red-400: #9c2c45;
-  --color-red-500: #9c2c45;
+  --color-red-400: #a31d3d;
+  --color-red-500: #a31d3d;
   --color-emerald-300: #3f6f5a;
   --color-emerald-500: #3f6f5a;
 }
@@ -214,7 +215,7 @@ html {
   }
 
   ::selection {
-    background: #f5d084;
+    background: #fbc95b;
     color: var(--aff-text);
   }
 

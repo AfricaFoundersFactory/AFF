@@ -8,13 +8,13 @@ import { escapeHtml } from "./templates";
  */
 type Rendered = { subject: string; html: string; text: string };
 
-const RED = "#86294C";
-const TITLE = "#5E1A38";
-const INK = "#452231";
-const MUTED = "#6B5560";
-const YELLOW = "#F5D084";
-const PAGE = "#E6F0EA";
-const LINE = "#E7DCE1";
+const RED = "#8C1747";
+const TITLE = "#5B0F34";
+const INK = "#3F1529";
+const MUTED = "#624555";
+const YELLOW = "#FBC95B";
+const PAGE = "#D3EFDD";
+const LINE = "#E3CBD4";
 const FONT = "Lexend,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
 
 function layout(preheader: string, bodyHtml: string, bodyText: string): { html: string; text: string } {

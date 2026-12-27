@@ -10,20 +10,8 @@ const CONTACT='contact@africafoundersfactory.com';
 const MOYENS=[['wave','Wave'],['orange_money','Orange Money'],['moov_money','Moov Money']];
 // Projets de toutes sortes dans le grand titre
 const MOTS=['un projet','un SaaS','un jeu','une marque','une appli','un service'];
-// Médias où Marouane apparaît, puis les articles retrouvés en ligne
+// Médias où Marouane apparaît. Les articles sont dans index.html, pour être lus par tous les moteurs
 const MEDIAS=['TelQuel','Le360','Sputnik Afrique','La Tribune Afrique','Medi1 News','Africa 24','Africanews','BBC Afrique','LesEco','CIO Mag','Africa Radio','Life TV'];
-const ARTICLES=[
-  ['Africa’s Top 10 Tech Start-Ups Selected For #Africa4Future Accelerator Programme','Airbus, communiqué du 17 janvier 2019, PDF en anglais','https://www.airbus.com/sites/default/files/07d939c1d20e9ad1659c63ad52f502ae_EN-Africa4Future-Finalists.pdf'],
-  ['Marouane Jebbar, drone de destin','TelQuel, 6 septembre 2019','https://telquel.ma/2019/09/06/marouane-jebbar-drone-de-destin_1650085'],
-  ['Parcours. Marouane Jebbar, un as des technologies des drones en Côte d’Ivoire','Le360, 29 octobre 2019','https://fr.le360.ma/economie/parcours-marouane-jebbar-un-as-des-technologies-des-drones-en-cote-divoire-201332/'],
-  ['Marouane Jebbar, infatigable pionnier d’une industrie du drone en plein essor en Côte d’Ivoire','Sputnik Afrique, 20 août 2019','https://fr.sputniknews.africa/20190820/marouane-jebbar-infatigable-pionnier-dune-industrie-du-drone-en-plein-essor-en-cote-divoire-1041956847.html'],
-  ['Farmers, miners in Ivory Coast embrace use of drones','Africanews, 3 juin 2020','https://www.africanews.com/2020/06/03/farmers-miners-in-ivory-coast-embrace-use-of-drones'],
-  ['Mon entreprise. Maroc : Marouane Jebbar, CEO Côte d’Ivoire Drone','Africa 24, vidéo, décembre 2018','https://www.youtube.com/watch?v=gQ3ECfsvIK8'],
-  ['Côte d’Ivoire : Marouane Jebbar, un passionné de drones','Medi1 News, 25 décembre 2018','https://www.medi1news.com/fr/article/139269'],
-  ['Diaspora : ces MRE qui font la fierté du Maroc','LesEco, juillet 2021','https://leseco.ma/maroc/diaspora-ces-mre-qui-font-la-fierte-du-maroc.html'],
-  ['Côte d’Ivoire Drone retenue dans un programme d’incubation d’Airbus','Le360 Afrique, 23 janvier 2019','https://afrique.le360.ma/maroc/politique/2019/01/23/24828-cote-divoire-la-start-cote-divoire-drone-retenue-dans-un-programme-dincubation-dairbus-24828/'],
-  ['Des startups ouest-africaines parmi les finalistes du Bizlab #Africa4Future','CIO Mag, janvier 2019','https://cio-mag.com/des-startups-ouest-africaines-parmi-les-finalistes-du-bizlab-africa4future-dont-une-malienne-et-une-ivoirienne/']
-];
 const QUESTIONS=[
   {q:'Ton projet en est où ?',o:['C’est une idée, rien n’est construit','J’ai une première version','C’est lancé, mais personne n’a payé','J’ai déjà des clients qui paient']},
   {q:'Ton client, c’est qui ?',o:['Tout le monde','Les jeunes, les PME, les commerçants…','Un métier précis, dans une ville précise','Je peux t’en citer dix par leur nom']},
@@ -138,14 +126,14 @@ const lignesProg=$$('#fiche-prog li'),semaines=$$('.sem'),ficheProg=$('#fiche-pr
 function majProgramme(){
   const seuil=innerHeight*.56,n=semaines.filter(s=>s.getBoundingClientRect().top<seuil).length;if(n===faites)return;
   const avance=n>faites;faites=n;lignesProg.forEach((l,i)=>{const deja=l.classList.contains('ok');l.classList.toggle('ok',i<n);
-    if(avance&&i<n&&!deja&&!calme){const[x,y]=centre($('.trou',l));if(y>0&&y<innerHeight)pastilles(x,y,['#F5D084']);
+    if(avance&&i<n&&!deja&&!calme){const[x,y]=centre($('.trou',l));if(y>0&&y<innerHeight)pastilles(x,y,['#FBC95B']);
       l.animate([{transform:'scale(1.03)'},{transform:'none'}],{duration:420,easing:sortie})}});
   if(avance&&!calme)ficheProg.animate([{transform:'none'},{transform:'translateY(3px)',offset:.3},{transform:'none'}],{duration:420,easing:'ease-out'});
 }
 addEventListener('scroll',()=>requestAnimationFrame(majProgramme),{passive:true});
 
 /* ---------- Live ou coach : la question se noie d'un côté, trouve sa réponse de l'autre ---------- */
-$('#expert').innerHTML=personne({...GENS[8],x:99,e:1.16,h:'#F5D084',f:'#CFE6D8',bras:false},322)+personne({...GENS[1],x:201,e:1.16,h:'#CFE6D8',bras:false},322)+'<rect x="141.500" y="212" width="17" height="34" rx="8.5" fill="#4B3540"/><path d="M150,246V330" stroke="#4B3540" stroke-width="5"/>';
+$('#expert').innerHTML=personne({...GENS[8],x:99,e:1.16,h:'#FBC95B',f:'#BDE9CE',bras:false},322)+personne({...GENS[1],x:201,e:1.16,h:'#BDE9CE',bras:false},322)+'<rect x="141.500" y="212" width="17" height="34" rx="8.5" fill="#371223"/><path d="M150,246V330" stroke="#371223" stroke-width="5"/>';
 const FLUX=['Je peux monter ?','Salut de Bouaké','C’est quoi un business plan ?','!Comment je fixe mon prix ?','Force à toi','Le son coupe','Comment avoir un financement ?','Dakar est dans la place','Valide ma montée svp','!Comment je fixe mon prix ?','J’ai une idée de jeu','Partagez le live','Tu prends combien ?','On est ensemble'];
 const DITS=['« Bonne question. »','« Ça dépend de ton marché. »','« Question suivante ! »'];
 const flux=$('#flux');let rangFlux=0,prochainCom=.9,rangDit=0,prochainDit=1.6;
@@ -160,7 +148,6 @@ animer($('.tt'),t=>{
 if(!calme)voir($('#visio'),(ok,e,io)=>{if(ok){$$('.fil p').forEach((p,i)=>p.animate([{transform:'translateY(6px)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:250+i*620,easing:sortie,fill:'backwards'}));io.disconnect()}},{threshold:.25});
 
 /* ---------- Presse : bandeau qui défile et liste d'articles ---------- */
-$('#presse').innerHTML=ARTICLES.map(a=>`<a href="${a[2]}" target="_blank" rel="noopener"><b>${nb(a[0])}</b><span>${a[1]}</span></a>`).join('');
 $('#plus').onclick=()=>$('#presse').classList.add('tout');
 {const d=$('#bandeau div'),s=MEDIAS.map(m=>`<span>${m}</span>`).join('');d.innerHTML=calme?s:s+s;
   if(calme){d.style.width='auto';d.style.flexWrap='wrap'}else{const a=bandeau=d.animate([{transform:'none'},{transform:'translateX(-50%)'}],{duration:110000,iterations:Infinity});voir($('#bandeau'),ok=>ok&&!arret?a.play():a.pause());$('#bandeau').addEventListener('pointerenter',()=>a.updatePlaybackRate(.25));$('#bandeau').addEventListener('pointerleave',()=>a.updatePlaybackRate(1))}}
@@ -249,8 +236,8 @@ function libelles(){
 }
 
 /* ---------- Un client rejoint la foule à chaque réponse ---------- */
-$$('.gens').forEach(s=>{const h=['#fff','#F5D084','#EBC6D0','#fff','#86294C','#F5D084','#EBC6D0'],rouge=s.closest('.cote');
-  s.innerHTML=[0,1,2,3,10,7,4].map((n,i)=>`<g data-inv>${personne({...GENS[n],x:34+i*59,e:.96+(i%3)*.05,h:rouge&&i===4?'#CFE6D8':h[i],f:'#F5D084',tel:i%3===1?'#CFE6D8':0},170)}</g>`).join('')});
+$$('.gens').forEach(s=>{const h=['#fff','#FBC95B','#F2B7C8','#fff','#8C1747','#FBC95B','#F2B7C8'],rouge=s.closest('.cote');
+  s.innerHTML=[0,1,2,3,10,7,4].map((n,i)=>`<g data-inv>${personne({...GENS[n],x:34+i*59,e:.96+(i%3)*.05,h:rouge&&i===4?'#BDE9CE':h[i],f:'#FBC95B',tel:i%3===1?'#BDE9CE':0},170)}</g>`).join('')});
 const invites=n=>$$('.gens').forEach(s=>$$('[data-inv]',s).forEach((g,i)=>g.classList.toggle('la',i<n)));
 const sauter=()=>calme||$$('.cote .gens [data-inv]').forEach((g,i)=>g.animate([{transform:'none'},{transform:'translateY(-4px)'},{transform:'none'}],{duration:900,delay:480+i*60,easing:'ease-out'}));
 
@@ -379,8 +366,8 @@ zone.addEventListener('submit',async e=>{e.preventDefault();if(occupe)return;con
     if(/no_registration|not_verified/.test(d.error)){dossier=null;await aller('infos',-1);return dire('no_registration')}dire(d.error)}
 });
 function feter(){vibrer([20,60,30]);const t=$('#a-tampon');if(calme)return;
-  const visible=t.offsetParent!==null;if(visible){t.animate([{transform:'rotate(-13deg) scale(1.15)',opacity:0},{transform:'rotate(-11deg) scale(1)',opacity:1}],{duration:700,delay:240,easing:sortie,fill:'backwards'});setTimeout(()=>{pousser(pendules.find(p=>p.zone==='atelier'),6);const[x,y]=centre(t);pastilles(x,y,['#F5D084','#fff','#CFE6D8','#EBC6D0'],10)},520)}
-  else setTimeout(()=>pastilles(innerWidth/2,innerHeight*.28,['#F5D084','#fff','#86294C','#EBC6D0'],10),200)}
+  const visible=t.offsetParent!==null;if(visible){t.animate([{transform:'rotate(-13deg) scale(1.15)',opacity:0},{transform:'rotate(-11deg) scale(1)',opacity:1}],{duration:700,delay:240,easing:sortie,fill:'backwards'});setTimeout(()=>{pousser(pendules.find(p=>p.zone==='atelier'),6);const[x,y]=centre(t);pastilles(x,y,['#FBC95B','#fff','#BDE9CE','#F2B7C8'],10)},520)}
+  else setTimeout(()=>pastilles(innerWidth/2,innerHeight*.28,['#FBC95B','#fff','#8C1747','#F2B7C8'],10),200)}
 
 /* ---------- Boutons de la page ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ouvrir],[data-rejoindre]');if(!b)return;b.dataset.rejoindre!=null&&!dossier?ouvrir('infos'):ouvrir()});

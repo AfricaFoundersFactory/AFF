@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getSession } from "@/lib/auth/session";
 import { isSuperAdmin } from "@/lib/auth/rbac";
@@ -41,5 +42,9 @@ export default async function AdminLayout({
     notFound();
   }
 
-  return <div className="min-h-screen bg-aff-bg text-aff-text">{children}</div>;
+  return (
+    <NextIntlClientProvider>
+      <div className="min-h-screen bg-aff-bg text-aff-text">{children}</div>
+    </NextIntlClientProvider>
+  );
 }

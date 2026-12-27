@@ -4,7 +4,8 @@ import type { SprintPaymentMethod } from "@/db/schema";
  * Sprint AFF: everything that changes from one cohort to the next.
  *
  * To open the next cohort, change SPRINT_COHORT here and the dates written in
- * public/sprint/index.html. Registrations of past cohorts stay in the database.
+ * public/sprint/index.html, then run `pnpm site:home`. Registrations of past
+ * cohorts stay in the database.
  */
 
 /** The Sprint page is the home page. Served from public/sprint by a rewrite in next.config.ts. */
@@ -17,6 +18,8 @@ export const SPRINT_COHORT = {
   startsAt: new Date("2027-02-01T21:00:00Z"),
   dates: "du 1er au 28 février 2027",
   firstSession: "lundi 1er février 2027 à 21 h (GMT)",
+  /** Last day, for the structured data read by search engines. */
+  lastDay: "2027-02-28",
   nextCohortStart: "lundi 1er mars 2027",
   places: 10,
   minimum: 6,

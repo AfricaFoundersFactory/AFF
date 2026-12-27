@@ -1,8 +1,8 @@
 # AFF Design System
 
-Calm, restful, easy to read. Since 27 December 2026 the dashboards share the look of the
-home page (`public/sprint/style.css`): visitors and the owner found the former headline
-typeface aggressive. The violet theme of R03 and its serif numerals are gone. Token names
+Restful, easy to read, with clear colours. Since 27 December 2026 the dashboards share the look
+of the home page (`public/sprint/style.css`): visitors and the owner found the former headline
+typeface aggressive, then the first calm palette too dull. White blocks always have a visible line. The violet theme of R03 and its serif numerals are gone. Token names
 were kept, so names such as `violet` or `lavender` no longer describe the colour.
 
 ## 1. Colors
@@ -17,18 +17,18 @@ referenced directly outside `globals.css`.
 
 | Token | Hex | Use |
 |---|---|---|
-| `--aff-ink` | `#452231` | Soft plum: primary text, rare dark panels |
-| `--aff-warm-white` | `#f7faf8` | Page background |
+| `--aff-ink` | `#3f1529` | Plum: primary text, rare dark panels |
+| `--aff-warm-white` | `#f8fcf9` | Page background |
 | `--aff-pure-white` | `#ffffff` | Card/surface background |
-| `--aff-violet` | `#86294c` | Bordeaux: the one strong accent, filled CTA background |
-| `--aff-violet-hover` | `#6a1d3b` | CTA hover |
-| `--aff-violet-text` | `#86294c` | Accent used as text, links, icons |
-| `--aff-periwinkle` | `#a9cdb8` | Decorative sage (diagrams, dots, dark-surface fills) |
-| `--aff-pale-lavender` | `#e6f0ea` | Pale sage tint (chips, active menu item, alternating sections) |
+| `--aff-violet` | `#8c1747` | Bordeaux: the one strong accent, filled CTA background |
+| `--aff-violet-hover` | `#6b1036` | CTA hover |
+| `--aff-violet-text` | `#8c1747` | Accent used as text, links, icons |
+| `--aff-periwinkle` | `#7fc99e` | Decorative mint (diagrams, dots, dark-surface fills) |
+| `--aff-pale-lavender` | `#d3efdd` | Pale mint tint (chips, active menu item, alternating sections) |
 | `--aff-indigo` | `#3f6f5a` | Deep sage: secondary informational accent |
-| `--aff-orange` | `#d9a23b` | Ginger, for fills, borders and icons only |
+| `--aff-orange` | `#cf901a` | Ginger, for fills, borders and icons only |
 | `--aff-orange-text` | `#855510` | Ginger used as text (AA-safe) |
-| `--aff-lime` | `#f5d084` | Pale ginger highlight, fills only |
+| `--aff-lime` | `#fbc95b` | Ginger highlight, fills only |
 
 ### Semantic tokens
 
@@ -36,17 +36,17 @@ referenced directly outside `globals.css`.
 |---|---|---|
 | `--aff-bg` | warm white | Page background |
 | `--aff-bg2` | pure white | Card / input surface |
-| `--aff-bg3` | pale sage | Tertiary tinted surface (alternating sections) |
+| `--aff-bg3` | pale mint | Tertiary tinted surface (alternating sections) |
 | `--aff-text` | ink | Primary text |
-| `--aff-title` | `#5e1a38` | Titles, a shade deeper than the text |
-| `--aff-muted` | `#6b5560` | Secondary/muted text |
+| `--aff-title` | `#5b0f34` | Titles, a shade deeper than the text |
+| `--aff-muted` | `#624555` | Secondary/muted text |
 | `--aff-accent` / `--aff-accent-hover` | bordeaux / bordeaux hover | Links, icons, borders-on-hover |
-| `--aff-accent-soft` | pale sage | Soft accent fill (icon chips) |
-| `--aff-accent-ink` | `#6a1d3b` | Text sitting on an accent-soft chip |
+| `--aff-accent-soft` | pale mint | Soft accent fill (icon chips) |
+| `--aff-accent-ink` | `#6b1036` | Text sitting on an accent-soft chip |
 | `--aff-cta-bg` / `--aff-cta-bg-hover` | bordeaux / bordeaux hover | Filled CTA button background |
 | `--aff-cta-fg` | white | Filled CTA button text — **always** white, independent of `--aff-text`, so buttons stay AA-safe regardless of theme |
 | `--aff-cyan` | deep sage | Secondary informational state (e.g. "in progress", confidence %) |
-| `--aff-line` / `--aff-line-strong` | ink @ 14%/34% | Hairline borders |
+| `--aff-line` / `--aff-line-strong` | bordeaux @ 26%/46% | Borders of cards and fields |
 | `--aff-dark-bg` / `--aff-dark-fg` / `--aff-dark-muted` / `--aff-dark-line` | ink / warm white / ... | For deliberate dark panels (footer, selected editorial sections) — the "noir profond" register, used as an exception, not the default |
 
 Tailwind's `amber-300/400/500`, `red-400/500` and `emerald-300/500` are remapped in

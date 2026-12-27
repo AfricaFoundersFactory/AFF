@@ -97,7 +97,7 @@ test("sign-in, legal pages and 404 share the look of the home page", async ({ pa
   for (const path of ["/fr/sign-in", "/fr/forgot-password", "/fr/terms", "/fr/privacy", "/fr/cookies", "/en/terms", "/fr/nimporte"]) {
     const response = await page.goto(path);
     expect(response?.status(), path).toBe(path.endsWith("nimporte") ? 404 : 200);
-    await expect(page.locator(".site .barre")).toHaveCSS("background-color", "rgb(230, 240, 234)");
+    await expect(page.locator(".site .barre")).toHaveCSS("background-color", "rgb(211, 239, 221)");
     await expect(page.locator(".site h1").first()).toHaveCSS("font-family", /^Lexend/);
     expect(await page.locator("body").innerText(), path).not.toMatch(/Decision Room|Expert Pack|Pitch Live|Newsletter AFF|\u2014/);
     await noOverflow(page);
@@ -116,4 +116,30 @@ test("the page only offers Wave, Orange Money and Moov Money, and never shows a 
   );
   for (const source of sources) expect(source).not.toMatch(/\+?225[\s.]*0[157][\s.]*\d{2}[\s.]*[1-9]/);
   await noOverflow(page);
+});
+
+test("the long pages are readable by visitors and by search engines", async ({ page }) => {
+  test.slow();
+  const paths = [...new Set(
+    [...(await (await page.request.get("/sitemap.xml")).text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+      .map(([, url]) => new URL(url).pathname)
+      .filter((path) => !/^\/fr\/(terms|privacy|cookies)$/.test(path)),
+  )];
+  expect(paths.length).toBeGreaterThanOrEqual(8);
+  for (const path of paths) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+    await expect(page.locator("h1"), path).toHaveCount(1);
+    expect(new URL((await page.locator("link[rel=canonical]").getAttribute("href"))!).pathname, path).toBe(path);
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').first().innerText());
+    expect(data["@graph"].length, path).toBeGreaterThan(2);
+    expect(await page.locator("img:not([alt])").count(), path).toBe(0);
+    await noOverflow(page);
+    for (const href of await page.locator('a[href^="/"]').evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute("href")!.split("#")[0]))])) {
+      expect((await page.request.get(href)).status(), `${path} -> ${href}`).toBe(200);
+    }
+  }
+  await page.goto("/en/guides");
+  await expect(page).toHaveURL(/\/fr\/guides$/);
+  expect((await page.goto("/fr/guides/nimporte"))?.status()).toBe(404);
 });

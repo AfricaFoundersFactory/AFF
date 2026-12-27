@@ -63,7 +63,9 @@ export default async function LocaleLayout({
   return (
     <html lang={locale}>
       <body className="min-h-screen bg-aff-bg font-body text-aff-text antialiased">
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* The dashboards bring their own texts (see their layouts). Public pages render on
+            the server and must not carry the whole translation file to a phone. */}
+        <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

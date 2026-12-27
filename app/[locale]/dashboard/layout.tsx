@@ -1,5 +1,6 @@
 import { redirect } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
+import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { getSession } from "@/lib/auth/session";
 import { getWorkspaceContext } from "@/lib/services/workspace";
@@ -28,8 +29,10 @@ export default async function DashboardLayout({
   const { startups } = await getWorkspaceContext();
 
   return (
-    <DashboardShell startups={startups} initialStartupId={startups[0].id} user={session.user}>
-      {children}
-    </DashboardShell>
+    <NextIntlClientProvider>
+      <DashboardShell startups={startups} initialStartupId={startups[0].id} user={session.user}>
+        {children}
+      </DashboardShell>
+    </NextIntlClientProvider>
   );
 }

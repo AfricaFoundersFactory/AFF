@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { preload } from "react-dom";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 import { Logo } from "./Logo";
@@ -6,13 +8,14 @@ import "./site.css";
 const SECTIONS = ["programme", "coach", "secret", "prix", "questions"] as const;
 
 /**
- * Header and footer of the home page (public/sprint), for the few public pages
- * rendered by the app: sign-in, passwords, legal texts, 404. Plain links: the
- * home page is served outside the app router.
+ * Header and footer of the home page (public/sprint), for the public pages
+ * rendered by the app: guides, founder page, sign-in, legal texts, 404. Plain links to
+ * the home page: it is served outside the app router.
  */
 export async function SiteShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations("site");
   const locale = await getLocale();
+  preload("/sprint/fonts/lexend.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
     <div className="site">
@@ -32,10 +35,26 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
       <main>{children}</main>
       <footer className="pied">
         <Logo href={SPRINT_PAGE_PATH} />
-        <a href={`/${locale}/privacy`}>{t("privacy")}</a>
-        <a href={`/${locale}/terms`}>{t("terms")}</a>
-        <a href={`/${locale}/cookies`}>{t("cookies")}</a>
-        <a href={`/${locale}/sign-in`}>{t("signIn")}</a>
+        <nav aria-label={t("sprint")}>
+          <b>{t("sprint")}</b>
+          <a href={`${SPRINT_PAGE_PATH}#programme`}>{t("programme")}</a>
+          <a href={`${SPRINT_PAGE_PATH}#prix`}>{t("prix")}</a>
+          <a href={`${SPRINT_PAGE_PATH}#secret`}>{t("secret")}</a>
+          <a href={`/${locale}/sign-in`}>{t("signIn")}</a>
+        </nav>
+        <nav aria-label={t("learn")}>
+          <b>{t("learn")}</b>
+          <Link prefetch={false} href="/fr/guides">{t("guides")}</Link>
+          <Link prefetch={false} href="/fr/accompagnement-startup-cote-d-ivoire">{t("programmes")}</Link>
+          <Link prefetch={false} href="/fr/marouane-jebbar">Marouane Jebbar</Link>
+        </nav>
+        <nav aria-label={t("information")}>
+          <b>{t("information")}</b>
+          <a href={`/${locale}/privacy`}>{t("privacy")}</a>
+          <a href={`/${locale}/terms`}>{t("terms")}</a>
+          <a href={`/${locale}/cookies`}>{t("cookies")}</a>
+          <a href="mailto:contact@africafoundersfactory.com">{t("contact")}</a>
+        </nav>
       </footer>
     </div>
   );

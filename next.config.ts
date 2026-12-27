@@ -14,11 +14,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     const home = (source: string, destination = "/fr") => ({ source, destination, permanent: false });
     return [
+      // Links to the bare domain count for the home page.
+      { source: "/", destination: "/fr", permanent: true },
       home("/en"),
       home("/sprint"),
       home("/sprint/index.html"),
       home("/:locale(fr|en)/sprint"),
       home("/:locale(fr|en)/mentor/:path*", "/fr#prix"),
+      // Long pages exist in French only.
+      home("/en/:page(guides|marouane-jebbar|accompagnement-startup-cote-d-ivoire)/:path*", "/fr/:page/:path*"),
       home(
         "/:locale(fr|en)/:page(about|apply-to-pitch|community|founders|join|mission|newsletter|pitch-live|resources|score)/:path*",
       ),
@@ -26,6 +30,11 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        // Files of the home page. Styles and scripts carry a version mark (pnpm site:home).
+        source: "/sprint/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
+      },
       {
         source: "/(.*)",
         headers: [

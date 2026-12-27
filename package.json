@@ -12,7 +12,8 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx scripts/db-seed.ts",
     "test:e2e": "playwright test",
-    "admin:create": "tsx scripts/admin-create.ts"
+    "admin:create": "tsx scripts/admin-create.ts",
+    "site:home": "tsx scripts/home-page.ts"
   },
   "dependencies": {
     "better-auth": "^1.7.31",

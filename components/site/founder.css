@@ -1,0 +1,35 @@
+/* Marouane Jebbar's page: portrait, achievements, path, companies. Same look as the coach section of the home page. */
+.fondateur .une{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px clamp(28px,5vw,80px);align-items:end;padding-bottom:0}
+.fondateur .une>div:first-child{max-width:none;margin:0;padding-bottom:clamp(38px,4.4vw,64px);align-self:center}
+.fondateur .portrait{position:relative;aspect-ratio:320/346;overflow:hidden;border-radius:22px 22px 0 0;background:var(--bissap)}
+.fondateur .portrait::before{content:"";position:absolute;left:9%;top:5%;width:78%;aspect-ratio:1;border-radius:50%;background:var(--ging)}
+.fondateur .portrait img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.colonne{max-width:1040px;margin-inline:auto;padding:clamp(34px,4vw,56px) var(--marge) clamp(48px,6vw,90px);box-sizing:content-box}
+.colonne>section{margin-top:clamp(42px,4.6vw,64px)}
+.exploits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--prune);color:#fff;border-radius:22px;overflow:hidden}
+.exploits>div{grid-column:span 6;padding:clamp(20px,2.2vw,30px) clamp(20px,2.2vw,32px);box-shadow:0 -1px 0 #ffffff2e,-1px 0 0 #ffffff2e}.exploits>div:nth-child(-n+2){grid-column:span 3}
+.exploits b{display:block;font-weight:540;font-size:clamp(23px,2.1vw,30px);line-height:1.2;color:var(--ging);white-space:nowrap}
+.exploits p{margin-top:8px;font-size:16.5px;line-height:1.55}
+.site .article .exploits a{color:#fff;text-decoration-color:var(--ging);text-decoration-thickness:1.5px}.site .article .exploits a:hover{color:var(--ging)}
+.exploits :focus-visible{outline-color:var(--ging)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}.logos>span{display:grid;place-items:center;height:56px;padding:0 20px;background:#fff;border-radius:12px}
+.logos img{display:block;width:auto}.logos .airbus{height:20px}.logos .giz{height:36px}.logos .solana{height:38px}
+.parcours{margin:20px 0 0;padding:0;list-style:none;border-left:3px solid var(--menthe)}
+.parcours li{position:relative;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 26px;padding:14px 0 14px 28px}
+.parcours li::before{content:"";position:absolute;left:-10px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--bissap);border:3px solid var(--aff-bg)}
+.parcours b{font-weight:540;color:var(--bissap)}.parcours p{max-width:40em}
+.galerie{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0 0;padding:0;list-style:none}.galerie figure{margin:0}
+.galerie img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:2px solid var(--cadre);border-radius:14px}
+.galerie figcaption{margin-top:9px;font-size:15px;line-height:1.4;color:var(--doux);text-wrap:balance}
+.structures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.structures li{display:flex;flex-direction:column;background:var(--sauge);border:2px solid var(--cadre);border-radius:16px;overflow:hidden}
+.structures .marque{display:flex;align-items:center;justify-content:center;gap:9px;height:112px;padding:10px 14px;background:#fff;border-bottom:2px solid var(--cadre);font-weight:540;font-size:17px;line-height:1.2}
+.structures .marque img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.structures .signe{width:46px!important;flex:none}
+.structures p{flex:1;padding:14px 16px 16px;font-size:15.5px;line-height:1.5}.structures p b{display:block;font-weight:540;font-size:17px;color:var(--bissap)}.structures p a{display:block;margin-top:6px}
+.deux{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px clamp(30px,5vw,72px)}
+.deux ul{margin:14px 0 0;padding:0;list-style:none;border-top:2px solid var(--cadre)}.deux li{padding:12px 0;border-bottom:1px solid var(--trait);line-height:1.5}
+@media(max-width:980px){.exploits>div:nth-child(-n+2){grid-column:span 6}.exploits>div:nth-child(n+3){grid-column:1/-1}.structures{grid-template-columns:repeat(2,minmax(0,1fr))}.structures li:last-child{grid-column:1/-1}.deux{grid-template-columns:minmax(0,1fr)}
+  .galerie{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--marge);margin-inline:calc(var(--marge)*-1);padding:2px var(--marge) 8px;scrollbar-width:thin}.galerie li{flex:none;width:min(46vw,210px);scroll-snap-align:start}}
+@media(max-width:760px){.fondateur .une{grid-template-columns:minmax(0,1fr)}.fondateur .une>div:first-child{padding-bottom:6px}.fondateur .portrait{width:min(290px,84%);margin-inline:auto}.parcours li{grid-template-columns:minmax(0,1fr);padding-left:22px}}
+@media(max-width:560px){.exploits>div:nth-child(-n+2){grid-column:1/-1}}
