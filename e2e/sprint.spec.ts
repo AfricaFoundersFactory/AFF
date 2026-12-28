@@ -224,3 +224,31 @@ test("nothing goes to Google before the visitor accepts, and never a payment cod
   await expect(page.locator("input[type=email]")).toBeVisible();
   expect(google.length).toBe(1);
 });
+
+test("the menu is reachable on phones and tablets, on the home page and on inner pages", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/fr", "/fr/startups", "/fr/guides", "/fr/sign-in"]) {
+    await page.goto(path);
+    const button = page.locator(".barre .menu summary");
+    const menu = page.getByRole("navigation", { name: "Menu" });
+    await expect(button).toBeVisible();
+    await expect(menu).toBeHidden();
+    await button.click();
+    await expect(menu.getByRole("link")).toHaveCount(10);
+    await noOverflow(page);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    // Still there after a long scroll.
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await expect(button).toBeInViewport();
+  }
+  await page.goto("/fr/startups");
+  await page.locator(".barre .menu summary").click();
+  await page.getByRole("navigation", { name: "Menu" }).getByRole("link", { name: "Guides gratuits" }).click();
+  await expect(page).toHaveURL(/\/fr\/guides$/);
+  await expect(page.getByRole("navigation", { name: "Menu" })).toBeHidden();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator(".barre .menu")).toBeHidden();
+  await expect(page.locator(".barre > nav")).toBeVisible();
+});

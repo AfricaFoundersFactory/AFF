@@ -18,7 +18,7 @@
 .ariane ol{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 0 22px;padding:0;list-style:none;font-size:15.5px}
 .ariane li{display:flex;gap:10px;align-items:center}
 .ariane li+li::before{content:"";width:6px;height:6px;border:solid var(--doux);border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
-.ariane a{padding:6px 0}
+.ariane a{display:inline-block;min-width:32px;padding:10px 0}
 .chapo{margin-top:16px;max-width:36em;font-size:clamp(18px,1.45vw,20px);line-height:1.6}
 .signature{margin-top:18px;font-size:15.5px;color:var(--doux)}
 .signature.liens{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:17px}.signature.liens a{padding:6px 0}
@@ -33,7 +33,7 @@
 .corps p,.corps ul,.corps ol{max-width:41em}
 .corps section>p,.corps section>ul,.corps section>ol{margin-top:14px}
 .corps section>ul,.corps section>ol,.encart ul{padding:0;list-style:none;display:grid;gap:10px}
-.corps section>ul>li,.encart li{position:relative;padding-left:26px}
+.corps section>ul>li,.encart li{position:relative;min-width:0;padding-left:26px;overflow-wrap:anywhere}
 .corps section>ul>li::before,.encart li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--bissap)}
 .corps section>ol{counter-reset:n;gap:12px}
 .corps section>ol>li{counter-increment:n;position:relative;padding-left:46px;min-height:32px;padding-top:2px}
@@ -105,6 +105,7 @@
 
 @media(max-width:1000px){
   .lecture{grid-template-columns:minmax(0,1fr)}
+  .site .article .sommaire a{padding-block:12px}.sources li a,.corps tbody a{display:inline-block;padding-block:5px}
   .sommaire{position:static;background:#fff;border:2px solid var(--cadre);border-radius:14px;padding:16px 20px}
 }
 @media(max-width:760px){

@@ -78,7 +78,7 @@ export function SignInForm({ strings }: { strings: Strings }) {
           {error}
         </p>
       )}
-      <Link href="/forgot-password" className="text-[14px] no-underline">
+      <Link href="/forgot-password" className="py-[10px] text-[15px] underline underline-offset-4">
         {strings.forgot}
       </Link>
       <Button type="submit" block className="mt-1" disabled={submitting}>

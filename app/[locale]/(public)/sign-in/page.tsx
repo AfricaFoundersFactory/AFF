@@ -12,7 +12,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata.signIn" });
-  return { title: t("title"), description: t("description") };
+  // Nothing to find here from a search engine: the links on the page stay followed.
+  return { title: t("title"), description: t("description"), robots: { index: false, follow: true } };
 }
 
 export default async function SignInPage({

@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { COMPANY } from "@/lib/site/company";
 import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
 import "./site.css";
 
 const SECTIONS = ["programme", "coach", "secret", "prix", "questions"] as const;
@@ -35,6 +36,29 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         <a className="cta" href={`${SPRINT_PAGE_PATH}#inscription`}>
           {t("score")}
         </a>
+        <MobileMenu label="Menu">
+          <nav aria-label="Menu">
+            <div>
+              <b>{t("sprint")}</b>
+              {(["programme", "coach", "prix", "secret", "questions"] as const).map((id) => (
+                <a key={id} href={`${SPRINT_PAGE_PATH}#${id}`}>
+                  {t(id)}
+                </a>
+              ))}
+            </div>
+            <div>
+              <b>{t("learn")}</b>
+              <Link prefetch={false} href="/fr/startups">{t("startups")}</Link>
+              <Link prefetch={false} href="/fr/guides">{t("guides")}</Link>
+              <Link prefetch={false} href="/fr/accompagnement-startup-cote-d-ivoire">{t("menuProgrammes")}</Link>
+              <Link prefetch={false} href="/fr/marouane-jebbar">Marouane Jebbar</Link>
+              <a href={`/${locale}/sign-in`}>{t("signIn")}</a>
+            </div>
+          </nav>
+          <a className="cta" href={`${SPRINT_PAGE_PATH}#inscription`}>
+            {t("score")}
+          </a>
+        </MobileMenu>
       </header>
       <main>{children}</main>
       <footer className="pied">

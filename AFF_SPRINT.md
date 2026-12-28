@@ -52,6 +52,8 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
   ligne doit rester vraie : un nouveau champ, cookie, prestataire ou une nouvelle durée s'y ajoute avant la mise en ligne.
 - ISO : le propriétaire a confirmé le 27 décembre 2026 avoir ses certificats ISO/IEC 27001 et 42001 à son nom. La société,
   elle, met en place ISO/IEC 27001 depuis février 2026 : ne pas écrire qu'elle est certifiée.
+- Téléphone et tablette (28 décembre 2026) : la barre reste en haut avec un bouton « Menu ». Même code dans `public/sprint/`
+  et `components/site/` (`MobileMenu.tsx`, `site.css`) : un lien ajouté d'un côté s'ajoute de l'autre.
 - Mesure des visites (28 décembre 2026) : Google Analytics, seulement après l'accord du visiteur (`lib/site/measure.ts`, servi
   à `/mesure.js`). Jamais de nom, d'e-mail, de projet ni de code : les clics WhatsApp et e-mail sont cachés à Google. Les pages
   de compte et les espaces ne sont pas mesurés. Tout changement ici se reporte dans `/fr/cookies` et `/fr/privacy`.

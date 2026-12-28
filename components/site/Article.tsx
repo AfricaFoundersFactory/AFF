@@ -216,7 +216,9 @@ export function Reading({
       <div className="corps">
         <div className="bref">
           <h2>En bref</h2>
-          <p>{typo(summary)}</p>
+          <p>
+            <Rich text={summary} />
+          </p>
         </div>
         {sections.map((section) => (
           <section key={section.id} aria-labelledby={section.id}>

@@ -169,6 +169,11 @@ function regarder(n){vue=n;$$('#vues button').forEach((b,i)=>b.setAttribute('ari
 $('#vues').addEventListener('click',e=>{const b=e.target.closest('button');if(b){vueTouchee=true;regarder(+b.dataset.vue)}});
 animer($('.coffre'),t=>{if(!calme&&!vueTouchee&&t>vueSuivante){vueSuivante=t+5.5;regarder((vue+1)%4)}});
 
+/* ---------- Menu du téléphone : un choix, Échap ou un clic à côté le referme ---------- */
+const menu=$('.menu');
+menu.addEventListener('click',e=>{if(e.target.closest('a,[data-ouvrir]'))menu.open=false});
+document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;$('summary',menu).focus()}});
 /* ---------- Prix : les deux barres se comparent ---------- */
 if(!calme)voir($('#compare'),(ok,e,io)=>{if(ok){$$('#compare i').forEach((b,i)=>b.animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:i?420:1100,delay:i?900:100,easing:sortie,fill:'backwards'}));io.disconnect()}},{threshold:.2});
 

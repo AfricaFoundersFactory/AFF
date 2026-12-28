@@ -269,6 +269,21 @@ describe("personal data, terms and cookies", () => {
   });
 });
 
+describe("phone menu", () => {
+  it("offers the same links on the home page and on inner pages", () => {
+    const panel = home.slice(home.indexOf('class="panneau"'), home.indexOf("</details>", home.indexOf('class="panneau"')));
+    const shell = readFileSync(join(process.cwd(), "components/site/SiteShell.tsx"), "utf8");
+    const inner = shell.slice(shell.indexOf("<MobileMenu"), shell.indexOf("</MobileMenu>"));
+    const pages = [...panel.matchAll(/href="(\/fr\/[^"]+)"/g)].map(([, href]) => href);
+    expect(pages.length).toBe(5);
+    for (const href of pages) expect(inner).toContain(href === "/fr/sign-in" ? "/sign-in" : `href="${href}"`);
+    for (const [, id] of panel.matchAll(/href="#(\w+)"/g)) {
+      expect(inner).toContain(`"${id}"`);
+      expect(home).toContain(`id="${id}"`);
+    }
+  });
+});
+
 describe("audience measurement", () => {
   it("stays off without a valid identifier", () => {
     for (const value of [undefined, "", "UA-1234-1", "G-", 'G-A";alert(1)//']) expect(measurementId(value ?? "")).toBeNull();
