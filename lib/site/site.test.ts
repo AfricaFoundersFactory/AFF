@@ -8,7 +8,8 @@ import { formatXof, SPRINT_COHORT, VOUCHER_TTL_HOURS } from "@/lib/sprint/config
 import { foundersShare } from "@/components/site/Dilution";
 import { parseStartupRequest } from "@/lib/startups/request";
 import { COMPANY, COMPANY_ADDRESS } from "./company";
-import { STARTUP_OFFERS, STARTUP_QUESTIONS, STARTUPS, STARTUPS_PATH, STEPS } from "./startups";
+import { EXPERT_DRAWINGS } from "@/components/site/startup-drawings";
+import { EXPERTS, STARTUP_OFFERS, STARTUP_QUESTIONS, STARTUPS, STARTUPS_PATH, STEPS } from "./startups";
 import { GUIDES, guidePath } from "./guides";
 import { readQuestions, readStructuredData, stampVersion } from "./home-html";
 import { COOKIES, LEGAL_PAGES, legalPath, PRIVACY, TERMS, type LegalPage } from "./legal";
@@ -157,6 +158,11 @@ describe("startup page", () => {
   it("does not sell tools that are not coded yet", () => {
     const text = JSON.stringify([STARTUPS, STARTUP_OFFERS, STEPS, STARTUP_QUESTIONS]);
     expect(text).not.toMatch(/iDjor|lien suivi|espace startup|accès pour ton équipe/i);
+  });
+
+  it("names the coaches of the programme and draws every one of them", () => {
+    expect(STARTUP_OFFERS.programme.items.join(" ")).toMatch(/finance internationale.*stratégie.*gestion des risques/);
+    expect(EXPERT_DRAWINGS).toHaveLength(EXPERTS.length);
   });
 
   it("computes what the founders keep", () => {

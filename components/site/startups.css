@@ -60,7 +60,7 @@
 .rond{display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:26px;align-items:center}
 .rond b{display:block;font-size:clamp(38px,4vw,52px);font-weight:560;line-height:1.1;color:var(--bissap)}.rond span{display:block;margin-top:6px;color:var(--doux);font-size:16px}
 
-.experts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:30px}
+.experts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
 .experts li{overflow:hidden;padding-bottom:22px;background:#fff;border:2px solid var(--cadre);border-radius:18px}
 .experts li>div{display:grid;place-items:end center;height:148px}.experts svg{display:block;height:142px}
 .experts h3{margin:16px 18px 4px}.experts p{margin:0 18px;line-height:1.5}

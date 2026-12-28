@@ -130,7 +130,7 @@ export default async function StartupsPage({ params }: { params: Promise<{ local
 
         <section className="zone menthe">
           <h2>Huit semaines, quatre étapes</h2>
-          <p className="sous">Une séance par semaine avec Marouane, sur Google Meet. Entre deux séances, tu avances sur ton dossier.</p>
+          <p className="sous">Une séance par semaine sur Google Meet, avec Marouane ou un coach du sujet. Entre deux séances, tu avances sur ton dossier.</p>
           <ol className="etapes">
             {STEPS.map((step, i) => (
               <li key={step.name}>
@@ -156,10 +156,10 @@ export default async function StartupsPage({ params }: { params: Promise<{ local
         </section>
 
         <section className="zone miel">
-          <h2>Marouane, et un expert quand il faut</h2>
+          <h2>Marouane, et un coach pour chaque sujet</h2>
           <p className="sous">
-            <Link prefetch={false} href="/fr/marouane-jebbar">Marouane Jebbar</Link> te suit du début à la fin. Quand un sujet demande un spécialiste, il
-            l&apos;invite à ta séance.
+            <Link prefetch={false} href="/fr/marouane-jebbar">Marouane Jebbar</Link> te suit du début à la fin. Selon ce que ta startup doit régler, des coachs
+            spécialisés mènent une partie des séances.
           </p>
           <ul className="experts">
             {EXPERTS.map((expert, i) => (

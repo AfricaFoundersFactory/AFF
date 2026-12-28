@@ -158,7 +158,7 @@ export const PRIVACY: LegalPage = {
       id: "destinataires",
       title: "Qui reçoit tes données",
       blocks: [
-        "Marouane Jebbar, ton coach, et les personnes d'AFF qui suivent ton inscription. Nous ne vendons, ne louons et n'échangeons aucune donnée.",
+        "Marouane Jebbar, ton coach, et les personnes d'AFF qui suivent ton inscription. Dans le programme Startup, aussi les coachs et experts que tu as acceptés. Nous ne vendons, ne louons et n'échangeons aucune donnée.",
         "Pour faire fonctionner le service, nous passons par des prestataires. Chacun reçoit seulement ce dont il a besoin.",
         {
           table: {
@@ -272,7 +272,7 @@ export const TERMS: LegalPage = {
             `**Le Sprint AFF** : un coaching en groupe de ${SPRINT_COHORT.places} participants au maximum, sur quatre semaines, avec ${SPRINT_COHORT.sessions} séances en direct sur Google Meet. Prix : ${PRICE} par participant.`,
             "**La séance individuelle** : une heure en direct, sur demande. Prix : 20 000 F CFA.",
             `**Le diagnostic investisseur** : un rapport sur ta startup et une heure en direct. Prix : ${price(STARTUP_OFFERS.diagnostic.priceXof)}.`,
-            `**Le programme Startup** : huit semaines de coaching individuel. Prix : ${price(STARTUP_OFFERS.programme.priceXof)}. Le prix du diagnostic en est déduit si tu continues dans les 30 jours.`,
+            `**Le programme Startup** : huit séances individuelles en huit semaines, avec Marouane Jebbar et des coachs spécialisés, et une séance avec un expert juridique. Prix : ${price(STARTUP_OFFERS.programme.priceXof)}. Le prix du diagnostic en est déduit si tu continues dans les 30 jours.`,
           ],
         },
         "Si tu as rendu tes quatre preuves, tu peux refaire une promo suivante sans payer.",

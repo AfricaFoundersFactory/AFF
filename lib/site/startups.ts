@@ -40,8 +40,9 @@ export const STARTUP_OFFERS: Record<OfferKey, { name: string; priceXof: number; 
     pitch: "Pour arriver devant un investisseur avec un dossier qui tient.",
     items: [
       "Tout le diagnostic, refait à la fin pour mesurer le chemin",
-      "Huit séances individuelles avec Marouane, une par semaine",
-      "Une séance avec un expert juridique, une avec un expert finance",
+      "Huit séances individuelles, une par semaine, avec Marouane et d'autres coachs",
+      "Des coachs en finance internationale, en stratégie et en gestion des risques",
+      "Une séance en plus avec un expert juridique",
       "Ta data room rangée et relue, document par document",
       "Un entraînement aux questions difficiles, jusqu'à ce que tu tiennes",
       "Ton plan des 90 jours, avec la liste des personnes à contacter",
@@ -82,7 +83,7 @@ export const STEPS: { when: string; name: string; text: string; result: string }
   {
     when: "Semaines 3 et 4",
     name: "Les chiffres",
-    text: "Ce que rapporte un client, tes mois de trésorerie, ton besoin. L'expert finance cherche les trous avant les autres.",
+    text: "Ce que rapporte un client, tes mois de trésorerie, ton besoin. Le coach en finance internationale cherche les trous avant les autres.",
     result: "Des prévisions sur trois ans que tu sais défendre",
   },
   {
@@ -111,11 +112,14 @@ export const SAMPLE_REPORT = {
   ],
 };
 
+/** Coaches first, then the specialists called in when a subject needs them. Same order as EXPERT_DRAWINGS. */
 export const EXPERTS = [
-  { name: "Juridique", what: "Statuts, pacte entre associés, contrats", tint: "#F2B7C8" },
-  { name: "Finance", what: "Prévisions, trésorerie, valorisation", tint: "#BDE9CE" },
-  { name: "Cybersécurité", what: "Accès, sauvegardes, données des clients", tint: "#FBC95B" },
-  { name: "ISO et qualité", what: "Certifications demandées par les grands comptes", tint: "#7FC99E" },
+  { name: "Finance internationale", what: "Prévisions, valorisation, investisseurs à l'étranger", tint: "#BDE9CE" },
+  { name: "Stratégie", what: "Choix du marché, partenaires, ordre des priorités", tint: "#F2B7C8" },
+  { name: "Gestion des risques", what: "Ce qui peut casser, et ton plan si ça casse", tint: "#FBC95B" },
+  { name: "Juridique", what: "Statuts, pacte entre associés, contrats", tint: "#7FC99E" },
+  { name: "Cybersécurité", what: "Accès, sauvegardes, données des clients", tint: "#BDE9CE" },
+  { name: "ISO et qualité", what: "Certifications demandées par les grands comptes", tint: "#F2B7C8" },
 ];
 
 export const REFUSALS = [
@@ -136,7 +140,7 @@ export const STARTUP_QUESTIONS: Question[] = [
   },
   {
     q: "Qui verra mon dossier ?",
-    a: "Marouane, et les experts que tu acceptes. Chacun signe un engagement de confidentialité.",
+    a: "Marouane, et les coachs et experts que tu acceptes. Chacun signe un engagement de confidentialité.",
   },
   {
     q: "Il faut être une startup technologique ?",
