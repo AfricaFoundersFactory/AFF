@@ -273,7 +273,7 @@ export const newsletterSubscription = pgTable(
  * pitch applications) so inquiries are never lost even when Resend is not
  * yet configured in the environment.
  */
-export const publicSubmissionKindEnum = ["contact", "community", "pitch"] as const;
+export const publicSubmissionKindEnum = ["contact", "community", "pitch", "startup"] as const;
 export type PublicSubmissionKind = (typeof publicSubmissionKindEnum)[number];
 
 export const publicSubmission = pgTable("public_submission", {

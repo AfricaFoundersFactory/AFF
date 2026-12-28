@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
       home("/:locale(fr|en)/mentor/:path*", "/fr#prix"),
       // Long pages exist in French only.
       home(
-        "/en/:page(guides|marouane-jebbar|accompagnement-startup-cote-d-ivoire|privacy|terms|cookies)/:path*",
+        "/en/:page(guides|marouane-jebbar|accompagnement-startup-cote-d-ivoire|startups|privacy|terms|cookies)/:path*",
         "/fr/:page/:path*",
       ),
       home(

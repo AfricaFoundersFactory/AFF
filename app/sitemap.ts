@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { GUIDES, guidePath } from "@/lib/site/guides";
 import { LEGAL_PAGES, LEGAL_UPDATED, legalPath } from "@/lib/site/legal";
 import { FOUNDER, PHOTOS } from "@/lib/site/marouane";
+import { STARTUPS, STARTUPS_PATH } from "@/lib/site/startups";
 import { PROGRAMMES } from "@/lib/site/programmes";
 import { HOME_UPDATED, SITE_URL } from "@/lib/site/structured-data";
 import { SPRINT_PAGE_PATH } from "@/lib/sprint/config";
@@ -19,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: `/fr/${PROGRAMMES.slug}`, updated: PROGRAMMES.updated },
     { path: "/fr/guides", updated: GUIDES.map((guide) => guide.updated).sort().at(-1)! },
     ...GUIDES.map((guide) => ({ path: guidePath(guide), updated: guide.updated })),
+    { path: STARTUPS_PATH, updated: STARTUPS.updated },
     ...LEGAL_PAGES.map((page) => ({ path: legalPath(page), updated: LEGAL_UPDATED })),
   ];
 

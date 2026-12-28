@@ -3020,6 +3020,8 @@
     "programmes": "Choisir son accompagnement",
     "information": "Informations",
     "contact": "Nous écrire",
-    "operator": "Africa Founders Factory est un produit de {company}"
+    "operator": "Africa Founders Factory est un produit de {company}",
+    "startups": "Startups",
+    "startupProgramme": "Programme Startup"
   }
 }

@@ -2,6 +2,7 @@ import { SPRINT_COHORT } from "@/lib/sprint/config";
 import { COMPANY } from "./company";
 import { CREDENTIALS, FOUNDER, ROLES } from "./marouane";
 import { LEGAL_UPDATED, type LegalPage } from "./legal";
+import { STARTUP_OFFERS, STARTUP_QUESTIONS, STARTUPS, STARTUPS_PATH } from "./startups";
 import { plain } from "./typography";
 import type { Article, Question } from "./types";
 
@@ -268,6 +269,36 @@ export function legalGraph(page: LegalPage, path: string, steps: { name: string;
     ...(page.slug === "cookies" ? [] : [company()]),
     organisation(),
     website(),
+    breadcrumb(steps),
+  ]);
+}
+
+/** /fr/startups: one service, two prices, both printed on the page. */
+export function startupsGraph(steps: { name: string; path: string }[]) {
+  const url = `${SITE_URL}${STARTUPS_PATH}`;
+  return graph([
+    {
+      "@type": "Service",
+      "@id": `${url}#programme`,
+      name: "Programme Startup AFF",
+      serviceType: "Coaching de startup et préparation à la levée de fonds",
+      description: STARTUPS.description,
+      url,
+      provider: { "@id": ORGANISATION_ID },
+      areaServed: COUNTRIES.map((name) => ({ "@type": "Country", name })),
+      audience: { "@type": "BusinessAudience", name: "Startups qui ont déjà des clients" },
+      offers: Object.values(STARTUP_OFFERS).map((offer) => ({
+        "@type": "Offer",
+        name: offer.name,
+        description: offer.pitch,
+        price: offer.priceXof,
+        priceCurrency: "XOF",
+        url,
+      })),
+    },
+    organisation(),
+    website(),
+    faqPage(url, STARTUP_QUESTIONS),
     breadcrumb(steps),
   ]);
 }

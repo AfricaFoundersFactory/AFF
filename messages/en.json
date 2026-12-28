@@ -3020,6 +3020,8 @@
     "programmes": "Compare programmes (in French)",
     "information": "Information",
     "contact": "Write to us",
-    "operator": "Africa Founders Factory is a product of {company}"
+    "operator": "Africa Founders Factory is a product of {company}",
+    "startups": "Startups",
+    "startupProgramme": "Startup programme"
   }
 }

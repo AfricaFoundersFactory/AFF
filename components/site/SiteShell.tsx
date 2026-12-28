@@ -28,6 +28,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
               {t(id)}
             </a>
           ))}
+          <Link prefetch={false} href="/fr/startups">{t("startups")}</Link>
         </nav>
         <a className="cta" href={`${SPRINT_PAGE_PATH}#inscription`}>
           {t("score")}
@@ -45,6 +46,7 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
         </nav>
         <nav aria-label={t("learn")}>
           <b>{t("learn")}</b>
+          <Link prefetch={false} href="/fr/startups">{t("startupProgramme")}</Link>
           <Link prefetch={false} href="/fr/guides">{t("guides")}</Link>
           <Link prefetch={false} href="/fr/accompagnement-startup-cote-d-ivoire">{t("programmes")}</Link>
           <Link prefetch={false} href="/fr/marouane-jebbar">Marouane Jebbar</Link>

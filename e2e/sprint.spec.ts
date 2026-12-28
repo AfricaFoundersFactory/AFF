@@ -146,3 +146,27 @@ test("the long pages are readable by visitors and by search engines", async ({ p
   await expect(page).toHaveURL(/\/fr\/guides$/);
   expect((await page.goto("/fr/guides/nimporte"))?.status()).toBe(404);
 });
+
+test("a founder plays the investor questions and sends a request for a startup", async ({ page }) => {
+  await page.goto("/fr/startups");
+  for (const yes of [true, true, true, false, false, true]) {
+    await page.locator(".jeu .choix button").nth(yes ? 0 : 1).click();
+  }
+  await expect(page.locator(".reponse")).toContainText("4 réponses sur 6");
+  await expect(page.locator(".reponse")).toContainText("la propriété de ta marque");
+
+  await page.locator(".programme .cta").click();
+  await expect(page.locator('.offres input[value="programme"]')).toBeChecked();
+  const send = page.getByRole("button", { name: "Envoyer ma demande" });
+  await send.click();
+  await expect(page.locator("#aide-name")).toBeVisible();
+  await expect(page.locator("#d-name")).toBeFocused();
+
+  await page.locator("#d-name").fill("Awa Koné");
+  await page.locator("#d-email").fill(`awa.${Date.now()}@example.com`);
+  await page.locator("#d-startup").fill("Des chambres froides solaires pour les marchés");
+  await page.getByLabel("10 à 100 clients").check();
+  await send.click();
+  await expect(page.getByRole("heading", { name: "Ta demande est bien arrivée" })).toBeVisible();
+  await noOverflow(page);
+});

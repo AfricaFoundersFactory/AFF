@@ -112,3 +112,7 @@ export async function sendSprintQuote(to: string, args: sprintTemplates.SprintQu
 export async function sendSprintPlaceConfirmed(to: string, args: sprintTemplates.SprintPlaceConfirmedArgs) {
   return dispatch(to, sprintTemplates.sprintPlaceConfirmedTemplate(args), getPublicContactEmail());
 }
+
+export async function sendStartupRequestReceived(to: string, args: sprintTemplates.StartupRequestArgs) {
+  return dispatch(to, sprintTemplates.startupRequestTemplate(args), getPublicContactEmail());
+}

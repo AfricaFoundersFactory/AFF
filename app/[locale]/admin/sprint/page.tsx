@@ -12,6 +12,7 @@ import { isEmailConfigured } from "@/lib/email/gateway";
 import { getAdminNotificationEmail } from "@/lib/email/send";
 import { getConfiguredWhatsAppNumber } from "@/lib/mentor/whatsapp";
 import { SPRINT_COHORT, SPRINT_PAYMENT_METHODS, formatDeadline, formatXof } from "@/lib/sprint/config";
+import { listPublicSubmissions, type PublicSubmissionRecord } from "@/lib/services/public-submissions";
 import { listRegistrations } from "@/lib/sprint/service";
 import type { SprintRegistration } from "@/lib/sprint/store";
 
@@ -45,6 +46,7 @@ export default async function AdminSprintPage({
 
   const rows = await listRegistrations().catch(() => null);
   if (!rows) return <Unreadable />;
+  const requests = await listPublicSubmissions("startup").catch(() => []);
   const { fait } = await searchParams;
   const done = rows.find((r) => r.id === fait);
   const now = new Date();
@@ -99,7 +101,46 @@ export default async function AdminSprintPage({
       <Section title="Paiements à vérifier" empty="Aucun paiement attendu." rows={awaiting} now={now} />
       <Section title="Places confirmées" empty="Aucune place confirmée pour le moment." rows={paid} now={now} />
       <Section title="Inscriptions non terminées" empty="Aucune inscription en cours." rows={others} now={now} />
+      <Requests rows={requests} />
     </div>
+  );
+}
+
+/** Requests sent from /fr/startups. The owner answers by e-mail. */
+function Requests({ rows }: { rows: PublicSubmissionRecord[] }) {
+  return (
+    <section className="mb-10">
+      <h2 className="mb-3 font-heading text-lg font-semibold text-aff-text">Demandes startups ({rows.length})</h2>
+      {rows.length === 0 ? (
+        <Card className="text-sm text-aff-muted">Aucune demande pour le moment.</Card>
+      ) : (
+        <div className="space-y-3">
+          {rows.map((row) => (
+            <Card key={row.id} padding="sm">
+              <dl className="grid gap-x-6 gap-y-1 text-sm text-aff-text sm:grid-cols-[8rem_1fr]">
+                {Object.entries(row.payload).map(([label, value]) =>
+                  value ? (
+                    <div key={label} className="contents">
+                      <dt className="text-aff-muted">{label}</dt>
+                      <dd className="break-words font-medium">{String(value)}</dd>
+                    </div>
+                  ) : null,
+                )}
+              </dl>
+              <p className="mt-3 text-sm text-aff-muted">
+                Reçue le {new Date(row.createdAt).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" })} GMT.
+                {row.emailDelivered ? "" : " La notification par e-mail n'est pas partie."}
+              </p>
+              {row.email ? (
+                <a className="mt-2 inline-block text-sm text-aff-accent underline underline-offset-4" href={`mailto:${row.email}`}>
+                  Répondre par e-mail
+                </a>
+              ) : null}
+            </Card>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

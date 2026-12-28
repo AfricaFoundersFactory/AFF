@@ -156,3 +156,26 @@ export function sprintPlaceConfirmedTemplate(args: SprintPlaceConfirmedArgs): Re
     ),
   };
 }
+
+export type StartupRequestArgs = { name: string; offerName: string };
+
+/** Acknowledgement of a request sent from /fr/startups. */
+export function startupRequestTemplate({ name, offerName }: StartupRequestArgs): Rendered {
+  const next = [
+    "Marouane lit ta demande lui-même.",
+    "Il te répond par e-mail, avec ses questions ou une proposition de date.",
+    "Si le programme te convient, tu reçois un devis. Tu ne paies rien avant.",
+  ];
+  const secret = "Ce que tu nous as écrit reste confidentiel.";
+  return {
+    subject: "Ta demande est bien arrivée",
+    ...layout(
+      `${offerName} : la suite.`,
+      heading("Ta demande est bien arrivée") +
+        paragraph(`Bonjour ${escapeHtml(name)}, nous avons reçu ta demande pour le <strong>${escapeHtml(offerName)}</strong>.`) +
+        `<ul style="margin:0 0 18px;padding-left:20px">${next.map((s) => `<li style="margin:0 0 6px">${escapeHtml(s)}</li>`).join("")}</ul>` +
+        paragraph(secret),
+      `Bonjour ${name},\n\nNous avons reçu ta demande pour le ${offerName}.\n\n${next.map((s) => `- ${s}`).join("\n")}\n\n${secret}`,
+    ),
+  };
+}

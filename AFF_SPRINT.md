@@ -52,6 +52,10 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
   ligne doit rester vraie : un nouveau champ, cookie, prestataire ou une nouvelle durée s'y ajoute avant la mise en ligne.
 - ISO : le propriétaire a confirmé le 27 décembre 2026 avoir ses certificats ISO/IEC 27001 et 42001 à son nom. La société,
   elle, met en place ISO/IEC 27001 depuis février 2026 : ne pas écrire qu'elle est certifiée.
+- Page startups `/fr/startups` (28 décembre 2026) : à part, pour ne pas charger l'accueil, qui n'a qu'un lien au menu, un au
+  pied de page et une phrase sous les prix. Textes et prix dans `lib/site/startups.ts`. Elle ne vend que ce qui existe :
+  l'espace startup en ligne (liens suivis, voix, accès d'équipe) s'y ajoute quand il est codé. Les demandes arrivent par
+  e-mail et dans `/admin/sprint`.
 - Pas de numéro de téléphone sur le site pour le moment (27 décembre 2026).
 - Coolify lit ce dépôt en accès public : le passer en privé sans changer la source Git arrête les déploiements.
 - Présentation du coach (27 décembre 2026) : ne plus jamais parler du « 1er drone made in Côte d'Ivoire ». On met en
@@ -90,6 +94,7 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
 | Page du propriétaire | `app/[locale]/admin/sprint/`, `lib/actions/sprint-admin.ts` |
 | Connexion, pages légales, 404, guides dans le même design | `components/site/` |
 | Guides, page du coach, comparaison des programmes (textes) | `lib/site/` |
+| Page startups, son formulaire et son API | `lib/site/startups.ts`, `lib/startups/request.ts`, `app/api/startups/` |
 | Société, données personnelles, conditions, cookies | `lib/site/company.ts`, `lib/site/legal.ts` |
 | Données lues par les moteurs et les assistants IA | `lib/site/structured-data.ts`, `app/sitemap.ts`, `app/robots.ts`, `app/llms.txt/` |
 | Anciennes adresses | `redirects` dans `next.config.ts` |

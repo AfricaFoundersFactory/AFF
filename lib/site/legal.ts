@@ -1,5 +1,6 @@
 import { EMAIL_CODE, formatXof, SPRINT_COHORT, VOUCHER_TTL_HOURS } from "@/lib/sprint/config";
 import { COMPANY, COMPANY_ADDRESS, legalPhone } from "./company";
+import { STARTUP_OFFERS } from "./startups";
 import type { Block, Section, Source } from "./types";
 
 /**
@@ -10,7 +11,7 @@ import type { Block, Section, Source } from "./types";
  * a provider or a retention period changes, change this file and LEGAL_UPDATED.
  * Article numbers come from the text of loi n° 2013-450.
  */
-export const LEGAL_UPDATED = "2026-12-27";
+export const LEGAL_UPDATED = "2026-12-28";
 
 export type LegalPage = {
   slug: "privacy" | "terms" | "cookies";
@@ -28,7 +29,8 @@ export type LegalPage = {
 export const legalPath = (page: Pick<LegalPage, "slug">) => `/fr/${page.slug}`;
 
 const CONTACT = "[contact@africafoundersfactory.com](mailto:contact@africafoundersfactory.com)";
-const PRICE = formatXof(SPRINT_COHORT.priceXof).replaceAll("\u00a0", " ");
+const price = (xof: number) => formatXof(xof).replaceAll("\u00a0", " ");
+const PRICE = price(SPRINT_COHORT.priceXof);
 
 /** Identity of the company: same block on the data page and in the terms. */
 function identity(): Block {
@@ -89,6 +91,11 @@ export const PRIVACY: LegalPage = {
                 "**Paiement** : moyen choisi, code de paiement, montant, capture du dépôt",
                 "Confirmer ta place et tenir notre comptabilité",
                 "10 ans, comme toute pièce comptable",
+              ],
+              [
+                "**Demande startup** : nom, e-mail, ta startup en une phrase, nombre de clients, WhatsApp si tu le donnes",
+                "Te répondre et préparer un devis",
+                "24 mois après notre dernier échange",
               ],
               ["**Messages** : e-mails et WhatsApp", "Te répondre", "24 mois après notre dernier échange"],
               [
@@ -264,6 +271,8 @@ export const TERMS: LegalPage = {
             "**L'AFF Score** : un questionnaire gratuit de sept questions.",
             `**Le Sprint AFF** : un coaching en groupe de ${SPRINT_COHORT.places} participants au maximum, sur quatre semaines, avec ${SPRINT_COHORT.sessions} séances en direct sur Google Meet. Prix : ${PRICE} par participant.`,
             "**La séance individuelle** : une heure en direct, sur demande. Prix : 20 000 F CFA.",
+            `**Le diagnostic investisseur** : un rapport sur ta startup et une heure en direct. Prix : ${price(STARTUP_OFFERS.diagnostic.priceXof)}.`,
+            `**Le programme Startup** : huit semaines de coaching individuel. Prix : ${price(STARTUP_OFFERS.programme.priceXof)}. Le prix du diagnostic en est déduit si tu continues dans les 30 jours.`,
           ],
         },
         "Si tu as rendu tes quatre preuves, tu peux refaire une promo suivante sans payer.",
@@ -283,6 +292,7 @@ export const TERMS: LegalPage = {
           ],
         },
         `Envoyer le code ne réserve pas encore ta place : seul le paiement reçu la confirme, dans la limite de ${SPRINT_COHORT.places} places par promo. Une séance individuelle est confirmée par écrit, une fois la date fixée et le paiement reçu.`,
+        "Pour ta startup, tu envoies une demande depuis la page [Startups](/fr/startups). Marouane te répond, puis tu reçois un devis avec le contenu et les dates. Rien n'est dû avant ton accord.",
       ],
     },
     {

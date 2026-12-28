@@ -4,14 +4,17 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { GET as llms } from "@/app/llms.txt/route";
 import { sprintEmailCodeTemplate, sprintQuoteTemplate } from "@/lib/email/sprint-templates";
-import { SPRINT_COHORT, VOUCHER_TTL_HOURS } from "@/lib/sprint/config";
+import { formatXof, SPRINT_COHORT, VOUCHER_TTL_HOURS } from "@/lib/sprint/config";
+import { foundersShare } from "@/components/site/Dilution";
+import { parseStartupRequest } from "@/lib/startups/request";
 import { COMPANY, COMPANY_ADDRESS } from "./company";
+import { STARTUP_OFFERS, STARTUP_QUESTIONS, STARTUPS, STARTUPS_PATH, STEPS } from "./startups";
 import { GUIDES, guidePath } from "./guides";
 import { readQuestions, readStructuredData, stampVersion } from "./home-html";
 import { COOKIES, LEGAL_PAGES, legalPath, PRIVACY, TERMS, type LegalPage } from "./legal";
 import { FIGURES, FOUNDER, FOUNDER_QUESTIONS, PARTNERS, PATH, PHOTOS, PRESS, ROLES } from "./marouane";
 import { PROGRAMMES } from "./programmes";
-import { articleGraph, founderGraph, homeGraph, legalGraph, SITE_URL, toScript } from "./structured-data";
+import { articleGraph, founderGraph, homeGraph, legalGraph, SITE_URL, startupsGraph, toScript } from "./structured-data";
 import type { Article, Block } from "./types";
 import { plain, typo } from "./typography";
 
@@ -88,7 +91,7 @@ describe("home page for search engines", () => {
 
 describe("long pages", () => {
   it("have titles and descriptions that fit in a search result, all different", () => {
-    const pages = [...articles, FOUNDER, ...LEGAL_PAGES];
+    const pages = [...articles, FOUNDER, STARTUPS, ...LEGAL_PAGES];
     for (const page of pages) {
       expect(`${page.seoTitle} | AFF`.length, page.slug).toBeLessThanOrEqual(65);
       expect(page.description.length, page.slug).toBeLessThanOrEqual(155);
@@ -134,6 +137,51 @@ describe("long pages", () => {
     for (const file of [...PHOTOS.map((photo) => photo.file), ...ROLES.map((role) => role.logo.file), ...PARTNERS.flatMap((partner) => partner.logos?.map((logo) => logo.file) ?? []), "logo-512.png", "icone-180.png", "partage.jpg"]) {
       expect(existsSync(join(process.cwd(), "public/sprint/img", file)), file).toBe(true);
     }
+  });
+});
+
+describe("startup page", () => {
+  it("is linked from the home page, without its prices there", () => {
+    expect(home).toContain('<a href="/fr/startups">Startups</a>');
+    expect(home).not.toMatch(/(?<!\d)(600|75)\D000/);
+    expect(published).toContain(STARTUPS_PATH);
+  });
+
+  it("shows the same prices in the terms", () => {
+    const terms = legalText(TERMS);
+    for (const { priceXof } of Object.values(STARTUP_OFFERS)) {
+      expect(terms).toContain(formatXof(priceXof).replace(/\s/g, " "));
+    }
+  });
+
+  it("does not sell tools that are not coded yet", () => {
+    const text = JSON.stringify([STARTUPS, STARTUP_OFFERS, STEPS, STARTUP_QUESTIONS]);
+    expect(text).not.toMatch(/iDjor|lien suivi|espace startup|accès pour ton équipe/i);
+  });
+
+  it("computes what the founders keep", () => {
+    expect(foundersShare(60, 300)).toBe(83);
+    expect(foundersShare(100, 100)).toBe(50);
+  });
+});
+
+describe("startup request", () => {
+  const good = { offer: "programme", name: "Awa Koné", email: " Awa@Example.com ", startup: "Des chambres froides solaires", customers: "some", whatsapp: "" };
+
+  it("accepts a complete request and cleans it", () => {
+    expect(parseStartupRequest(good)).toEqual({
+      ok: true,
+      request: { offer: "programme", name: "Awa Koné", email: "awa@example.com", whatsapp: null, startup: "Des chambres froides solaires", customers: "some" },
+    });
+  });
+
+  it("names every field to correct", () => {
+    expect(parseStartupRequest({ whatsapp: "abc" })).toEqual({ ok: false, fields: ["name", "email", "whatsapp", "startup", "customers"] });
+    expect(parseStartupRequest({ ...good, name: "https://spam.example" })).toEqual({ ok: false, fields: ["name"] });
+  });
+
+  it("falls back to the diagnostic when the offer is unknown", () => {
+    expect(parseStartupRequest({ ...good, offer: "toString" })).toMatchObject({ request: { offer: "diagnostic" } });
   });
 });
 
@@ -221,6 +269,7 @@ describe("structured data", () => {
       founderGraph(FOUNDER_QUESTIONS, []),
       ...articles.map((article) => articleGraph(article, `/fr/${article.slug}`, [])),
       ...LEGAL_PAGES.map((page) => legalGraph(page, legalPath(page), [])),
+      startupsGraph([]),
     ];
     for (const graph of graphs) {
       const text = JSON.stringify(graph);
