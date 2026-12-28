@@ -20,6 +20,8 @@ export async function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="site">
+      {/* Audience measurement, only after the visitor accepts. See lib/site/measure.ts. */}
+      <script async src="/mesure.js" />
       <header className="barre">
         <Logo href={SPRINT_PAGE_PATH} />
         <nav aria-label={t("sections")}>

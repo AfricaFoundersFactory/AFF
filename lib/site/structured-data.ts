@@ -19,7 +19,7 @@ export const HOME_URL = `${SITE_URL}/fr`;
 export const CONTACT_EMAIL = "contact@africafoundersfactory.com";
 
 /** Day the text of these pages last changed. Update by hand with the text, never at build time. */
-export const HOME_UPDATED = "2026-12-27";
+export const HOME_UPDATED = "2026-12-28";
 
 type Node = Record<string, unknown>;
 

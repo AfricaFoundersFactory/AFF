@@ -10,7 +10,8 @@ import { parseStartupRequest } from "@/lib/startups/request";
 import { COMPANY, COMPANY_ADDRESS } from "./company";
 import { EXPERT_DRAWINGS } from "@/components/site/startup-drawings";
 import { EXPERTS, STARTUP_OFFERS, STARTUP_QUESTIONS, STARTUPS, STARTUPS_PATH, STEPS } from "./startups";
-import { GUIDES, guidePath } from "./guides";
+import { GUIDES, guidePath, SPRINT_GUIDES, STARTUP_GUIDES } from "./guides";
+import { MEASURE_KEY, measurementId, measureScript } from "./measure";
 import { readQuestions, readStructuredData, stampVersion } from "./home-html";
 import { COOKIES, LEGAL_PAGES, legalPath, PRIVACY, TERMS, type LegalPage } from "./legal";
 import { FIGURES, FOUNDER, FOUNDER_QUESTIONS, PARTNERS, PATH, PHOTOS, PRESS, ROLES } from "./marouane";
@@ -57,7 +58,7 @@ describe("home page for search engines", () => {
 
   it("can be read without JavaScript: press articles, questions and links to the long pages are in the HTML", () => {
     for (const { url } of PRESS) expect(home, url).toContain(`href="${url}"`);
-    for (const path of ["/fr/guides", `/fr/${FOUNDER.slug}`, `/fr/${PROGRAMMES.slug}`, ...GUIDES.map(guidePath)]) {
+    for (const path of ["/fr/guides", `/fr/${FOUNDER.slug}`, `/fr/${PROGRAMMES.slug}`, ...SPRINT_GUIDES.map(guidePath)]) {
       expect(home, path).toContain(`href="${path}"`);
       expect(published, path).toContain(path);
     }
@@ -264,6 +265,44 @@ describe("personal data, terms and cookies", () => {
   it("never carry the tax number of the company: this repository is public", () => {
     for (const file of ["lib/site/company.ts", "lib/site/legal.ts", "public/sprint/index.html", "messages/fr.json", "messages/en.json"]) {
       expect(readFileSync(join(process.cwd(), file), "utf8"), file).not.toMatch(/\b\d{2}-\d{7}\b/);
+    }
+  });
+});
+
+describe("audience measurement", () => {
+  it("stays off without a valid identifier", () => {
+    for (const value of [undefined, "", "UA-1234-1", "G-", 'G-A";alert(1)//']) expect(measurementId(value ?? "")).toBeNull();
+    expect(measurementId(" g-ab12cd34ef ")).toBe("G-AB12CD34EF");
+    expect(measureScript(null)).not.toContain("google");
+  });
+
+  it("is a valid script, listed on the cookies page, present on every public page", () => {
+    expect(() => new Function(measureScript("G-AB12CD34EF"))).not.toThrow();
+    const cookies = legalText(COOKIES);
+    for (const name of [MEASURE_KEY, "_ga", "13 mois"]) expect(cookies).toContain(name);
+    expect(legalText(PRIVACY)).toContain("Google Analytics");
+    expect(home).toContain('src="/mesure.js"');
+    expect(readFileSync(join(process.cwd(), "components/site/SiteShell.tsx"), "utf8")).toContain('src="/mesure.js"');
+  });
+});
+
+describe("startup guides", () => {
+  it("are linked from the startup page only, and give their sources", () => {
+    for (const guide of STARTUP_GUIDES) {
+      expect(guide.week).toBeUndefined();
+      expect(home).not.toContain(guidePath(guide));
+      expect(guide.sources?.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("keep the arithmetic of the dilution example right", () => {
+    const table = STARTUP_GUIDES.flatMap((guide) => guide.sections.flatMap((section) => section.blocks))
+      .flatMap((block) => (typeof block === "object" && "table" in block ? [block.table] : []))
+      .find((item) => item.example)!;
+    for (const [before, after, investor, founders] of table.rows.map((row) => row.map((cell) => Number(cell.replace(/\D/g, ""))))) {
+      expect(before + 60).toBe(after);
+      expect((60 / after) * 100).toBe(investor);
+      expect(investor + founders).toBe(100);
     }
   });
 });

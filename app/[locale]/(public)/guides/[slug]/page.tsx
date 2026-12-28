@@ -5,7 +5,7 @@ import { ArticlePage, Drawing } from "@/components/site/Article";
 import { JsonLd } from "@/components/site/JsonLd";
 import type { Locale } from "@/i18n/routing";
 import { GUIDES, guidePath } from "@/lib/site/guides";
-import { pageMetadata } from "@/lib/site/metadata";
+import { pageMetadata, STARTUP_IMAGE } from "@/lib/site/metadata";
 import { articleGraph } from "@/lib/site/structured-data";
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -17,7 +17,7 @@ export const generateStaticParams = () => GUIDES.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const guide = find((await params).slug);
   if (!guide) return {};
-  return pageMetadata({ ...guide, title: guide.seoTitle, path: guidePath(guide) });
+  return pageMetadata({ ...guide, title: guide.seoTitle, path: guidePath(guide), ...(guide.week ? {} : { image: STARTUP_IMAGE }) });
 }
 
 export default async function GuidePage({ params }: Params) {
@@ -36,8 +36,13 @@ export default async function GuidePage({ params }: Params) {
       <ArticlePage
         article={guide}
         steps={steps}
-        drawing={<Drawing week={guide.week} />}
-        next={`Ce guide correspond à la semaine ${guide.week}. Dans le Sprint, tu fais ce travail sur ton propre projet, Marouane Jebbar relit ta preuve et neuf autres fondateurs avancent avec toi.`}
+        drawing={<Drawing scene={guide.scene} />}
+        startup={!guide.week}
+        next={
+          guide.week
+            ? `Ce guide correspond à la semaine ${guide.week}. Dans le Sprint, tu fais ce travail sur ton propre projet, Marouane Jebbar relit ta preuve et neuf autres fondateurs avancent avec toi.`
+            : "Marouane Jebbar lit ton dossier comme un investisseur : une note et une raison sur dix thèmes, ton deck relu slide par slide, puis une heure sur Google Meet pour décider quoi corriger d'abord."
+        }
       />
     </>
   );

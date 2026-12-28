@@ -3,6 +3,7 @@ import type { Guide } from "../types";
 export const premiersClients: Guide = {
   slug: "trouver-ses-premiers-clients",
   week: 3,
+  scene: 3,
   label: "Trouver tes premiers clients",
   heading: "Trouver tes premiers clients en contactant vingt personnes",
   seoTitle: "Trouver ses premiers clients en Côte d'Ivoire et ailleurs",

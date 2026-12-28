@@ -70,6 +70,7 @@ export function StartupForm() {
       if (result.ok) {
         setAcknowledged(Boolean(result.acknowledged));
         setState("sent");
+        window.affMesure?.evenement("generate_lead", { offre: offer });
         return;
       }
       if (result.fields?.length) show(result.fields);

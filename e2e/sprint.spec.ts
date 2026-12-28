@@ -170,3 +170,57 @@ test("a founder plays the investor questions and sends a request for a startup",
   await expect(page.getByRole("heading", { name: "Ta demande est bien arrivée" })).toBeVisible();
   await noOverflow(page);
 });
+
+// Needs AFF_GA_ID on the server, with any identifier in the right format.
+test("nothing goes to Google before the visitor accepts, and never a payment code", async ({ page }) => {
+  const google: string[] = [];
+  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
+    google.push(route.request().url());
+    return route.fulfill({ contentType: "text/javascript", body: "document.addEventListener('click',e=>{const a=e.target.closest('a');if(a)(window.vus=window.vus||[]).push(a.href)},true)" });
+  });
+  const script = await (await page.request.get("/mesure.js")).text();
+  test.skip(!script.includes("G-"), "AFF_GA_ID is not set on this server.");
+
+  await page.goto("/fr");
+  const banner = page.getByRole("region", { name: "Mesure des visites" });
+  // Short screens: the banner waits for the first scroll, so it never covers the main button.
+  await page.waitForFunction(() => "affMesure" in window);
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect(banner).toBeVisible();
+  await noOverflow(page);
+  await banner.getByRole("button", { name: "Refuser" }).click();
+  await expect(banner).toHaveCount(0);
+  await page.goto("/fr/guides");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(banner).toHaveCount(0);
+  expect(google).toEqual([]);
+
+  // The choice can be changed on the cookies page.
+  await page.goto("/fr/cookies");
+  await expect(page.getByText("Tu as refusé la mesure des visites.")).toBeVisible();
+  await page.getByRole("button", { name: "Accepter" }).click();
+  await expect(page.getByText("Tu as accepté la mesure des visites.")).toBeVisible();
+  await expect.poll(() => google.length).toBe(1);
+
+  // A WhatsApp link opens, but the listener of Google never sees its address.
+  await page.evaluate(() =>
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      '<a id="essai" href="https://wa.me/1?text=AFF-01-SECRET" target="_blank">x</a><a id="autre" href="#mesure">y</a>',
+    ),
+  );
+  await page.context().route(/wa\.me/, (route) => route.fulfill({ body: "WhatsApp" }));
+  await page.locator("#autre").click();
+  const [opened] = await Promise.all([page.waitForEvent("popup"), page.locator("#essai").click()]);
+  await opened.close();
+  const seen = await page.evaluate(() => {
+    return { links: (window as unknown as { vus?: string[] }).vus ?? [], layer: JSON.stringify((window as unknown as { dataLayer: unknown[] }).dataLayer) };
+  });
+  expect(seen.links.some((href) => href.includes("#mesure"))).toBe(true);
+  expect(JSON.stringify(seen)).not.toContain("SECRET");
+  expect(seen.layer).toContain("whatsapp_ouvert");
+
+  await page.goto("/fr/sign-in");
+  await expect(page.locator("input[type=email]")).toBeVisible();
+  expect(google.length).toBe(1);
+});

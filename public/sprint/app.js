@@ -241,6 +241,8 @@ $$('.gens').forEach(s=>{const h=['#fff','#FBC95B','#F2B7C8','#fff','#8C1747','#F
 const invites=n=>$$('.gens').forEach(s=>$$('[data-inv]',s).forEach((g,i)=>g.classList.toggle('la',i<n)));
 const sauter=()=>calme||$$('.cote .gens [data-inv]').forEach((g,i)=>g.animate([{transform:'none'},{transform:'translateY(-4px)'},{transform:'none'}],{duration:900,delay:480+i*60,easing:'ease-out'}));
 
+// Mesure des visites (/mesure.js), si le visiteur a accepté. Jamais de nom, d'e-mail, de projet ni de code.
+const mesurer=(nom,details)=>window.affMesure?.evenement(nom,details);
 /* ---------- Atelier : score, coordonnées, code e-mail, paiement, code de paiement ---------- */
 const atelier=$('#atelier'),zone=$('#a-ecran'),ficheScore=$('#fiche-score'),lignesScore=$$('#fiche-score li');let ou=null,occupe=false,fete=false;
 accrocher([$('#a-pend')],'atelier');
@@ -326,7 +328,7 @@ zone.addEventListener('click',async ev=>{
   if(b.dataset.rep!=null){occupe=true;const i=+ou[1];etat.rep[i]=+b.dataset.rep;$$('.opt',zone).forEach(o=>o.classList.toggle('ok',o===b));garder();
     const[x,y]=centre($('.trou',b));pastilles(x,y,['#fff']);vibrer(12);if(!calme)b.animate([{transform:'translateY(4px) scale(.985)'},{transform:'none'}],{duration:240,easing:ressort});
     pousser(pendules.find(p=>p.zone==='atelier'),(Math.random()<.5?-1:1)*5);$$('#a-pas i')[i].className='ok';majFiche();invites(etat.rep.filter(r=>r!=null).length);await attendre(calme?120:430);occupe=false;if(!atelier.open)return;
-    if(i<QUESTIONS.length-1)aller('q'+(i+1));else{libelles();aller('score')}return}
+    if(i===0)mesurer('score_commence');if(i<QUESTIONS.length-1)aller('q'+(i+1));else{mesurer('score_termine');libelles();aller('score')}return}
   if(b.dataset.aller)return aller(b.dataset.aller,b.dataset.aller==='infos'&&ou==='code'?-1:1);
   if(b.dataset.vers){fermer();await attendre(30);$(b.dataset.vers).scrollIntoView({behavior:calme?'auto':'smooth',block:'start'});return}
   if(b.id==='b-copier'){const s=b.dataset.texte||$(b.dataset.cible).textContent;try{await navigator.clipboard.writeText(s);b.textContent='Copié'}catch{getSelection().selectAllChildren(b.dataset.cible?$(b.dataset.cible):$('#billet b'));b.textContent='Texte sélectionné, copie-le'}return}
@@ -354,14 +356,14 @@ zone.addEventListener('submit',async e=>{e.preventDefault();if(occupe)return;con
   if(f.id==='f-code'){
     const code=$('#i-code').value.replace(/\D/g,'');if(code.length!==6){$('#e-code').textContent='Il faut six chiffres.';return $('#i-code').focus()}
     const rendre=occuper(b,'Vérification');const d=await api('verify',{code});rendre();if(ou!=='code')return;
-    if(d.ok){vibrer(12);libelles();return aller(suite())}
+    if(d.ok){mesurer('email_verifie');vibrer(12);libelles();return aller(suite())}
     if(d.error==='no_registration'){dossier=null;await aller('infos',-1);return dire(d.error)}
     if(/^code_/.test(d.error)){$('#e-code').textContent=nb(ERREURS[d.error]);if(d.error!=='code_wrong')$('#i-code').value='';return $('#i-code').select()}dire(d.error)}
   if(f.id==='f-paie'){
     const m=$('[name=moyen]:checked',f)?.value;if(!m){$('#e-moyen').textContent='Choisis ton moyen de paiement.';return $('[name=moyen]',f).focus()}
     if(!$('#i-engage').checked){$('#e-engage').textContent='Coche cette case pour rejoindre la promo.';return $('#i-engage').focus()}
     const rendre=occuper(b,'Création de ton code');const d=await api('payment',{method:m,commitment:true});rendre();if(ou!=='paiement')return;
-    if(d.ok){vibrer([20,60,30]);libelles();return aller(suite())}
+    if(d.ok){mesurer('generate_lead',{offre:'sprint'});vibrer([20,60,30]);libelles();return aller(suite())}
     if(/closed|full/.test(d.error))return aller('complet');
     if(/no_registration|not_verified/.test(d.error)){dossier=null;await aller('infos',-1);return dire('no_registration')}dire(d.error)}
 });

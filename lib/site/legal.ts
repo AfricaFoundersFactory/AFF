@@ -118,6 +118,11 @@ export const PRIVACY: LegalPage = {
                 "Protéger ton compte",
                 "Aussi longtemps que ton compte",
               ],
+              [
+                "**Visites**, si tu acceptes : pages vues, provenance, ville approximative, type d'appareil",
+                "Savoir quelles pages servent",
+                "14 mois au maximum",
+              ],
             ],
           },
         },
@@ -133,7 +138,7 @@ export const PRIVACY: LegalPage = {
           list: [
             "**Ton inscription.** Tes données servent à préparer, puis à tenir le contrat que tu nous demandes (article 14).",
             "**La loi.** Elle nous impose de garder les pièces comptables et de sécuriser les données (article 41).",
-            "**Ton accord.** Ta photo, ton témoignage ou le nom de ton projet ne sont publiés qu'avec ton accord écrit. Tu peux le retirer quand tu veux.",
+            "**Ton accord.** Ta photo, ton témoignage ou le nom de ton projet ne sont publiés qu'avec ton accord écrit. La mesure des visites attend aussi ton oui. Tu peux retirer ton accord quand tu veux.",
           ],
         },
         "Tu ne reçois aucune publicité sans l'avoir acceptée avant (article 22). Et aucune machine ne décide à ta place : ton AFF Score est un repère, il ne ferme aucune porte (article 25).",
@@ -170,6 +175,7 @@ export const PRIVACY: LegalPage = {
               ["**Cloudflare** (Cloudflare, Inc.)", "Gère le nom de domaine et protège le site", "États-Unis"],
               ["**WhatsApp** (groupe Meta)", "Transporte nos messages, si tu choisis WhatsApp", "États-Unis"],
               ["**Google Meet** (Google LLC)", "Accueille les séances en direct", "États-Unis"],
+              ["**Google Analytics** (Google LLC)", "Compte les visites, seulement si tu acceptes", "États-Unis"],
               ["**Wave, Orange Money, Moov Money**", "Transporte ton paiement, selon ses propres règles", "Selon ton pays"],
             ],
           },
@@ -224,7 +230,7 @@ export const PRIVACY: LegalPage = {
       id: "cookies",
       title: "Cookies",
       blocks: [
-        "Aucun cookie publicitaire, et aucun outil qui suit ta navigation. La [page cookies](/fr/cookies) donne la liste complète, avec les durées.",
+        "Aucun cookie publicitaire. La mesure des visites ne démarre que si tu l'acceptes. La [page cookies](/fr/cookies) donne la liste complète, avec les durées, et te laisse changer d'avis.",
       ],
     },
     {
@@ -390,7 +396,7 @@ export const COOKIES: LegalPage = {
     "La liste exacte des cookies d'Africa Founders Factory : à quoi ils servent, combien de temps ils restent et comment les effacer. Aucun n'est publicitaire.",
   lead: "La liste exacte, avec les durées. Aucun ne sert à la publicité.",
   summary:
-    "Trois cookies au maximum, déposés seulement quand ils servent : pour ton inscription, ta connexion et ta langue. Aucun cookie publicitaire, aucune mesure d'audience. C'est pour cela que le site n'affiche pas de bandeau.",
+    "Trois cookies techniques, déposés seulement quand ils servent : pour ton inscription, ta connexion et ta langue. Deux cookies de mesure des visites, déposés seulement si tu acceptes. Aucun cookie publicitaire. Tu changes d'avis quand tu veux, en bas de cette page.",
   sections: [
     {
       id: "liste",
@@ -419,16 +425,42 @@ export const COOKIES: LegalPage = {
       ],
     },
     {
+      id: "mesure",
+      title: "La mesure des visites, avec ton accord",
+      blocks: [
+        "Nous voulons savoir quelles pages servent et d'où viennent les visiteurs. À ta première visite, un bandeau te demande si tu acceptes. Tant que tu n'as pas dit oui, rien n'est envoyé à Google.",
+        {
+          table: {
+            caption: "Cookies de Google Analytics, seulement si tu acceptes",
+            head: ["Nom", "À quoi il sert", "Durée"],
+            rows: [
+              ["_ga", "Distinguer un visiteur d'un autre, avec un numéro tiré au hasard", "13 mois"],
+              ["_ga_ suivi d'un code", "Relier les pages d'une même visite", "13 mois"],
+            ],
+          },
+        },
+        {
+          list: [
+            "**Ce que Google reçoit** : les pages vues, le site qui t'a amené, ton pays et ta ville approximatifs, ton type d'appareil, et le fait que tu as terminé ton score ou envoyé une demande.",
+            "**Ce que Google ne reçoit pas** : ton nom, ton e-mail, ton téléphone, le nom de ton projet, tes réponses, ton code de paiement. Les pages de connexion et les espaces en ligne ne sont pas mesurés.",
+            "**Pas de publicité** : les fonctions publicitaires de Google sont coupées.",
+          ],
+        },
+        "Si ton navigateur envoie le signal « Global Privacy Control », nous le lisons comme un refus et le bandeau ne s'affiche pas.",
+      ],
+    },
+    {
       id: "stockage",
       title: "Le stockage de ton navigateur",
       blocks: [
         {
           table: {
-            caption: "Deux informations gardées sur ton appareil",
+            caption: "Trois informations gardées sur ton appareil",
             head: ["Nom", "À quoi elle sert", "Durée"],
             rows: [
               ["aff-sprint-1", "Garder le nom de ton projet et tes sept réponses", "Jusqu'à ce que tu l'effaces"],
               ["aff-animations", "Retenir que tu as arrêté les animations", "Jusqu'à ce que tu l'effaces"],
+              ["aff-mesure", "Retenir ta réponse au bandeau, oui ou non", "6 mois, puis nous te redemandons"],
             ],
           },
         },
@@ -447,8 +479,7 @@ export const COOKIES: LegalPage = {
       id: "ailleurs",
       title: "Les autres sites",
       blocks: [
-        "Un lien vers WhatsApp, un article de presse ou une organisation t'emmène sur un autre site, avec ses propres règles. Rien de ces sites ne se charge sur nos pages avant ton clic.",
-        "Si nous ajoutons un jour une mesure d'audience, nous te demanderons ton accord avant.",
+        "Un lien vers WhatsApp, un article de presse ou une organisation t'emmène sur un autre site, avec ses propres règles. Rien de ces sites ne se charge sur nos pages avant ton clic. Google Analytics est la seule exception, et seulement si tu acceptes.",
       ],
     },
   ],

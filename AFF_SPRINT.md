@@ -52,6 +52,10 @@ Une capture d'écran ne prouve rien : on confirme seulement quand l'argent est s
   ligne doit rester vraie : un nouveau champ, cookie, prestataire ou une nouvelle durée s'y ajoute avant la mise en ligne.
 - ISO : le propriétaire a confirmé le 27 décembre 2026 avoir ses certificats ISO/IEC 27001 et 42001 à son nom. La société,
   elle, met en place ISO/IEC 27001 depuis février 2026 : ne pas écrire qu'elle est certifiée.
+- Mesure des visites (28 décembre 2026) : Google Analytics, seulement après l'accord du visiteur (`lib/site/measure.ts`, servi
+  à `/mesure.js`). Jamais de nom, d'e-mail, de projet ni de code : les clics WhatsApp et e-mail sont cachés à Google. Les pages
+  de compte et les espaces ne sont pas mesurés. Tout changement ici se reporte dans `/fr/cookies` et `/fr/privacy`.
+- Deux guides pour les startups, `lever-des-fonds` et `data-room-startup` : montants sourcés, à relire deux fois par an.
 - Page startups `/fr/startups` (28 décembre 2026) : à part, pour ne pas charger l'accueil, qui n'a qu'un lien au menu, un au
   pied de page et une phrase sous les prix. Textes et prix dans `lib/site/startups.ts`. Elle ne vend que ce qui existe :
   l'espace startup en ligne (liens suivis, voix, accès d'équipe) s'y ajoute quand il est codé. Les demandes arrivent par
@@ -119,6 +123,7 @@ et `feat/aff-r04-public-preprod` : ne pas les supprimer, elles servent de retour
 | `RESEND_API_KEY`, `RESEND_FROM_EMAIL` | sans elles, l'inscription s'arrête à l'étape e-mail et le dit |
 | `AFF_ADMIN_NOTIFICATION_EMAIL` | boîte qui reçoit les demandes de paiement |
 | `AFF_WHATSAPP_NUMBER` | numéro WhatsApp Business, chiffres seulement, indicatif compris, sans `00` |
+| `AFF_GA_ID` | facultatif : identifiant de mesure Google Analytics, `G-` suivi de lettres et de chiffres. Il est public. Vide : ni bandeau, ni mesure |
 | `AFF_LEGAL_PHONE` | facultatif, à laisser vide pour le moment : téléphone affiché dans les conditions et sur la page des données personnelles (loi n° 2013-546, article 5). Lu au build |
 
 3. `pnpm run db:migrate` applique `0002_sprint_registration` : une table en plus, rien de modifié.

@@ -3,6 +3,7 @@ import type { Guide } from "../types";
 export const validerIdee: Guide = {
   slug: "valider-idee-startup",
   week: 1,
+  scene: 1,
   label: "Valider ton idée",
   heading: "Valider ton idée avant de dépenser un franc",
   seoTitle: "Valider une idée de startup avec dix conversations",

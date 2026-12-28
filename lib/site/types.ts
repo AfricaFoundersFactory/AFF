@@ -45,8 +45,10 @@ export type Article = {
 };
 
 export type Guide = Article & {
-  /** Week of the Sprint the guide belongs to. */
-  week: 1 | 2 | 3 | 4;
+  /** Week of the Sprint the guide belongs to. None: written for startups that prepare a round. */
+  week?: 1 | 2 | 3 | 4;
+  /** Drawing of the card, in components/site/drawings.ts. */
+  scene: 1 | 2 | 3 | 4 | 5 | 6;
   /** Short label for cards and links. */
   label: string;
 };

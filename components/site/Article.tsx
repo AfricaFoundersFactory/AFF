@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SPRINT_COHORT, SPRINT_PAGE_PATH } from "@/lib/sprint/config";
-import { GUIDES, guidePath } from "@/lib/site/guides";
+import { GUIDES, guidePath, SPRINT_GUIDES, STARTUP_GUIDES } from "@/lib/site/guides";
+import { STARTUP_OFFERS, STARTUPS_PATH } from "@/lib/site/startups";
 import { typo } from "@/lib/site/typography";
 import type { Article, Block, Guide, Question, Section, Source, Table } from "@/lib/site/types";
 import { DRAWINGS } from "./drawings";
@@ -12,8 +13,8 @@ export type Step = { name: string; path: string };
 export const longDate = (iso: string) =>
   new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
-export function Drawing({ week }: { week: Guide["week"] }) {
-  return <svg className="dessin" viewBox="0 0 240 180" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DRAWINGS[week] }} />;
+export function Drawing({ scene }: { scene: Guide["scene"] }) {
+  return <svg className="dessin" viewBox="0 0 240 180" aria-hidden="true" dangerouslySetInnerHTML={{ __html: DRAWINGS[scene] }} />;
 }
 
 export function Trail({ steps }: { steps: Step[] }) {
@@ -133,27 +134,28 @@ export function Questions({ items, title = "Questions fréquentes" }: { items: Q
   );
 }
 
-/** Closing block of every long page: the Sprint, then the other guides. */
-export function Next({ text, except }: { text: string; except?: string }) {
-  const others = GUIDES.filter((guide) => guide.slug !== except);
+/** Closing block of every long page: the Sprint (or the startup diagnostic), then guides for the same reader. */
+export function Next({ text, except, startup }: { text: string; except?: string; startup?: boolean }) {
+  const others = (startup ? [...STARTUP_GUIDES, SPRINT_GUIDES[3]] : SPRINT_GUIDES).filter((guide) => guide.slug !== except);
+  const price = startup ? STARTUP_OFFERS.diagnostic.priceXof : SPRINT_COHORT.priceXof;
   return (
     <aside className="suite" aria-label="Pour aller plus loin">
       <div className="billet-sprint">
         <div>
-          <h2>Le Sprint AFF, avec un coach en face de toi</h2>
+          <h2>{startup ? "Ton dossier, relu avant l'investisseur" : "Le Sprint AFF, avec un coach en face de toi"}</h2>
           <p>
             <Rich text={text} />
           </p>
         </div>
         <div>
-          <b>{typo(`${SPRINT_COHORT.priceXof.toLocaleString("fr-FR").replace(/\s/g, " ")} F`)}</b>
-          <span>{typo(`${SPRINT_COHORT.name}, ${SPRINT_COHORT.dates}`)}</span>
-          <a className="cta" href={`${SPRINT_PAGE_PATH}#inscription`}>
-            Faire mon AFF Score
+          <b>{typo(`${price.toLocaleString("fr-FR").replace(/\s/g, " ")} F`)}</b>
+          <span>{startup ? STARTUP_OFFERS.diagnostic.name : typo(`${SPRINT_COHORT.name}, ${SPRINT_COHORT.dates}`)}</span>
+          <a className="cta" href={startup ? `${STARTUPS_PATH}#demande-diagnostic` : `${SPRINT_PAGE_PATH}#inscription`}>
+            {startup ? STARTUP_OFFERS.diagnostic.action : "Faire mon AFF Score"}
           </a>
         </div>
       </div>
-      <h2>{others.length < GUIDES.length ? "Les autres guides" : "Les guides gratuits"}</h2>
+      <h2>{GUIDES.some((guide) => guide.slug === except) ? "Les autres guides" : "Les guides gratuits"}</h2>
       <GuideCards guides={others} />
     </aside>
   );
@@ -165,9 +167,9 @@ export function GuideCards({ guides }: { guides: Guide[] }) {
       {guides.map((guide) => (
         <li key={guide.slug}>
           <a href={guidePath(guide)}>
-            <Drawing week={guide.week} />
+            <Drawing scene={guide.scene} />
             <span>
-              <small>Semaine {guide.week}</small>
+              <small>{guide.week ? `Semaine ${guide.week}` : "Pour une startup"}</small>
               <b>{guide.label}</b>
               {typo(guide.lead)}
             </span>
@@ -250,11 +252,14 @@ export function ArticlePage({
   steps,
   drawing,
   next,
+  startup,
 }: {
   article: Article;
   steps: Step[];
   drawing?: ReactNode;
   next: string;
+  /** Written for startups: the closing block offers the diagnostic instead of the Sprint. */
+  startup?: boolean;
 }) {
   return (
     <>
@@ -272,7 +277,7 @@ export function ArticlePage({
         </header>
         <Reading summary={article.summary} sections={article.sections} questions={article.questions} sources={article.sources} />
       </article>
-      <Next text={next} except={article.slug} />
+      <Next text={next} except={article.slug} startup={startup} />
     </>
   );
 }

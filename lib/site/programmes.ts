@@ -16,18 +16,18 @@ export const PROGRAMMES: Article = {
   summary:
     "Tu as une idée ou une première version sans vente : cherche un programme court qui te met face à des clients. Tu as des clients qui paient et une équipe : vise un accélérateur. Tu prépares une levée de fonds : choisis un programme relié à des investisseurs. À Abidjan, les tarifs que nous avons trouvés vont de 50 000 F pour quatre semaines à 5 000 € pour huit mois.",
   published: "2026-12-27",
-  updated: "2026-12-27",
+  updated: "2026-12-28",
   sections: [
     {
       id: "transparence",
       title: "Qui écrit cette page",
       blocks: [
-        "Africa Founders Factory propose l'un des programmes cités, le Sprint AFF. Les informations sur les autres viennent de leur site ou de la presse, et nous les avons relues le 27 décembre 2026. Les dates et les conditions changent : vérifie toujours auprès de l'organisateur avant de t'engager.",
+        "Africa Founders Factory propose deux des programmes cités, le Sprint AFF et le Programme Startup. Les informations sur les autres viennent de leur site ou de la presse, et nous les avons relues le 27 décembre 2026. Les dates et les conditions changent : vérifie toujours auprès de l'organisateur avant de t'engager.",
       ],
     },
     {
       id: "comparer",
-      title: "Cinq programmes côte à côte",
+      title: "Six programmes côte à côte",
       blocks: [
         {
           table: {
@@ -39,6 +39,12 @@ export const PROGRAMMES: Article = {
                 "Porteurs de projet, de l'idée aux premières ventes, dans tous les domaines",
                 "4 semaines, 8 séances en direct, en ligne, groupe de 10",
                 "50 000 F",
+              ],
+              [
+                "**[Programme Startup](/fr/startups)**, Africa Founders Factory",
+                "Startups qui ont des clients et préparent une levée de fonds",
+                "8 semaines, 8 séances individuelles, en ligne",
+                "600 000 F",
               ],
               [
                 "**[Catalyse](https://fr.apanews.net/technologies/rci-un-accompagnement-en-ligne-pour-entrepreneurs-lance/)**, Impact Hub Abidjan et Hub Ivoire Tech",
@@ -97,7 +103,7 @@ export const PROGRAMMES: Article = {
               ["Une idée, rien de construit", "Savoir si quelqu'un en veut", "Nos guides gratuits, puis un sprint ou un incubateur"],
               ["Une première version, pas de vente", "Un prix et tes premiers clients", "Un sprint court, avec des preuves à rendre"],
               ["Des clients qui paient", "Vendre plus sans te noyer", "Un accélérateur ou un coaching individuel"],
-              ["Une levée de fonds en vue", "Un dossier solide et des contacts", "Un programme relié à des investisseurs"],
+              ["Une levée de fonds en vue", "Un dossier solide et des contacts", "Un programme relié à des investisseurs, et notre guide [qui finance les startups](/fr/guides/lever-des-fonds-cote-d-ivoire)"],
               ["Un projet scientifique ou industriel", "Une méthode longue et un réseau", "Une formation certifiante"],
             ],
           },
@@ -108,11 +114,13 @@ export const PROGRAMMES: Article = {
       id: "prix",
       title: "Combien coûte un accompagnement de startup",
       blocks: [
-        "Trois tarifs sont affichés publiquement dans les sources que nous avons lues :",
+        "Voici les tarifs affichés publiquement dans les sources que nous avons lues :",
         {
           list: [
             "**20 000 F** pour une heure de séance individuelle avec Marouane Jebbar, chez AFF.",
             "**50 000 F** pour le Sprint AFF, quatre semaines en groupe de dix.",
+            "**75 000 F** pour le Diagnostic investisseur d'AFF, un rapport écrit et une heure en direct.",
+            "**600 000 F** pour le Programme Startup d'AFF, huit semaines en individuel.",
             "**5 000 €** pour HEC Challenge+ Abidjan avec un seul porteur, 4 000 € chacun à deux et 3 000 € chacun à trois.",
           ],
         },

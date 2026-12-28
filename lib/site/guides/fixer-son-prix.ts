@@ -3,6 +3,7 @@ import type { Guide } from "../types";
 export const fixerPrix: Guide = {
   slug: "fixer-son-prix",
   week: 2,
+  scene: 2,
   label: "Fixer ton prix",
   heading: "Fixer ton prix sans le choisir au hasard",
   seoTitle: "Comment fixer son prix en FCFA : méthode et exemple",

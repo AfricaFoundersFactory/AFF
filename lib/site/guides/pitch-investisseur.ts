@@ -3,6 +3,7 @@ import type { Guide } from "../types";
 export const pitchInvestisseur: Guide = {
   slug: "pitch-investisseur",
   week: 4,
+  scene: 4,
   label: "Préparer ton pitch",
   heading: "Préparer ton pitch pour un investisseur",
   seoTitle: "Préparer un pitch pour un investisseur : plan et questions",
@@ -12,7 +13,7 @@ export const pitchInvestisseur: Guide = {
   summary:
     "Un pitch tient en dix diapositives et trois à cinq minutes : le problème, le client, la solution, les preuves, le prix, le marché, les concurrents, l'équipe, le montant demandé et ce qu'il permettra de prouver. Le plus important vient après. Connais par cœur cinq chiffres et prépare tes réponses aux vingt questions qui suivent.",
   published: "2026-12-27",
-  updated: "2026-12-27",
+  updated: "2026-12-28",
   sections: [
     {
       id: "a-qui",
@@ -145,6 +146,7 @@ export const pitchInvestisseur: Guide = {
           ],
         },
         "Et avant de chercher un investisseur, vérifie que tu en as besoin. Tes clients sont la seule source d'argent qui ne te demande pas de parts.",
+        "Si tu en as besoin, prépare la suite : [qui finance les startups en Côte d'Ivoire](/fr/guides/lever-des-fonds-cote-d-ivoire), et [les documents qu'on te demandera](/fr/guides/data-room-startup).",
       ],
     },
   ],

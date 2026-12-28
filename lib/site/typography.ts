@@ -5,6 +5,7 @@ export function typo(text: string): string {
     .replace(/« /g, "«\u00a0")
     .replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0")
     .replace(/(\d) (?=(?:F|h|€|%|millions?|jours?|heures?|minutes?|mois)(?![\wé]))/g, "$1\u00a0")
+    .replace(/(millions?|milliards?) (?=F(?!\w))/g, "$1\u00a0")
     .replace(/(articles?|n°) (?=\d)/g, "$1\u00a0");
 }
 

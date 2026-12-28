@@ -7,6 +7,7 @@ import { legalGraph } from "@/lib/site/structured-data";
 import { typo } from "@/lib/site/typography";
 import { longDate, Reading, Trail } from "./Article";
 import { JsonLd } from "./JsonLd";
+import { MeasureChoice } from "./MeasureChoice";
 
 export const legalMetadata = (page: LegalPage): Metadata =>
   pageMetadata({ title: page.seoTitle, description: page.description, path: legalPath(page) });
@@ -33,6 +34,7 @@ export function legalRoute(page: LegalPage) {
             </div>
           </header>
           <Reading summary={page.summary} sections={page.sections} sources={page.sources} sourcesTitle="Textes officiels">
+            {page.slug === "cookies" ? <MeasureChoice /> : null}
             <nav className="voisines" aria-label="Les autres pages d'information">
               {LEGAL_PAGES.filter((other) => other.slug !== page.slug).map((other) => (
                 <a key={other.slug} href={legalPath(other)}>

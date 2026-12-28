@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { StartupForm } from "@/components/site/StartupForm";
 import { DUO, EXPERT_DRAWINGS, STEP_DRAWINGS } from "@/components/site/startup-drawings";
 import type { Locale } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/site/metadata";
+import { pageMetadata, STARTUP_IMAGE } from "@/lib/site/metadata";
 import {
   DISCLAIMER,
   EXPERTS,
@@ -23,13 +23,14 @@ import {
   STEPS,
   type OfferKey,
 } from "@/lib/site/startups";
+import { guidePath, STARTUP_GUIDES } from "@/lib/site/guides";
 import { startupsGraph } from "@/lib/site/structured-data";
 import { typo } from "@/lib/site/typography";
 import { formatXof, SPRINT_COHORT, SPRINT_PAGE_PATH } from "@/lib/sprint/config";
 import "@/components/site/startups.css";
 
 const TRAIL = [{ name: "Startups", path: STARTUPS_PATH }];
-export const metadata: Metadata = pageMetadata({ title: STARTUPS.seoTitle, description: STARTUPS.description, path: STARTUPS_PATH });
+export const metadata: Metadata = pageMetadata({ title: STARTUPS.seoTitle, description: STARTUPS.description, path: STARTUPS_PATH, image: STARTUP_IMAGE });
 
 const Drawing = ({ svg, className }: { svg: string; className?: string }) => (
   <div className={className} dangerouslySetInnerHTML={{ __html: svg }} />
@@ -214,6 +215,17 @@ export default async function StartupsPage({ params }: { params: Promise<{ local
         <section className="zone rose">
           <div className="etroit">
             <Questions items={STARTUP_QUESTIONS} title="Tes questions" />
+            <h2 className="a-lire">Commence seul, dès ce soir</h2>
+            <ul className="lire">
+              {STARTUP_GUIDES.map((guide) => (
+                <li key={guide.slug}>
+                  <Link prefetch={false} href={guidePath(guide)}>
+                    <b>{guide.label}</b>
+                    {typo(guide.lead)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
